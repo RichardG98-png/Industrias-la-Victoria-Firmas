@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Industrias La Victoria · Inicio (borrador, fases 1 y 2)</title>
+<title>Industrias La Victoria · Inicio (borrador)</title>
 <meta name="description" content="Industrias La Victoria S.A.S., industria colombiana desde 2002 de productos de aseo del hogar y cuidado personal. Marcas propias y maquila para terceros.">
 <script>document.documentElement.className+=' js';</script>
 <style>
@@ -197,9 +197,75 @@ section{position:relative}
 .pillar dt{font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin-bottom:.55rem}
 .pillar dd{color:var(--on-dark);max-width:34ch}
 
-/* Espacio de las fases siguientes (solo en este borrador) */
-.next-phase{margin:1rem auto 6rem;border:1.5px dashed var(--line);border-radius:24px;padding:5rem 2rem;text-align:center;color:var(--muted);font-weight:600}
-.next-phase b{display:block;color:var(--blue);font-size:1.2rem;margin-bottom:.3rem}
+
+/* =====================================================================
+   7. PLANTA E HISTORIA
+   ===================================================================== */
+.story{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(2.5rem,5vw,5.5rem);align-items:center}
+.photo-wide{aspect-ratio:16/10;border-radius:28px}
+.story .eyebrow{color:var(--blue);margin-bottom:1.5rem}
+.story p{color:var(--muted);margin:1.5rem 0 2rem;max-width:40ch}
+.story .pend{white-space:normal}
+
+/* =====================================================================
+   8. SOSTENIBILIDAD (banner en píldora)
+   ===================================================================== */
+.pill-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:440px;border-radius:999px;overflow:hidden}
+.pill-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1.5rem;padding:3rem 2rem 3rem clamp(3rem,8vw,7.5rem)}
+.pill-copy p{color:var(--on-dark);max-width:38ch}
+.pill-copy .pend{white-space:normal}
+.pill-media{position:relative;overflow:hidden}
+.pill-photo{position:absolute;inset:0}
+
+/* =====================================================================
+   9. NOTICIAS
+   ===================================================================== */
+.news{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem)}
+.news a{text-decoration:none}
+.news h3 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
+.news a:hover h3 span.t,.news h3 a:hover{background-size:100% 2px}
+.feat .ph{aspect-ratio:16/10;border-radius:24px;margin-bottom:1.6rem}
+.feat h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.15;color:var(--blue)}
+.side{display:grid;gap:2rem;align-content:start}
+.side article{display:grid;grid-template-columns:170px minmax(0,1fr);gap:1.5rem;align-items:center;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.side article:last-child{border-bottom:0}
+.side .ph{aspect-ratio:1;border-radius:999px 999px 14px 14px}
+.side .ph-label{padding:.75rem}
+.side .ph-label svg{width:26px;height:26px}
+.side h3{font-size:1.2rem;line-height:1.25;color:var(--blue)}
+.meta{font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.news .pend{white-space:normal}
+
+/* =====================================================================
+   10. TRABAJEMOS JUNTOS
+   ===================================================================== */
+.cta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem}
+.cta-card{position:relative;display:block;aspect-ratio:4/5;border-radius:28px;overflow:hidden;color:#fff;text-decoration:none;background:var(--ph-light);isolation:isolate}
+.cta-card .ph{position:absolute;inset:0;align-items:start;padding-top:2.5rem;transition:transform 1.2s var(--ease)}
+.cta-card:hover .ph{transform:scale(1.04)}
+.cta-text{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem;padding:6rem 2rem 2rem;background:linear-gradient(to bottom,rgba(7,28,69,0),rgba(7,28,69,.92) 55%)}
+.cta-text strong{display:block;font-size:1.55rem;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:.45rem}
+.cta-text small{display:block;font-size:.95rem;line-height:1.5;color:var(--on-dark)}
+.cta-go{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.cta-go svg{width:18px;height:18px}
+.cta-card:hover .cta-go{background:#fff;color:var(--blue);border-color:#fff}
+/* La tarjeta de contacto es una acción de contacto: su botón va en rojo */
+.cta-card.contact .cta-go{background:var(--red);border-color:var(--red)}
+.cta-card.contact:hover .cta-go{background:var(--red-hover);border-color:var(--red-hover);color:#fff}
+
+/* =====================================================================
+   11. PIE
+   ===================================================================== */
+.footer{padding:clamp(4rem,7vw,6rem) 0 2.25rem;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem}
+.foot-brand img{width:180px;height:auto}
+.foot-brand p{color:var(--on-dark);margin-top:1.5rem;line-height:1.7}
+.foot-grid h3{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);margin-bottom:1.3rem}
+.foot-grid li{margin-bottom:.75rem;color:#fff}
+.foot-grid ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.foot-grid ul a:hover{background-size:100% 1px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;max-width:none;margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--line-dark);color:var(--on-dark);font-size:.85rem}
+.footer .pend{white-space:normal}
 
 /* =====================================================================
    ANIMACIÓN
@@ -244,6 +310,21 @@ section{position:relative}
   .js .pillar::before{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 160ms)}
   .js .pillar.in::before{transform:scaleX(1)}
 
+  /* Fotos panorámica y de noticias: se abren de abajo hacia arriba */
+  /* (el clip va en el hijo: un elemento recortado por completo no lo detecta IntersectionObserver) */
+  .js .door > *{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.2s var(--ease-door);transition-delay:calc(var(--i,0) * 160ms)}
+  .js .door.in > *{clip-path:inset(0 0 0 0 round 28px)}
+  .js .door[data-reveal]{opacity:1;transform:none}
+
+  /* Píldora: la foto se desliza hacia dentro mientras el texto se asienta */
+  .js .pill-banner .pill-photo{transform:translateX(18%);opacity:0;transition:transform 1.6s var(--ease),opacity 1.2s var(--ease)}
+  .js .pill-banner .pill-copy > *{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .pill-banner .pill-copy > :nth-child(2){transition-delay:.15s}
+  .js .pill-banner .pill-copy > :nth-child(3){transition-delay:.3s}
+  .js .pill-banner.in .pill-photo{transform:none;opacity:1}
+  .js .pill-banner.in .pill-copy > *{opacity:1;transform:none}
+  .js .pill-banner[data-reveal]{opacity:1;transform:none}
+
   /* Cifras: cada columna se asienta y su línea vertical se dibuja al entrar en pantalla */
   .js .stat{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 120ms)}
   .js .stat + .stat::before{transform:scaleY(0);transition:transform 1s var(--ease);transition-delay:calc(var(--i,0) * 120ms + 150ms)}
@@ -273,10 +354,17 @@ section{position:relative}
   .head{grid-template-columns:1fr}
   .cards3{grid-template-columns:1fr;max-width:520px}
   .brands{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3rem}
-  .maquila-top,.pillars{grid-template-columns:1fr}
+  .maquila-top,.pillars,.story,.news,.cta3{grid-template-columns:1fr}
+  .pill-banner{grid-template-columns:1fr;border-radius:40px}
+  .pill-media{min-height:260px}
+  .pill-copy{padding:2.5rem 2rem}
+  .cta-card{aspect-ratio:1/1}
+  .foot-grid{grid-template-columns:1fr 1fr}
   .note{position:static;margin:.75rem var(--gutter) 0;width:fit-content}
 }
 @media (max-width:560px){
+  .side article{grid-template-columns:96px minmax(0,1fr);gap:1rem}
+  .foot-grid{grid-template-columns:1fr}
   .stat{padding:.4rem 1rem}
   .hero-figure::before{inset:-14px -14px 14px 14px}
 }
@@ -491,11 +579,145 @@ section{position:relative}
   </div>
 </section>
 
-<div class="wrap next-phase" aria-hidden="true" style="margin-top:6rem">
-  <b>Fase 3</b>Secciones 7 a 11: planta, sostenibilidad, noticias, trabajemos juntos y pie
-</div>
+<!-- =====================================================================
+     7. PLANTA E HISTORIA
+     ===================================================================== -->
+<section class="section" id="empresa" aria-labelledby="t-historia">
+  <span class="note">Sección 7, Planta e historia. Lleva a la página La empresa</span>
+  <div class="wrap story">
+    <div class="door" data-reveal><div class="ph photo-wide" role="img" aria-label="Espacio para la foto panorámica de la planta">
+      <div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto panorámica</b>Planta industrial limpia en Chinchiná, Caldas: exterior o línea de producción</div>
+    </div></div>
+    <div>
+      <p class="eyebrow" data-reveal>La empresa</p>
+      <h2 class="h2" id="t-historia" data-reveal style="--i:1">Desde Chinchiná, Caldas</h2>
+      <p data-reveal style="--i:2">Producimos para los hogares colombianos desde 2002. <span class="pend">[POR VALIDAR: hitos y propósito]</span></p>
+      <div data-reveal style="--i:3"><a class="link" href="#">Conocer la empresa</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     8. SOSTENIBILIDAD
+     ===================================================================== -->
+<section class="section tinted" id="sostenibilidad" aria-labelledby="t-sost">
+  <span class="note">Sección 8, Sostenibilidad. Lleva a su página. Contenido por validar</span>
+  <div class="wrap">
+    <div class="pill-banner dark" data-reveal>
+      <div class="pill-copy">
+        <h2 class="h2" id="t-sost">Sostenibilidad</h2>
+        <p><span class="pend">[POR VALIDAR: compromiso ambiental y social]</span></p>
+        <a class="btn btn-white" href="#">Ver nuestros avances</a>
+      </div>
+      <div class="pill-media">
+        <div class="ph pill-photo" role="img" aria-label="Espacio para foto de sostenibilidad">
+          <div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto de sostenibilidad</b>Naturaleza de Caldas o prácticas responsables en la planta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     9. NOTICIAS
+     ===================================================================== -->
+<section class="section" id="noticias" aria-labelledby="t-noticias">
+  <span class="note">Sección 9, Noticias. Requiere contenido propio. Si no existe, se retira sin afectar el resto</span>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Actualidad</p>
+      <h2 class="h2" id="t-noticias" data-reveal style="--i:1">Noticias</h2>
+      <div data-reveal style="--i:2"><a class="link" href="#">Ver todas las noticias</a></div>
+    </div>
+    <div class="news">
+      <article class="feat" data-reveal>
+        <div class="ph" role="img" aria-label="Espacio para foto de la noticia destacada"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b>Noticia destacada</div></div>
+        <p class="meta"><span class="pend">[FECHA]</span></p>
+        <h3><a href="#"><span class="pend">[Título de la noticia destacada]</span></a></h3>
+      </article>
+      <div class="side">
+        <article data-reveal style="--i:1">
+          <div class="ph" role="img" aria-label="Espacio para foto de la noticia"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b></div></div>
+          <div><p class="meta"><span class="pend">[FECHA]</span></p><h3><a href="#"><span class="pend">[Título de la noticia]</span></a></h3></div>
+        </article>
+        <article data-reveal style="--i:2">
+          <div class="ph" role="img" aria-label="Espacio para foto de la noticia"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b></div></div>
+          <div><p class="meta"><span class="pend">[FECHA]</span></p><h3><a href="#"><span class="pend">[Título de la noticia]</span></a></h3></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     10. TRABAJEMOS JUNTOS
+     ===================================================================== -->
+<section class="section tinted" id="contacto" aria-labelledby="t-juntos">
+  <span class="note">Sección 10, Trabajemos juntos. Tres tarjetas: Contacto comercial, Empleo y Atención al usuario</span>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Contacto</p>
+      <h2 class="h2" id="t-juntos" data-reveal style="--i:1">Trabajemos juntos</h2>
+    </div>
+    <div class="cta3">
+      <a class="cta-card contact" href="#" data-reveal style="--i:0">
+        <div class="ph" aria-hidden="true"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b>Reunión comercial o equipo de ventas</div></div>
+        <div class="cta-text"><div><strong>Contacto comercial</strong><small>Cotiza un producto o consulta por maquila.</small></div><span class="cta-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="cta-card" href="#" data-reveal style="--i:1">
+        <div class="ph" aria-hidden="true"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b>Colaboradores en la planta</div></div>
+        <div class="cta-text"><div><strong>Trabaja con nosotros</strong><small>Conoce las vacantes y súmate al equipo.</small></div><span class="cta-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+      <a class="cta-card" href="#" data-reveal style="--i:2">
+        <div class="ph" aria-hidden="true"><div class="ph-label"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Foto</b>Atención al usuario</div></div>
+        <div class="cta-text"><div><strong>Queremos escucharte</strong><small>Envíanos tus preguntas, sugerencias o reclamos.</small></div><span class="cta-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
 </main>
+
+<!-- =====================================================================
+     11. PIE
+     ===================================================================== -->
+<footer class="footer dark deep">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="data:image/png;base64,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" width="227" height="72" alt="Industrias La Victoria S.A.S.">
+        <p>Industrias La Victoria S.A.S.<br>Chinchiná, Caldas, Colombia</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><span class="pend">[TELÉFONO]</span></li>
+          <li><span class="pend">[CORREO]</span></li>
+          <li><span class="pend">[DIRECCIÓN]</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>La empresa</h3>
+        <ul>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Marcas</a></li>
+          <li><a href="#">Maquila</a></li>
+          <li><a href="#">Sostenibilidad</a></li>
+          <li><a href="#">Trabaja con nosotros</a></li>
+          <li><a href="#">Materias primas</a> <span class="pend">[POR VALIDAR]</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Legal y redes</h3>
+        <ul>
+          <li><a href="#">Política de tratamiento de datos</a></li>
+          <li><span class="pend">[REDES SOCIALES]</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy"><span>© <span id="year">2026</span> Industrias La Victoria S.A.S. Todos los derechos reservados.</span></p>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -525,6 +747,9 @@ section{position:relative}
     nb.textContent = off ? 'Mostrar anotaciones' : 'Ocultar anotaciones';
     nb.setAttribute('aria-pressed', off);
   });
+
+  /* Año del pie */
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* Años desde la fundación: se mantiene correcto cada año */
   document.querySelectorAll('[data-since]').forEach(function(el){
