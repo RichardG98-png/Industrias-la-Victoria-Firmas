@@ -17,16 +17,18 @@ ARROW = ('<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h
 
 
 def card(i, foto, alt, pos, tag, titulo, texto, enlace):
-    return f'''      <a class="biz arch" href="#" data-arch data-reveal data-tilt style="--i:{i}">
-        <div class="ph arch biz-photo">
-          <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="912" alt="{alt}" style="object-position:{pos}">
-        </div>
-        <div class="biz-text">
-          <span class="biz-tag">{tag}</span>
+    on = " is-on" if i == 0 else ""
+    return f'''      <a class="svc arch{on}" href="#" data-arch data-reveal style="--i:{i}">
+        <img class="svc-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" alt="{alt}" style="object-position:{pos}">
+        <span class="svc-num" aria-hidden="true">0{i + 1}</span>
+        <span class="svc-body">
+          <span class="svc-tag">{tag}</span>
           <h3>{titulo}</h3>
-          <p>{texto}</p>
-        </div>
-        <div class="go"><span class="link">{enlace}</span><span class="circle-go" aria-hidden="true">{ARROW}</span></div>
+          <span class="svc-more"><span>
+            <span class="svc-text">{texto}</span>
+            <span class="svc-cta">{enlace}<span class="circle-go" aria-hidden="true">{ARROW}</span></span>
+          </span></span>
+        </span>
       </a>'''
 
 
@@ -123,7 +125,7 @@ L = {
 FRAG = {
     "ARROW": ARROW,
     "CARDS": "\n".join([
-        card(0, "aseo-hogar.webp", "Canasta con ropa limpia", "50% 90%", "Línea 01", "Aseo del hogar",
+        card(0, "aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "Línea 01", "Aseo del hogar",
              'Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. '
              '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver aseo del hogar"),
         card(1, "cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "Línea 02", "Cuidado personal",
