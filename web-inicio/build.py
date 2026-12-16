@@ -30,11 +30,27 @@ def card(i, foto, alt, pos, tag, titulo, texto, enlace):
       </a>'''
 
 
-def brand(i, nombre, archivo, w, h):
-    return f'''      <li class="brand-item" data-reveal style="--i:{i}"><a href="#">
-        <span class="disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>
-        <span class="brand-name">{nombre}</span>
-      </a></li>'''
+MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
+    ("Victory", "marca-victory-recorte.png", 360, 185, "#E01A14"),
+    ("Arras", "marca-arras-recorte.png", 360, 107, "#F2CC00"),
+    ("Bow", "marca-bow-recorte.png", 360, 184, "#D7262E"),
+    ("Rio Ka", "marca-rio-ka-recorte.png", 360, 208, "#4A2A8C"),
+]
+
+
+def brand_tab(i, nombre, accent):
+    sel = "true" if i == 0 else "false"
+    return (f'        <button class="b-tab" type="button" role="tab" id="b-tab-{i}" aria-selected="{sel}" '
+            f'aria-controls="b-stage" tabindex="{0 if i == 0 else -1}" data-i="{i}" data-name="{nombre}" '
+            f'style="--accent:{accent}"><span class="b-num">0{i + 1}</span>'
+            f'<span class="b-name">{nombre}</span><span class="b-arrow" aria-hidden="true">{ARROW}</span>'
+            f'<span class="b-bar" aria-hidden="true"></span></button>')
+
+
+def brand_logo(i, nombre, archivo, w, h):
+    act = " is-on" if i == 0 else ""
+    return (f'          <img class="b-logo{act}" src="data:image/png;base64,%%{archivo}%%" '
+            f'alt="{nombre}" width="{w}" height="{h}">')
 
 
 def cta(i, clase, foto, alt, titulo, texto):
@@ -72,12 +88,10 @@ FRAG = {
         card(2, "maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
              "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
     ]),
-    "BRANDS": "\n".join([
-        brand(0, "Victory", "marca-victory-recorte.png", 360, 185),
-        brand(1, "Arras", "marca-arras-recorte.png", 360, 107),
-        brand(2, "Bow", "marca-bow-recorte.png", 360, 184),
-        brand(3, "Rio Ka", "marca-rio-ka-recorte.png", 360, 208),
-    ]),
+    "BRAND_TABS": "\n".join(brand_tab(k, m[0], m[4]) for k, m in enumerate(MARCAS)),
+    "BRAND_LOGOS": "\n".join(brand_logo(k, *m[:4]) for k, m in enumerate(MARCAS)),
+    "BRAND_COUNT": f"0{len(MARCAS)}",
+
     "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
     "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
     "CTAS": "\n".join([
