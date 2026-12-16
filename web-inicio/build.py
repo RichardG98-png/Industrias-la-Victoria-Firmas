@@ -38,19 +38,14 @@ MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
 ]
 
 
-def brand_tab(i, nombre, accent):
-    sel = "true" if i == 0 else "false"
-    return (f'        <button class="b-tab" type="button" role="tab" id="b-tab-{i}" aria-selected="{sel}" '
-            f'aria-controls="b-stage" tabindex="{0 if i == 0 else -1}" data-i="{i}" data-name="{nombre}" '
-            f'style="--accent:{accent}"><span class="b-num">0{i + 1}</span>'
-            f'<span class="b-name">{nombre}</span><span class="b-arrow" aria-hidden="true">{ARROW}</span>'
-            f'<span class="b-bar" aria-hidden="true"></span></button>')
-
-
-def brand_logo(i, nombre, archivo, w, h):
-    act = " is-on" if i == 0 else ""
-    return (f'          <img class="b-logo{act}" src="data:image/png;base64,%%{archivo}%%" '
-            f'alt="{nombre}" width="{w}" height="{h}">')
+def brand_panel(i, nombre, archivo, w, h, accent):
+    on = " is-on" if i == 0 else ""
+    return (f'      <li class="b-panel{on}" data-reveal style="--i:{i};--accent:{accent}">'
+            f'<a href="#" aria-label="Ver productos de {nombre}">'
+            f'<span class="b-num" aria-hidden="true">0{i + 1}</span>'
+            f'<span class="b-logo"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="b-foot"><span class="b-name">{nombre}</span>'
+            f'<span class="b-go" aria-hidden="true">{ARROW}</span></span></a></li>')
 
 
 def cta(i, clase, foto, alt, titulo, texto):
@@ -88,9 +83,7 @@ FRAG = {
         card(2, "maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
              "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
     ]),
-    "BRAND_TABS": "\n".join(brand_tab(k, m[0], m[4]) for k, m in enumerate(MARCAS)),
-    "BRAND_LOGOS": "\n".join(brand_logo(k, *m[:4]) for k, m in enumerate(MARCAS)),
-    "BRAND_COUNT": f"0{len(MARCAS)}",
+    "BRAND_PANELS": "\n".join(brand_panel(k, *m) for k, m in enumerate(MARCAS)),
 
     "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
     "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
