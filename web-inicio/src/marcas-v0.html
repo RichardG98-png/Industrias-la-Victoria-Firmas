@@ -8,27 +8,42 @@
 .disc{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:min(100%,220px);aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--blue);box-shadow:var(--shadow-soft);transition:translate .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease)}
 /* Fondo azul con un resplandor difuso del color de la marca: aparece al señalar o tocar el círculo */
 .disc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(55% 50% at 50% 45%,color-mix(in srgb,var(--accent) 70%,transparent),transparent 72%),radial-gradient(80% 55% at 50% 110%,rgba(58,120,240,.55),transparent 70%),linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 100%);opacity:0;scale:.6;transition:opacity .7s var(--ease),scale .8s var(--ease)}
-.disc::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(11,42,99,.2);transition:transform 1.4s var(--ease),border-color .6s var(--ease)}
 .disc img{width:64%;height:auto;transition:transform .6s var(--ease),filter .6s var(--ease)}
 .brand-item a:hover .disc,.brand-item a:focus-visible .disc,.brand-item.is-on .disc{translate:0 -10px;border-color:transparent;box-shadow:0 30px 60px -26px color-mix(in srgb,var(--accent) 55%,rgba(7,28,69,.6)),var(--shadow-soft)}
 .brand-item a:hover .disc::before,.brand-item a:focus-visible .disc::before,.brand-item.is-on .disc::before{opacity:1;scale:1}
-.brand-item a:hover .disc::after,.brand-item a:focus-visible .disc::after,.brand-item.is-on .disc::after{transform:rotate(120deg);border-color:rgba(255,255,255,.3)}
 .brand-item a:hover .disc img,.brand-item a:focus-visible .disc img,.brand-item.is-on .disc img{transform:scale(1.08);filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
 .brand-item a:focus-visible{outline:none}
 .brand-item a:focus-visible .brand-name{text-decoration:underline}
 .brand-name{font-weight:700;font-size:1.05rem;color:var(--blue)}
-#marcas .more{text-align:center}
+@keyframes disc-move{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(5px,-9px) rotate(2deg)}50%{transform:translate(0,-14px) rotate(0deg)}75%{transform:translate(-5px,-7px) rotate(-2deg)}}
+/* Fondo animado de la sección */
+#marcas{position:relative;isolation:isolate}
+.mb-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.mb-bg span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.9}
+.mb-bg span:nth-child(1){width:520px;height:520px;left:-140px;top:-120px;background:radial-gradient(circle,rgba(58,120,240,.30),transparent 68%)}
+.mb-bg span:nth-child(2){width:600px;height:600px;right:-180px;top:18%;background:radial-gradient(circle,rgba(11,42,99,.20),transparent 68%)}
+.mb-bg span:nth-child(3){width:460px;height:460px;left:30%;bottom:-200px;background:radial-gradient(circle,rgba(120,165,255,.32),transparent 68%)}
+.mb-bg span:nth-child(4){width:360px;height:360px;left:52%;top:-140px;background:radial-gradient(circle,rgba(255,255,255,.9),transparent 70%)}
+@keyframes mb-move{0%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,60px) scale(1.12)}100%{transform:translate(-80px,110px) scale(.94)}}
 @media (prefers-reduced-motion:no-preference){
   .js .brand-item[data-reveal]{scale:.86;transition:opacity 1s var(--ease),translate 1s var(--ease),scale 1s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}
   .js .brand-item[data-reveal].in{scale:1}
-  .js .brand-item.in .disc{animation:float 6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.5s)}
+  /* Cada círculo se mece suavemente, a su propio ritmo */
+  .js .brand-item.in .disc{animation:disc-move 9s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.8s)}
+  .js .brand-item:nth-child(even).in .disc{animation-duration:10.5s;animation-direction:reverse}
+  /* Fondo: manchas de luz azul que se desplazan despacio */
+  .mb-bg span{animation:mb-move 26s ease-in-out infinite alternate}
+  .mb-bg span:nth-child(2){animation-duration:32s;animation-delay:-8s}
+  .mb-bg span:nth-child(3){animation-duration:29s;animation-delay:-15s}
+  .mb-bg span:nth-child(4){animation-duration:36s;animation-delay:-4s}
 }
 @media (max-width:1024px){
-  .brands{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:3rem}
+  .brands{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem 2rem}
+  .brand-item{width:calc((100% - 4rem) / 3)}
 }
 @media (max-width:760px){
-  .brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;row-gap:2.5rem}
-  .brand-item:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .625rem)}
+  .brands{gap:2.5rem 1.25rem}
+  .brand-item{width:calc(50% - .625rem)}
 }
 <!--HTML-->
     <span class="drift-word" data-drift aria-hidden="true">%%BRAND_DRIFT%%</span>
