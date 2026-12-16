@@ -1,0 +1,55 @@
+<!--CSS-->
+/* Tres puertas en arco con foto completa: la señalada se abre y cuenta su historia */
+.svcs{display:flex;gap:clamp(.9rem,1.6vw,1.4rem);height:clamp(520px,44vw,600px)}
+.svc{--r:30px;--mx:0;--my:0;position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:var(--blue-deep);box-shadow:var(--shadow-soft);transition:flex-grow .9s var(--ease),box-shadow .6s var(--ease)}
+.svc-img{position:absolute;inset:-4%;z-index:-2;width:108%;height:108%;max-width:none;object-fit:cover;scale:1.08;translate:calc(var(--mx) * -14px) calc(var(--my) * -14px);transition:scale 1.4s var(--ease),translate .4s linear,filter .8s var(--ease)}
+/* Velo azul: más denso en las puertas cerradas para que la abierta resalte */
+.svc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,28,69,0) 28%,rgba(7,28,69,.55) 58%,rgba(7,28,69,.92) 100%),rgba(11,42,99,.38);transition:background-color .8s var(--ease)}
+.svc-num{position:absolute;top:1.5rem;left:50%;translate:-50% 0;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.72rem;font-weight:700;letter-spacing:.16em}
+.svc-body{padding:0 clamp(1.3rem,2.4vw,2.2rem) clamp(1.5rem,2.4vw,2.1rem)}
+.svc-tag{display:block;margin-bottom:.55rem;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark)}
+.svc h3{font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.1;letter-spacing:-.02em;transition:font-size .7s var(--ease)}
+/* La descripción se despliega solo en la puerta abierta */
+.svc-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .5s var(--ease)}
+.svc-more > span{overflow:hidden;min-height:0}
+.svc-text{display:block;width:min(30rem,100%);padding-top:.9rem;color:#E6ECF8;font-size:1.02rem;line-height:1.55}
+.svc-cta{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;font-weight:700}
+.svc-cta .circle-go{border-color:#fff;color:#fff}
+.svc:hover .svc-cta .circle-go{background:#fff;color:var(--blue);transform:rotate(-45deg)}
+.svcs:not(:hover) .svc.is-on,.svc:hover,.svc:focus-visible{flex-grow:2.3;box-shadow:var(--shadow-lift)}
+.svcs:not(:hover) .svc.is-on::after,.svc:hover::after,.svc:focus-visible::after{background-color:rgba(11,42,99,0)}
+.svcs:not(:hover) .svc.is-on .svc-img,.svc:hover .svc-img,.svc:focus-visible .svc-img{scale:1}
+.svcs:not(:hover) .svc.is-on h3,.svc:hover h3,.svc:focus-visible h3{font-size:clamp(1.8rem,2.6vw,2.4rem)}
+.svcs:not(:hover) .svc.is-on .svc-more,.svc:hover .svc-more,.svc:focus-visible .svc-more{grid-template-rows:1fr;opacity:1;transition-delay:.15s}
+.svc:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media (max-width:860px){
+  /* Tablet y celular: las tres puertas una debajo de otra, con todo su texto a la vista */
+  .svcs{flex-direction:column;height:auto;gap:1rem}
+  .svc{flex:none;min-height:min(108vw,500px);border-radius:220px 220px 26px 26px}
+  .svc::after{background-color:rgba(11,42,99,0)}
+  .svc .svc-img{scale:1}
+  .svc h3,.svcs:not(:hover) .svc.is-on h3,.svc:hover h3{font-size:1.8rem}
+  .svc .svc-more{grid-template-rows:1fr;opacity:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  /* Cada puerta se abre de abajo hacia arriba, una tras otra */
+  .js .svc .svc-img{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease-door) calc(var(--i,0) * 180ms + 120ms),scale 1.4s var(--ease),translate .4s linear}
+  .js .svc.in .svc-img{clip-path:inset(0 0 0 0)}
+}
+<!--HTML-->
+    <div class="svcs">
+%%SVC_ARCOS%%
+    </div>
+<!--JS-->
+  /* Qué hacemos: la puerta abierta se queda en la última señalada; la foto sigue un poco al puntero */
+  [].forEach.call(document.querySelectorAll('.svc'), function(c, k, all){
+    function open(){ [].forEach.call(all, function(o){ o.classList.toggle('is-on', o === c); }); }
+    c.addEventListener('mouseenter', open); c.addEventListener('focus', open);
+    if (fine && !reduce){
+      c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+        c.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+      c.addEventListener('pointerleave', function(){ c.style.setProperty('--mx', 0); c.style.setProperty('--my', 0); });
+    }
+  });
+

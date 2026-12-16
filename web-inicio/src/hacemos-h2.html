@@ -1,0 +1,65 @@
+<!--CSS-->
+/* Índice con visor: a la derecha la lista; a la izquierda la foto de la línea elegida */
+.ix{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.5rem,5vw,5rem);align-items:center}
+.ix-view{position:relative;aspect-ratio:5/5.4;overflow:hidden;background:var(--blue-deep)}
+.ix-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* La foto nueva entra como una cortina de derecha a izquierda */
+.js .ix-view img{clip-path:inset(0 0 0 100%);transition:clip-path 1s var(--ease-door)}
+.js .ix-view img.is-on{clip-path:inset(0 0 0 0);z-index:1}
+html:not(.js) .ix-view img:not(:first-child){display:none}
+.ix-label{position:absolute;left:0;bottom:0;z-index:2;display:flex;align-items:center;gap:1rem;padding:1.1rem 1.4rem;background:#fff;color:var(--blue);font-weight:700}
+.ix-label b{font-size:.78rem;letter-spacing:.16em;color:var(--muted)}
+.ix-list{border-top:1px solid var(--line)}
+.ix-row{border-bottom:1px solid var(--line)}
+.ix-head{display:grid;grid-template-columns:3.4rem 1fr auto;align-items:center;width:100%;padding:1.6rem 0;background:none;border:0;font:inherit;text-align:left;color:var(--muted);cursor:pointer;transition:color .45s var(--ease)}
+.ix-num{font-size:.8rem;font-weight:700;letter-spacing:.14em}
+.ix-head h3{font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.08;letter-spacing:-.03em;color:inherit;transition:translate .5s var(--ease)}
+.ix-sign{position:relative;width:44px;height:44px;border:1.5px solid currentColor;transition:background-color .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease)}
+.ix-sign::before,.ix-sign::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.8px;margin:-.9px 0 0 -7px;background:currentColor;transition:rotate .45s var(--ease)}
+.ix-sign::after{rotate:90deg}
+.ix-head:hover{color:var(--blue)}
+.ix-head:hover h3{translate:6px 0}
+.ix-row.is-on .ix-head{color:var(--blue)}
+.ix-row.is-on .ix-sign{background:var(--blue);border-color:var(--blue);color:#fff}
+.ix-row.is-on .ix-sign::after{rotate:0deg}
+.ix-head:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.ix-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.ix-row.is-on .ix-body,html:not(.js) .ix-body{grid-template-rows:1fr}
+.ix-in{overflow:hidden;min-height:0}
+.ix-in .ix-pic{display:none}
+.ix-in p{padding:0 0 .2rem 3.4rem;color:var(--muted);line-height:1.6;max-width:44ch}
+.ix-in .link{margin:1.2rem 0 1.8rem 3.4rem}
+@media (max-width:860px){
+  .ix{grid-template-columns:1fr}
+  .ix-view{display:none}
+  .ix-in .ix-pic{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:1.2rem}
+  .ix-in p{padding-left:0}
+  .ix-in .link{margin-left:0}
+  .ix-head{grid-template-columns:2.6rem 1fr auto;padding:1.3rem 0}
+}
+<!--HTML-->
+    <div class="ix" data-reveal style="--i:3">
+      <div class="ix-view">
+%%SVC_H2_PICS%%
+        <span class="ix-label"><b class="ix-lnum">01</b><span class="ix-ltxt">Aseo del hogar</span></span>
+      </div>
+      <div class="ix-list">
+%%SVC_H2_ROWS%%
+      </div>
+    </div>
+<!--JS-->
+  /* Índice: al señalar o tocar una línea se abre su texto y cambia la foto */
+  (function(){
+    var rows = [].slice.call(document.querySelectorAll('.ix-row')); if (!rows.length) return;
+    var pics = document.querySelectorAll('.ix-view img'), lnum = document.querySelector('.ix-lnum'), ltxt = document.querySelector('.ix-ltxt');
+    function open(k){
+      rows.forEach(function(r, j){ var on = j === k; r.classList.toggle('is-on', on); r.querySelector('.ix-head').setAttribute('aria-expanded', on); pics[j].classList.toggle('is-on', on); });
+      lnum.textContent = '0' + (k + 1); ltxt.textContent = rows[k].querySelector('h3').textContent;
+    }
+    rows.forEach(function(r, k){
+      var h = r.querySelector('.ix-head');
+      h.addEventListener('click', function(){ open(k); });
+      if (fine) h.addEventListener('mouseenter', function(){ open(k); });
+    });
+  })();
+

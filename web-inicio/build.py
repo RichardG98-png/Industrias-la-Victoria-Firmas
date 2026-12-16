@@ -16,7 +16,7 @@ ARROW = ('<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h
          'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def card(i, foto, alt, pos, tag, titulo, texto, enlace):
+def svc_arcos(i, foto, alt, pos, tag, titulo, texto, enlace):
     on = " is-on" if i == 0 else ""
     return f'''      <a class="svc arch{on}" href="#" data-arch data-reveal style="--i:{i}">
         <img class="svc-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" alt="{alt}" style="object-position:{pos}">
@@ -30,6 +30,49 @@ def card(i, foto, alt, pos, tag, titulo, texto, enlace):
           </span></span>
         </span>
       </a>'''
+
+
+SERVICIOS = [  # foto, texto alternativo, encuadre, etiqueta, título, texto, enlace
+    ("aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "Línea 01", "Aseo del hogar",
+     'Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. '
+     '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver aseo del hogar"),
+    ("cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "Línea 02", "Cuidado personal",
+     'Jabones y productos para el cuidado diario de toda la familia. '
+     '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver cuidado personal"),
+    ("maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
+     "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
+]
+
+
+def img(foto, alt, pos, clase=""):
+    c = f' class="{clase}"' if clase else ""
+    return (f'<img{c} src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" '
+            f'alt="{alt}" style="object-position:{pos}">')
+
+
+def svc_h1(i, foto, alt, pos, tag, titulo, texto, enlace):
+    return (f'      <li class="ficha" data-reveal style="--i:{i}"><a href="#">'
+            f'<span class="f-photo">{img(foto, alt, pos)}<span class="f-num" aria-hidden="true">0{i + 1}</span></span>'
+            f'<span class="f-body"><span class="f-tag">{tag}</span><h3>{titulo}</h3><span class="f-text">{texto}</span>'
+            f'<span class="f-cta">{enlace}<span class="sq-go" aria-hidden="true">{ARROW}</span></span></span></a></li>')
+
+
+def svc_h2_pic(i, foto, alt, pos, *_):
+    return "        " + img(foto, alt, pos, "is-on" if i == 0 else "")
+
+
+def svc_h2_row(i, foto, alt, pos, tag, titulo, texto, enlace):
+    on = " is-on" if i == 0 else ""
+    return (f'        <div class="ix-row{on}"><button class="ix-head" type="button" aria-expanded="{str(i == 0).lower()}" aria-controls="ix-b{i}">'
+            f'<span class="ix-num">0{i + 1}</span><h3>{titulo}</h3><span class="ix-sign" aria-hidden="true"></span></button>'
+            f'<div class="ix-body" id="ix-b{i}"><div class="ix-in">{img(foto, "", pos, "ix-pic")}'
+            f'<p>{texto}</p><a class="link" href="#">{enlace} {ARROW}</a></div></div></div>')
+
+
+def svc_h3(i, foto, alt, pos, tag, titulo, texto, enlace):
+    return (f'      <li class="mt" data-reveal style="--i:{i}"><a href="#">{img(foto, alt, pos)}'
+            f'<span class="mt-body"><span class="mt-tag">{tag}</span><h3>{titulo}</h3><span class="mt-text">{texto}</span></span>'
+            f'<span class="mt-go"><span>{enlace}</span>{ARROW}</span></a></li>')
 
 
 MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
@@ -124,16 +167,11 @@ L = {
 
 FRAG = {
     "ARROW": ARROW,
-    "CARDS": "\n".join([
-        card(0, "aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "Línea 01", "Aseo del hogar",
-             'Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. '
-             '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver aseo del hogar"),
-        card(1, "cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "Línea 02", "Cuidado personal",
-             'Jabones y productos para el cuidado diario de toda la familia. '
-             '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver cuidado personal"),
-        card(2, "maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
-             "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
-    ]),
+    "SVC_ARCOS": "\n".join(svc_arcos(k, *x) for k, x in enumerate(SERVICIOS)),
+    "SVC_H1": "\n".join(svc_h1(k, *x) for k, x in enumerate(SERVICIOS)),
+    "SVC_H2_PICS": "\n".join(svc_h2_pic(k, *x) for k, x in enumerate(SERVICIOS)),
+    "SVC_H2_ROWS": "\n".join(svc_h2_row(k, *x) for k, x in enumerate(SERVICIOS)),
+    "SVC_H3": "\n".join(svc_h3(k, *x) for k, x in enumerate(SERVICIOS)),
     "BRANDS": "\n".join(brand(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_DRIFT": " · ".join([m[0] for m in MARCAS] + [MARCAS[0][0]]),
     "BRAND_PANELS": "\n".join(brand_panel(k, *m) for k, m in enumerate(MARCAS)),
@@ -162,29 +200,38 @@ FRAG = {
 
 
 
-def armar(variante):
-    """Arma la página con la variante indicada de la sección Marcas (src/marcas-vN.html)."""
-    v = (base / "src" / f"marcas-{variante}.html").read_text(encoding="utf-8")
+def partes(archivo):
+    """Separa un archivo de variante en sus partes CSS, HTML y JS."""
+    v = (base / "src" / archivo).read_text(encoding="utf-8")
     _, resto = v.split("<!--CSS-->\n", 1)
     css, resto = resto.split("<!--HTML-->\n", 1)
     html, js = resto.split("<!--JS-->\n", 1)
-    out = (src.replace("%%MARCAS_CSS%%\n", css).replace("%%MARCAS_HTML%%\n", html)
-              .replace("%%MARCAS_JS%%\n", js))
+    return css, html, js
+
+
+def armar(marcas, hacemos):
+    """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
+    out = src
+    for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html")):
+        css, html, js = partes(archivo)
+        out = (out.replace(f"%%{clave}_CSS%%\n", css).replace(f"%%{clave}_HTML%%\n", html)
+                  .replace(f"%%{clave}_JS%%\n", js))
     # 1) fragmentos (pueden contener a su vez %%archivo%%)
-    out = re.sub(r"%%([A-Z_]+)%%", lambda m: FRAG[m.group(1)], out)
+    out = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: FRAG[m.group(1)], out)
     # 2) archivos en base64
     out = re.sub(r"%%([\w./\-]+\.\w+)%%",
                  lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
-    assert "%%" not in out, "Quedó un marcador sin reemplazar"
+    assert "%%" not in out, "Quedó un marcador sin reemplazar: " + out[out.find("%%") - 80:out.find("%%") + 40]
     return out
 
 
-# Página principal (variante elegida) y las tres variantes para comparar
-PRINCIPAL = "v0"  # la original: círculos que flotan
-for nombre, variante in [("inicio.html", PRINCIPAL), ("inicio-marcas-v1.html", "v1"),
-                         ("inicio-marcas-v2.html", "v2"), ("inicio-marcas-v3.html", "v3"),
-                         ("inicio-marcas-v4.html", "v4"), ("inicio-marcas-v5.html", "v5"),
-                         ("inicio-marcas-v6.html", "v6")]:
-    out = armar(variante)
+# Página principal (variantes elegidas) y las variantes para comparar
+MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
+HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA)]
+PAGINAS += [(f"inicio-marcas-v{n}.html", f"v{n}", HACEMOS_ELEGIDA) for n in range(1, 7)]
+PAGINAS += [(f"inicio-hacemos-{h}.html", MARCAS_ELEGIDA, h) for h in ("h1", "h2", "h3")]
+for nombre, marcas, hacemos in PAGINAS:
+    out = armar(marcas, hacemos)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")
