@@ -1,4 +1,7 @@
-"""Arma el HTML final de un solo archivo: reemplaza %%archivo%% por el archivo de assets/ en base64.
+"""Arma el HTML final de un solo archivo a partir de src/inicio.html.
+
+- %%BLOQUE%% (mayúsculas) se reemplaza por los fragmentos repetidos definidos abajo.
+- %%ruta/archivo.ext%% se reemplaza por el archivo de assets/ en base64.
 
 Uso: python3 web-inicio/build.py
 """
@@ -9,11 +12,85 @@ import re
 base = pathlib.Path(__file__).parent
 src = (base / "src" / "inicio.html").read_text(encoding="utf-8")
 
+ARROW = ('<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" '
+         'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
-def embed(m):
-    return base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode()
+
+def card(i, foto, alt, pos, tag, titulo, texto, enlace):
+    return f'''      <a class="biz arch" href="#" data-arch data-reveal data-tilt style="--i:{i}">
+        <div class="ph arch biz-photo">
+          <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="912" alt="{alt}" style="object-position:{pos}">
+          <span class="ref">Foto de referencia</span>
+        </div>
+        <div class="biz-text">
+          <span class="biz-tag">{tag}</span>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </div>
+        <div class="go"><span class="link">{enlace}</span><span class="circle-go" aria-hidden="true">{ARROW}</span></div>
+      </a>'''
 
 
-out = re.sub(r"%%([\w.\-]+)%%", embed, src)
+def brand(i, nombre, archivo, w, h):
+    return f'''      <li class="brand-item" data-reveal style="--i:{i}"><a href="#">
+        <span class="disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>
+        <span class="brand-name">{nombre}</span>
+      </a></li>'''
+
+
+def cta(i, clase, foto, alt, titulo, texto):
+    return f'''      <a class="cta-card{clase} arch" href="#" data-reveal data-tilt style="--i:{i}">
+        <div class="ph">
+          <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="950" alt="{alt}">
+          <span class="ref">Foto de referencia</span>
+        </div>
+        <div class="cta-text"><div><strong>{titulo}</strong><small>{texto}</small></div><span class="cta-go" aria-hidden="true">{ARROW}</span></div>
+      </a>'''
+
+
+D1 = '<div class="logo-tile"><img src="data:image/png;base64,%%cliente-d1.png%%" alt="" width="305" height="380"></div>'
+
+
+def word(nombre):
+    # Marcador hasta tener el logo oficial del cliente
+    return f'<div class="logo-tile"><span><b>{nombre}</b><small>Logo pendiente</small></span></div>'
+
+
+FRAG = {
+    "ARROW": ARROW,
+    "CARDS": "\n".join([
+        card(0, "aseo-hogar.webp", "Canasta con ropa limpia", "50% 90%", "Línea 01", "Aseo del hogar",
+             'Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. '
+             '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver aseo del hogar"),
+        card(1, "cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "Línea 02", "Cuidado personal",
+             'Jabones y productos para el cuidado diario de toda la familia. '
+             '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver cuidado personal"),
+        card(2, "maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
+             "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
+    ]),
+    "BRANDS": "\n".join([
+        brand(0, "Victory", "marca-victory-recorte.png", 360, 185),
+        brand(1, "Arras", "marca-arras-recorte.png", 360, 107),
+        brand(2, "Bow", "marca-bow-recorte.png", 360, 184),
+        brand(3, "Rio Ka", "marca-rio-ka-recorte.png", 360, 208),
+    ]),
+    "LOGOS_A": D1 + word("Éxito") + word("Makro") + word("Carulla"),
+    "LOGOS_B": word("Carulla") + word("Makro") + D1 + word("Éxito"),
+    "CTAS": "\n".join([
+        cta(0, " contact", "cta-comercial.webp", "Apretón de manos en una reunión", "Contacto comercial",
+            "Cotiza un producto o consulta por maquila."),
+        cta(1, "", "cta-empleo.webp", "Colaboradora celebrando con su equipo", "Trabaja con nosotros",
+            "Conoce las vacantes y súmate al equipo."),
+        cta(2, "", "cta-usuario.webp", "Persona sonriendo, atención al usuario", "Queremos escucharte",
+            "Envíanos tus preguntas, sugerencias o reclamos."),
+    ]),
+}
+
+# 1) fragmentos (pueden contener a su vez %%archivo%%)
+out = re.sub(r"%%([A-Z_]+)%%", lambda m: FRAG[m.group(1)], src)
+# 2) archivos en base64
+out = re.sub(r"%%([\w./\-]+\.\w+)%%",
+             lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
+assert "%%" not in out, "Quedó un marcador sin reemplazar"
 (base / "inicio.html").write_text(out, encoding="utf-8")
 print(f"inicio.html: {len(out) / 1024:.0f} KB")
