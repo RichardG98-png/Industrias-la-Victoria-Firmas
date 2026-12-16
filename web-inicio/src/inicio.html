@@ -140,6 +140,16 @@ section[id]{scroll-margin-top:84px}
    ===================================================================== */
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(700px,100vh,920px);padding:150px 0 200px;overflow:hidden;isolation:isolate;background:var(--blue)}
 .hero-media{position:absolute;inset:0;z-index:-3;overflow:hidden}
+/* Carrusel del hero: las imágenes cambian cada 5 s con un fundido y un acercamiento lento */
+.hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.hs.is-on{opacity:1;z-index:1}
+.hs.was{z-index:0}
+.hero-dots{position:absolute;z-index:2;right:max(var(--gutter),calc((100% - var(--wrap)) / 2));bottom:clamp(110px,13vw,190px);display:flex;gap:.6rem}
+.hero-dots button{position:relative;width:46px;height:20px;padding:0;border:0;background:none;cursor:pointer}
+.hero-dots i{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.hero-dots i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.hero-dots [aria-current="true"] i::after{transform:scaleX(1)}
+.hero-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
 .hero-media img,.hero-media video{position:absolute;left:0;top:-6%;width:100%;height:112%;max-width:none;object-fit:cover;object-position:68% 35%;will-change:transform}
 /* Velo azul: denso a la izquierda para leer el texto, se abre hacia la foto */
 .hero-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
@@ -366,6 +376,8 @@ section[id]{scroll-margin-top:84px}
    ===================================================================== */
 @keyframes door{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes settle{from{scale:1.14}to{scale:1}}
+@keyframes kenburns{from{scale:1}to{scale:1.07}}
+@keyframes dotfill{to{transform:scaleX(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes lineup{from{transform:translateY(108%)}to{transform:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -378,6 +390,8 @@ section[id]{scroll-margin-top:84px}
   .js .site-header{animation:fadein .9s var(--ease) .1s both}
   /* La foto (o el video) se asienta suavemente, como si la cámara se acercara */
   .js .hero-media img{animation:settle 2.6s var(--ease) both}
+  .hs.is-on{animation:kenburns 7s linear both}
+  .js .hero-dots.auto [aria-current="true"] i::after{transform:scaleX(0);animation:dotfill 5s linear forwards}
   .js .hero-veil{animation:fadein 1.2s var(--ease) both}
   .js .hero-ring{animation:ringin 1.8s var(--ease) .4s both}
   /* Texto: uno tras otro, palabra por palabra en el titular */
@@ -479,7 +493,9 @@ section[id]{scroll-margin-top:84px}
      ===================================================================== -->
 <section class="hero dark" aria-labelledby="t-hero">
   <div class="hero-media" aria-hidden="true">
-    <img data-parallax="0.06" src="data:image/webp;base64,%%fotos/hero-madre-hija.webp%%" width="1672" height="941" alt="">
+    <div class="hs is-on"><img data-parallax="0.06" src="data:image/webp;base64,%%fotos/hero-madre-hija.webp%%" width="1672" height="941" alt=""></div>
+    <div class="hs"><img data-parallax="0.06" src="data:image/webp;base64,%%fotos/hero-produccion.webp%%" width="2000" height="848" alt="" style="object-position:72% 30%" loading="lazy"></div>
+    <div class="hs"><img data-parallax="0.06" src="data:image/webp;base64,%%fotos/hero-sede.webp%%" width="2000" height="1611" alt="" style="object-position:58% 46%" loading="lazy"></div>
     <!-- VIDEO DE FONDO: cuando esté listo, reemplazar la línea <img> de arriba por:
     <video autoplay muted loop playsinline data-parallax="0.06"><source src="video-hero.mp4" type="video/mp4"></video> -->
   </div>
@@ -487,14 +503,18 @@ section[id]{scroll-margin-top:84px}
   <span class="hero-ring" aria-hidden="true"></span>
   <div class="wrap">
     <div class="hero-copy">
-      <p class="eyebrow after">Desde 2002 · Chinchiná, Caldas</p>
       <h1 id="t-hero" data-split>Industria colombiana que cuida los hogares</h1>
-      <p class="hero-lead">Fabricamos productos de aseo del hogar y cuidado personal, con marcas propias y para otras marcas.</p>
+      <p class="hero-lead">Somos especialistas en la fabricación y desarrollo de productos de aseo para el hogar y cuidado personal.</p>
       <div class="actions">
         <a class="btn btn-white" href="#empresa">Conocer la empresa %%ARROW%%</a>
         <a class="btn btn-line" href="#maquila">Fabricamos para tu marca %%ARROW%%</a>
       </div>
     </div>
+  </div>
+  <div class="hero-dots" role="group" aria-label="Imágenes del inicio">
+    <button type="button" aria-label="Imagen 1: familia" aria-current="true"><i></i></button>
+    <button type="button" aria-label="Imagen 2: línea de producción"><i></i></button>
+    <button type="button" aria-label="Imagen 3: nuestra sede"><i></i></button>
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 62C260 118 520 134 820 104C1060 80 1260 40 1440 58V140H0Z" fill="#fff" opacity=".35"/>
@@ -736,6 +756,29 @@ section[id]{scroll-margin-top:84px}
   document.getElementById('year').textContent = new Date().getFullYear();
   document.getElementById('to-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
 
+  /* Carrusel del hero: cambia cada 5 s; se detiene con movimiento reducido o si la pestaña no está visible */
+  (function () {
+    var slides = [].slice.call(document.querySelectorAll('.hero-media .hs'));
+    var dots = [].slice.call(document.querySelectorAll('.hero-dots button'));
+    var box = document.querySelector('.hero-dots');
+    if (slides.length < 2) return;
+    var cur = 0, timer = null;
+    function show(n) {
+      slides[cur].classList.remove('is-on'); slides[cur].classList.add('was');
+      var prev = slides[cur];
+      setTimeout(function () { prev.classList.remove('was'); }, 1500);
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('is-on');
+      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      /* reinicia la barra de avance */
+      if (box.classList.contains('auto')) { box.classList.remove('auto'); void box.offsetWidth; box.classList.add('auto'); }
+    }
+    function play() { stop(); if (reduce) return; box.classList.add('auto'); timer = setInterval(function () { show(cur + 1); }, 5000); }
+    function stop() { clearInterval(timer); timer = null; }
+    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); play(); }); });
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
+    play();
+  })();
 %%MARCAS_JS%%
 %%HACEMOS_JS%%
   /* Esferas de maquila: al seleccionar una, la foto se vuelve azul y aparece el logotipo */
