@@ -51,10 +51,9 @@ def img(foto, alt, pos, clase=""):
 
 
 def svc_h1(i, foto, alt, pos, tag, titulo, texto, enlace):
-    return (f'      <li class="ficha" data-reveal style="--i:{i}"><a href="#">'
-            f'<span class="f-photo">{img(foto, alt, pos)}<span class="f-num" aria-hidden="true">0{i + 1}</span></span>'
-            f'<span class="f-body"><span class="f-tag">{tag}</span><h3>{titulo}</h3><span class="f-text">{texto}</span>'
-            f'<span class="f-cta">{enlace}<span class="sq-go" aria-hidden="true">{ARROW}</span></span></span></a></li>')
+    return (f'      <li class="ficha" data-reveal style="--i:{i}"><a href="#" data-tilt>'
+            f'<span class="f-photo">{img(foto, alt, pos)}<span class="f-go" aria-hidden="true">{ARROW}</span></span>'
+            f'<span class="f-body"><h3>{titulo}</h3><span class="f-text">{texto}</span></span></a></li>')
 
 
 def svc_h2_pic(i, foto, alt, pos, *_):

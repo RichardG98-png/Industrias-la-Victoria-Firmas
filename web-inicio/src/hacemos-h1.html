@@ -1,39 +1,40 @@
 <!--CSS-->
-/* Fichas editoriales: foto rectangular, número en pestaña y texto debajo; la del medio baja un poco para dar ritmo */
-.fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,2.6vw,2.5rem);align-items:start}
-.ficha:nth-child(2){margin-top:4.5rem}
-.ficha a{display:flex;flex-direction:column;text-decoration:none;color:var(--blue)}
-.f-photo{position:relative;display:block;aspect-ratio:4/4.6;overflow:hidden;background:var(--tint)}
+/* Tarjetas flotantes: blancas, redondeadas, flotan suavemente y responden al puntero */
+.fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,2.6vw,2.5rem);align-items:start;perspective:1400px;padding-bottom:1rem}
+.ficha:nth-child(2){margin-top:4rem}
+.ficha a{position:relative;display:flex;flex-direction:column;padding:12px 12px 0;border-radius:30px;background:#fff;box-shadow:0 24px 50px -28px rgba(7,28,69,.35),0 2px 6px rgba(7,28,69,.05);text-decoration:none;color:var(--blue);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.f-photo{position:relative;display:block;aspect-ratio:4/4.2;overflow:hidden;border-radius:20px;background:var(--tint)}
 .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.02;transition:scale 1.2s var(--ease)}
-/* Barra azul que se dibuja en el borde inferior al señalar */
-.f-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
-.f-num{position:absolute;top:0;left:0;z-index:1;display:grid;place-items:center;width:68px;height:68px;background:#fff;font-size:1.05rem;font-weight:800;letter-spacing:.04em;transition:background-color .5s var(--ease),color .5s var(--ease)}
-.f-body{display:flex;flex-direction:column;padding-top:1.6rem}
-.f-tag{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.ficha h3{margin:.6rem 0 .75rem;font-size:clamp(1.5rem,2vw,1.85rem);line-height:1.1;letter-spacing:-.02em}
-.f-text{color:var(--muted);line-height:1.6;max-width:34ch}
-.f-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:700}
-.sq-go{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1.5px solid var(--blue);transition:background-color .4s var(--ease),color .4s var(--ease)}
-.sq-go svg{width:17px;height:17px;transition:translate .4s var(--ease)}
-.ficha a:hover .f-photo img{scale:1.08}
-.ficha a:hover .f-photo::after{transform:scaleX(1)}
-.ficha a:hover .f-num{background:var(--blue);color:#fff}
-.ficha a:hover .sq-go{background:var(--blue);color:#fff}
-.ficha a:hover .sq-go svg{translate:3px 0}
+/* Brillo suave que cruza la foto al señalar */
+.f-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);translate:-120% 0;transition:translate 1.1s var(--ease)}
+/* Flecha redonda que aparece en la esquina de la foto: indica que la tarjeta se puede abrir */
+.f-go{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 8px 18px -8px rgba(7,28,69,.4);opacity:0;scale:.6;rotate:-45deg;transition:opacity .45s var(--ease),scale .6s var(--ease),rotate .6s var(--ease)}
+.f-go svg{width:17px;height:17px}
+.f-body{display:block;padding:1.5rem 1.1rem 1.8rem}
+.ficha h3{margin-bottom:.6rem;font-size:clamp(1.45rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.02em}
+.f-text{display:block;color:var(--muted);line-height:1.6}
+.ficha a:hover{box-shadow:0 40px 70px -30px rgba(7,28,69,.45),0 2px 6px rgba(7,28,69,.05)}
+.ficha a:hover .f-photo img{scale:1.09}
+.ficha a:hover .f-photo::after{translate:120% 0}
+.ficha a:hover .f-go,.ficha a:focus-visible .f-go{opacity:1;scale:1;rotate:0deg}
 .ficha a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
 @media (prefers-reduced-motion:no-preference){
-  .js .ficha .f-photo img{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease-door) calc(var(--i,0) * 160ms + 100ms),scale 1.2s var(--ease)}
-  .js .ficha.in .f-photo img{clip-path:inset(0 0 0 0)}
+  /* Cada tarjeta flota a su ritmo */
+  .js .ficha.in{animation:card-float 7s ease-in-out infinite;animation-delay:calc(var(--i,0) * -2.3s)}
+  .js .ficha .f-photo img{clip-path:inset(100% 0 0 0 round 20px);transition:clip-path 1.2s var(--ease-door) calc(var(--i,0) * 160ms + 100ms),scale 1.2s var(--ease)}
+  .js .ficha.in .f-photo img{clip-path:inset(0 0 0 0 round 20px)}
+  .ficha a:hover{transform:translateY(-10px)}
 }
+@keyframes card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media (max-width:1024px){
   .fichas{gap:1.25rem}
   .ficha:nth-child(2){margin-top:2.5rem}
 }
 @media (max-width:760px){
-  .fichas{grid-template-columns:1fr;gap:3rem}
+  .fichas{grid-template-columns:1fr;gap:1.75rem}
   .ficha:nth-child(2){margin-top:0}
   .f-photo{aspect-ratio:4/3}
-  .f-num{width:56px;height:56px}
+  .f-go{opacity:1;scale:1;rotate:0deg}
 }
 <!--HTML-->
     <ul class="fichas">
