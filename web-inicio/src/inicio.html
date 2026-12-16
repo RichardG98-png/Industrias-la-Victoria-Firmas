@@ -66,8 +66,6 @@ section{position:relative}
 .dark{background:var(--blue);color:#fff}
 .deep{background:var(--blue-deep)}
 
-.pend{background:#FFF1B8;color:#5E4500;padding:.08em .45em;border-radius:4px;font-weight:600;font-size:.9em;letter-spacing:0}
-.dark .pend{background:rgba(255,226,120,.18);color:#FFE9A0}
 
 .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
 .eyebrow::before{content:"";width:2.5rem;height:1px;background:currentColor;opacity:.6}
@@ -256,7 +254,6 @@ section[id]{scroll-margin-top:84px}
 .logo-tile img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
 .logo-tile b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1}
 .logo-tile small{display:block;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
-.confian .pend{display:inline-block;margin-top:1.6rem;font-size:.78rem}
 @media (prefers-reduced-motion:no-preference){
   /* Las esferas flotan suavemente, cada una a su ritmo */
   .js .mq-visual.in .mq-chips li{animation:chip-float 6s ease-in-out infinite}
@@ -298,35 +295,45 @@ section[id]{scroll-margin-top:84px}
 .mini-stats span{font-size:.85rem;color:var(--muted)}
 
 /* =====================================================================
-   9. NOTICIAS
+   9. NOVEDADES
    ===================================================================== */
-.news{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.25rem,2.2vw,2rem);align-items:stretch}
-.news-card{display:block;text-decoration:none;color:inherit}
-.news-card .ph-img{transition:scale 1.2s var(--ease)}
-.news-card:hover .ph-img{scale:1.05}
+.nv-demo{max-width:none;display:flex;align-items:center;gap:.6rem;margin:-1rem 0 1.6rem;font-size:.85rem;color:var(--muted)}
+.nv-demo b{padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.nv-filtros{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.2rem;padding:0;list-style:none}
+.nv-filtros button{font:inherit;font-size:.88rem;font-weight:700;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.nv-filtros button:hover{border-color:var(--blue)}
+.nv-filtros button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 26px -14px rgba(11,42,99,.8)}
+.nv-filtros button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.nv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.2vw,2rem)}
+.nv-card{display:flex;flex-direction:column;height:100%;border-radius:26px;background:#fff;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow-soft);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.nv-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-5px)}
+.nv-card .ph{position:relative;aspect-ratio:16/10.5;flex:none}
+.nv-card .ph-img{transition:scale 1.2s var(--ease)}
+.nv-card:hover .ph-img{scale:1.05}
+.nv-tag{position:absolute;top:1rem;left:1rem;padding:.28rem .65rem;border-radius:999px;background:rgba(7,28,69,.62);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nv-body{display:flex;flex-direction:column;flex:1;padding:1.5rem 1.6rem 1.6rem}
+.nv-body h3{font-size:1.2rem;line-height:1.25;color:var(--blue)}
+.nv-body p:not(.meta){color:var(--muted);font-size:.93rem;margin:.7rem 0 0}
 .news-title{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
-.news-card:hover .news-title{background-size:100% 2px}
-/* Noticia destacada: la foto ocupa toda la tarjeta y el texto va encima */
-.feat .news-card{position:relative;height:100%;min-height:500px;border-radius:30px;overflow:hidden;isolation:isolate;color:#fff;box-shadow:var(--shadow-soft);transition:box-shadow .6s var(--ease),transform .6s var(--ease)}
-.feat .news-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px)}
-.feat .ph{position:absolute;inset:0;z-index:-1}
-.feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,28,69,0) 35%,rgba(7,28,69,.88) 100%)}
-.feat-body{position:absolute;left:0;right:0;bottom:0;padding:clamp(1.6rem,3vw,2.6rem)}
-.feat h3{font-size:clamp(1.5rem,2.2vw,2.1rem);line-height:1.15;color:#fff;max-width:22ch}
-.feat .cat{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.feat .meta{color:#DCE5F5}
-/* Noticias secundarias: tarjetas blancas */
-.side{display:grid;grid-template-rows:1fr 1fr;gap:clamp(1.25rem,2.2vw,2rem)}
-.side .news-card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.5rem;align-items:center;height:100%;padding:1.1rem 1.5rem 1.1rem 1.1rem;border-radius:26px;background:#fff;box-shadow:var(--shadow-soft);transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
-.side .news-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px)}
-.side .ph{aspect-ratio:1;border-radius:18px}
-.side h3{font-size:1.2rem;line-height:1.25;color:var(--blue)}
-.read{display:inline-flex;align-items:center;gap:.45rem;margin-top:1.1rem;font-weight:700;font-size:.9rem;color:var(--blue)}
-.feat .read{color:#fff}
+.nv-card:hover .news-title{background-size:100% 2px}
+.read{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:1.2rem;font-weight:700;font-size:.9rem;color:var(--blue)}
 .read svg{width:1rem;height:1rem;transition:translate .35s var(--ease)}
-.news-card:hover .read svg{translate:4px 0}
+.nv-card:hover .read svg{translate:4px 0}
 .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
 .cat{padding:.28rem .65rem;border-radius:999px;background:var(--tint);color:var(--blue)}
+/* Publicación destacada (vista «Todas») y publicación filtrada: foto a un lado */
+@media (min-width:561px){
+  .nv-grid:not(.filtrado) .nv-item:first-child{grid-column:span 2}
+  .nv-grid:not(.filtrado) .nv-item:first-child .nv-card,.nv-grid.filtrado .nv-card{flex-direction:row}
+  .nv-grid:not(.filtrado) .nv-item:first-child .ph,.nv-grid.filtrado .nv-card .ph{aspect-ratio:auto;width:52%;min-height:100%}
+  .nv-grid:not(.filtrado) .nv-item:first-child .nv-body,.nv-grid.filtrado .nv-body{justify-content:center;padding:clamp(1.6rem,3vw,2.6rem)}
+  .nv-grid:not(.filtrado) .nv-item:first-child h3,.nv-grid.filtrado h3{font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.18}
+  .nv-grid:not(.filtrado) .nv-item:first-child .read,.nv-grid.filtrado .read{margin-top:0}
+  .nv-grid.filtrado .nv-item{grid-column:1/-1}
+}
+.nv-item[hidden]{display:none}
+.nv-item.entra{animation:nv-in .6s var(--ease) both}
+@keyframes nv-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 
 /* =====================================================================
    10. TRABAJEMOS JUNTOS
@@ -365,7 +372,6 @@ section[id]{scroll-margin-top:84px}
 .social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);color:#fff;transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
 .social a:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}
 .social svg{width:18px;height:18px}
-.social .pend{font-size:.72rem}
 .foot-grid h3{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);margin-bottom:1.3rem}
 .foot-grid li{margin-bottom:.75rem}
 .foot-grid ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
@@ -373,7 +379,6 @@ section[id]{scroll-margin-top:84px}
 .foot-contact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:.75rem;align-items:start;justify-items:start;line-height:1.5}
 .foot-contact svg{width:18px;height:18px;margin-top:.15rem;color:var(--on-dark)}
 .legal{flex:1;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}
-.legal .pend{font-size:.75rem}
 .legal a{color:var(--on-dark);text-decoration:none}
 .legal a:hover{color:#fff;text-decoration:underline}
 .copy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--line-dark);color:var(--on-dark);font-size:.85rem}
@@ -453,7 +458,8 @@ section[id]{scroll-margin-top:84px}
   .hero-ring{display:none}
   .nav ul{flex-direction:column;gap:.2rem}
   .nav.open{display:flex}
-.head,.maquila-top,.news,.cta3{grid-template-columns:1fr}
+.head,.maquila-top,.cta3{grid-template-columns:1fr}
+  .nv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story-photo,.story-card{grid-area:auto;width:100%}
   .story-card{margin-top:-3rem;width:calc(100% - 2rem);justify-self:center}
   .cta-card{aspect-ratio:1/1;--arch-y:50%}
@@ -462,8 +468,10 @@ section[id]{scroll-margin-top:84px}
 }
 @media (max-width:560px){
   .brand img{width:140px}
-  .side .news-card{grid-template-columns:96px minmax(0,1fr);gap:1rem;padding:.9rem}
-  .feat .news-card{min-height:420px}
+  .nv-grid{grid-template-columns:1fr}
+  .nv-demo{flex-direction:column;align-items:flex-start;margin-top:-.5rem}
+  .nv-filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter,1.25rem) * -1);padding:0 var(--gutter,1.25rem) .3rem;scrollbar-width:none}
+  .nv-filtros button{white-space:nowrap}
   .foot-grid{grid-template-columns:1fr 1fr;gap:2.25rem 1.5rem}
   .foot-grid > div:last-child{grid-column:1/-1}
   .copy{flex-direction:column;align-items:flex-start;gap:1.5rem}
@@ -590,9 +598,8 @@ section[id]{scroll-margin-top:84px}
     </div>
     <div class="confian" data-reveal>
       <h3>Ya confiaron en nosotros</h3>
-      <p class="sr-only">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE y 3A Hard Discount.</p>
+      <p class="sr-only">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE, 3A Hard Discount y Makro.</p>
       <div class="marquee" aria-hidden="true"><div class="track">%%LOGOS_A%%</div><div class="track">%%LOGOS_A%%</div></div>
-      <span class="pend">[POR VALIDAR: autorización para mostrar los logos de clientes]</span>
     </div>
   </div>
 </section>
@@ -603,12 +610,12 @@ section[id]{scroll-margin-top:84px}
 <section class="section" id="empresa" aria-labelledby="t-historia">
   <div class="wrap story" data-reveal>
     <div class="ph story-photo">
-      <img class="ph-img" data-parallax="0.07" src="data:image/webp;base64,%%fotos/planta.webp%%" width="1300" height="815" alt="Planta industrial ordenada con zona de producción y bodega">
+      <img class="ph-img" data-parallax="0.07" src="data:image/webp;base64,%%fotos/planta-empaque.webp%%" width="1600" height="900" alt="Operarias en las líneas de empaque de una de nuestras plantas">
     </div>
     <div class="story-card">
       <p class="eyebrow">La empresa</p>
-      <h2 class="h2" id="t-historia">Desde Chinchiná, Caldas</h2>
-      <p>Producimos para los hogares colombianos desde 2002. <span class="pend">[POR VALIDAR: hitos y propósito]</span></p>
+      <h2 class="h2" id="t-historia">Más de 5 plantas al servicio de tu marca</h2>
+      <p>Contamos con infraestructura, tecnología y líneas de producción preparadas para impulsar tus proyectos y hacer crecer tu marca.</p>
       <div class="mini-stats">
         <div><strong>2002</strong><span>año de inicio</span></div>
         <div><strong>Caldas</strong><span>Chinchiná, Colombia</span></div>
@@ -619,41 +626,81 @@ section[id]{scroll-margin-top:84px}
 </section>
 
 <!-- =====================================================================
-     9. NOTICIAS
+     9. NOVEDADES
      ===================================================================== -->
-<section class="section tinted" id="noticias" aria-labelledby="t-noticias">
+<section class="section tinted" id="novedades" aria-labelledby="t-novedades">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow" data-reveal>Actualidad</p>
-      <h2 class="h2" id="t-noticias" data-reveal style="--i:1">Noticias</h2>
-      <div data-reveal style="--i:2"><a class="link" href="#">Ver todas las noticias %%ARROW%%</a></div>
+      <p class="eyebrow" data-reveal>Comunicación</p>
+      <h2 class="h2" id="t-novedades" data-reveal style="--i:1">Novedades</h2>
+      <div data-reveal style="--i:2"><a class="link" href="#">Ver todas las novedades %%ARROW%%</a></div>
     </div>
-    <div class="news">
-      <article class="feat" data-reveal>
-        <a class="news-card dark" href="#">
-          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/noticia-destacada.webp%%" width="1100" height="690" alt=""></div>
-          <div class="feat-body">
-            <p class="meta"><span class="cat">Planta</span><span class="pend">[FECHA]</span></p>
-            <h3><span class="news-title"><span class="pend">[Título de la noticia destacada]</span></span></h3>
-            <span class="read">Leer noticia %%ARROW%%</span>
+    <p class="nv-demo" data-reveal><b>Demostración</b>Publicaciones de ejemplo con contenido ficticio, para mostrar cómo se verá esta sección.</p>
+    <ul class="nv-filtros" aria-label="Filtrar novedades por categoría" data-reveal>
+      <li><button type="button" data-filtro="todas" aria-pressed="true">Todas</button></li>
+      <li><button type="button" data-filtro="actualidad" aria-pressed="false">Actualidad</button></li>
+      <li><button type="button" data-filtro="tips" aria-pressed="false">Tips</button></li>
+      <li><button type="button" data-filtro="oportunidades" aria-pressed="false">Oportunidades</button></li>
+      <li><button type="button" data-filtro="marcas" aria-pressed="false">Nuestras marcas</button></li>
+      <li><button type="button" data-filtro="innovacion" aria-pressed="false">Innovación</button></li>
+    </ul>
+    <ul class="nv-grid" role="list" data-novedades>
+      <li class="nv-item" data-cat="actualidad" data-reveal style="--i:0">
+        <a class="nv-card" href="#">
+          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/planta.webp%%" width="1100" height="690" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></div>
+          <div class="nv-body">
+            <p class="meta"><span class="cat">Actualidad</span><time datetime="2026-12-10">10 dic 2026</time></p>
+            <h3><span class="news-title">Así preparamos cada pedido antes de llegar a tu tienda</span></h3>
+            <p>Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p>
+            <span class="read">Leer más %%ARROW%%</span>
           </div>
         </a>
-      </article>
-      <div class="side">
-        <article data-reveal style="--i:1">
-          <a class="news-card" href="#">
-            <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/noticia-2.webp%%" width="400" height="400" alt=""></div>
-            <div><p class="meta"><span class="cat">Equipo</span><span class="pend">[FECHA]</span></p><h3><span class="news-title"><span class="pend">[Título de la noticia]</span></span></h3><span class="read">Leer noticia %%ARROW%%</span></div>
-          </a>
-        </article>
-        <article data-reveal style="--i:2">
-          <a class="news-card" href="#">
-            <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/noticia-3.webp%%" width="400" height="400" alt=""></div>
-            <div><p class="meta"><span class="cat">Logística</span><span class="pend">[FECHA]</span></p><h3><span class="news-title"><span class="pend">[Título de la noticia]</span></span></h3><span class="read">Leer noticia %%ARROW%%</span></div>
-          </a>
-        </article>
-      </div>
-    </div>
+      </li>
+      <li class="nv-item" data-cat="tips" data-reveal style="--i:1">
+        <a class="nv-card" href="#">
+          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/aseo-hogar.webp%%" width="1250" height="673" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></div>
+          <div class="nv-body">
+            <p class="meta"><span class="cat">Tips</span><time datetime="2026-12-03">3 dic 2026</time></p>
+            <h3><span class="news-title">5 hábitos para que tu ropa se vea como nueva por más tiempo</span></h3>
+            <p>Separa por colores, dosifica bien el detergente y sigue las etiquetas: pequeños cambios que cuidan tus prendas.</p>
+            <span class="read">Leer más %%ARROW%%</span>
+          </div>
+        </a>
+      </li>
+      <li class="nv-item" data-cat="oportunidades" data-reveal style="--i:2">
+        <a class="nv-card" href="#">
+          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/noticia-2.webp%%" width="400" height="400" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></div>
+          <div class="nv-body">
+            <p class="meta"><span class="cat">Oportunidades</span><time datetime="2026-11-26">26 nov 2026</time></p>
+            <h3><span class="news-title">¿Quieres trabajar con nosotros? Así publicaremos nuestras convocatorias</span></h3>
+            <p>En este espacio encontrarás las ofertas laborales vigentes y los pasos para postularte.</p>
+            <span class="read">Leer más %%ARROW%%</span>
+          </div>
+        </a>
+      </li>
+      <li class="nv-item" data-cat="marcas" data-reveal style="--i:0">
+        <a class="nv-card" href="#">
+          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/novedad-marcas.webp%%" width="1000" height="750" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></div>
+          <div class="nv-body">
+            <p class="meta"><span class="cat">Nuestras marcas</span><time datetime="2026-11-18">18 nov 2026</time></p>
+            <h3><span class="news-title">Lanzamientos y novedades de nuestras marcas en un solo lugar</span></h3>
+            <p>Aquí compartiremos nuevos productos y presentaciones de Victory, Arras, Bow, Rio Ka y SuperMatic.</p>
+            <span class="read">Leer más %%ARROW%%</span>
+          </div>
+        </a>
+      </li>
+      <li class="nv-item" data-cat="innovacion" data-reveal style="--i:1">
+        <a class="nv-card" href="#">
+          <div class="ph"><img class="ph-img" src="data:image/webp;base64,%%fotos/maquila-laboratorio.webp%%" width="1074" height="934" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></div>
+          <div class="nv-body">
+            <p class="meta"><span class="cat">Innovación</span><time datetime="2026-11-05">5 nov 2026</time></p>
+            <h3><span class="news-title">Del laboratorio a tu hogar: así desarrollamos una fórmula</span></h3>
+            <p>Investigación, pruebas y control de calidad: las etapas detrás de cada producto que fabricamos.</p>
+            <span class="read">Leer más %%ARROW%%</span>
+          </div>
+        </a>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -697,7 +744,6 @@ section[id]{scroll-margin-top:84px}
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></svg></a>
           <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 10.5V16M8.5 8v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <span class="pend">[POR VALIDAR: redes]</span>
         </div>
       </div>
       <div>
@@ -723,23 +769,20 @@ section[id]{scroll-margin-top:84px}
         <h3>La empresa</h3>
         <ul>
           <li><a href="#empresa">Quiénes somos</a></li>
-          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#novedades">Novedades</a></li>
           <li><a href="#contacto">Trabaja con nosotros</a></li>
-          <li><a href="#">Materias primas</a> <span class="pend">[POR VALIDAR]</span></li>
+          <li><a href="#">Materias primas</a></li>
         </ul>
       </div>
       <div>
         <h3>Contacto</h3>
         <ul class="foot-contact">
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chinchiná, Caldas, Colombia<br><span class="pend">[DIRECCIÓN]</span></span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3l1.5 4-2 1.2a11 11 0 0 0 5.3 5.3l1.2-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pend">[TELÉFONO]</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pend">[CORREO]</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pend">[HORARIO DE ATENCIÓN]</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chinchiná, Caldas, Colombia</span></li>
         </ul>
       </div>
     </div>
     <div class="copy">
-      <div class="legal"><span>© <span id="year">2026</span> Industrias La Victoria S.A.S. Todos los derechos reservados.</span><a href="#">Política de tratamiento de datos</a><a href="#">Términos y condiciones</a> <span class="pend">[POR VALIDAR: páginas legales · Fotos de referencia: Unsplash]</span></div>
+      <div class="legal"><span>© <span id="year">2026</span> Industrias La Victoria S.A.S. Todos los derechos reservados.</span><a href="#">Política de tratamiento de datos</a><a href="#">Términos y condiciones</a></div>
       <button class="to-top" type="button" id="to-top">Volver arriba <span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     </div>
   </div>
@@ -792,6 +835,26 @@ section[id]{scroll-margin-top:84px}
   })();
 %%MARCAS_JS%%
 %%HACEMOS_JS%%
+  /* Novedades: filtro por categoría */
+  (function () {
+    var grid = document.querySelector('[data-novedades]');
+    if (!grid) return;
+    var items = [].slice.call(grid.children);
+    var bs = [].slice.call(document.querySelectorAll('[data-filtro]'));
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-filtro');
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        grid.classList.toggle('filtrado', f !== 'todas');
+        items.forEach(function (it) {
+          var ver = f === 'todas' || it.getAttribute('data-cat') === f;
+          it.hidden = !ver;
+          it.classList.remove('entra');
+          if (ver && !reduce) { void it.offsetWidth; it.classList.add('entra'); }
+        });
+      });
+    });
+  })();
   /* Esferas de maquila: al seleccionar una, la foto se vuelve azul y aparece el logotipo */
   (function () {
     var box = document.querySelector('[data-esferas]');

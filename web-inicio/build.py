@@ -34,14 +34,11 @@ def svc_arcos(i, foto, alt, pos, tag, titulo, texto, enlace):
 
 SERVICIOS = [  # foto, texto alternativo, encuadre, etiqueta, título, texto, enlace
     ("prod-ropa.webp", "Detergentes, suavizantes y desmanchador Victory", "50% 60%", "", "Cuidado de tu ropa",
-     'Detergentes y jabones para lavar la ropa. '
-     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
+     'Detergentes y jabones para lavar la ropa.', ""),
     ("prod-hogar.webp", "Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras", "55% 55%", "", "Cuidado de tu hogar",
-     'Productos para limpiar cada espacio de la casa. '
-     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
+     'Productos para limpiar cada espacio de la casa.', ""),
     ("prod-personal.webp", "Jabones de tocador Eco Victory", "50% 55%", "", "Cuidado personal",
-     'Jabones y productos para el cuidado diario de toda la familia. '
-     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
+     'Jabones y productos para el cuidado diario de toda la familia.', ""),
 ]
 
 
@@ -162,6 +159,7 @@ L = {
     "favorita": logo("cliente-favorita.webp", 320, 113),
     "aje": logo("cliente-aje.webp", 320, 116),
     "3a": logo("cliente-3a.webp", 256, 140),
+    "makro": logo("cliente-makro.webp", 320, 80),
 }
 
 
@@ -186,7 +184,7 @@ FRAG = {
     "BRAND_RB": "\n".join(brand_rb(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_RB_COPY": "\n".join(brand_rb(k, *m, copia=True) for k, m in enumerate(MARCAS)),
 
-    "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
+    "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"] + L["makro"],
     "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
     "CTAS": "\n".join([
         cta(0, " contact", "cta-comercial.webp", "Apretón de manos en una reunión", "Contacto comercial",
