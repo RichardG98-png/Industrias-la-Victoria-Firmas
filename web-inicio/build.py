@@ -233,11 +233,11 @@ def armar(marcas, hacemos, pilares="p0"):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PILARES_ELEGIDA = "p0"     # columnas con línea superior (diseño actual)
+PILARES_ELEGIDA = "p1"     # recorrido conectado
 PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, PILARES_ELEGIDA)]
 PAGINAS += [(f"inicio-marcas-v{n}.html", f"v{n}", HACEMOS_ELEGIDA, PILARES_ELEGIDA) for n in range(1, 7)]
 PAGINAS += [(f"inicio-hacemos-{h}.html", MARCAS_ELEGIDA, h, PILARES_ELEGIDA) for h in ("h1", "h2", "h3")]
-PAGINAS += [(f"inicio-maquila-{q}.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, q) for q in ("p1", "p2", "p3")]
+PAGINAS += [(f"inicio-maquila-{q}.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, q) for q in ("p0", "p2", "p3")]
 for nombre, marcas, hacemos, pilares in PAGINAS:
     out = armar(marcas, hacemos, pilares)
     (base / nombre).write_text(out, encoding="utf-8")
