@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Industrias La Victoria · Inicio (borrador, fase 1)</title>
+<title>Industrias La Victoria · Inicio (borrador, fases 1 y 2)</title>
 <meta name="description" content="Industrias La Victoria S.A.S., industria colombiana desde 2002 de productos de aseo del hogar y cuidado personal. Marcas propias y maquila para terceros.">
 <script>document.documentElement.className+=' js';</script>
 <style>
@@ -143,6 +143,60 @@ section{position:relative}
 .stat-num .pend{font-size:.95rem;line-height:1.4;margin-bottom:.35rem}
 .stat-label{display:block;margin-top:.9rem;color:var(--muted);font-size:.98rem;line-height:1.5;max-width:22ch}
 
+
+/* ============ Encabezado de sección (compartido) ============ */
+.section{padding:clamp(4.5rem,9vw,8.5rem) 0}
+.tinted{background:var(--tint)}
+.deep{background:var(--blue-deep)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.5rem 4rem;align-items:end;margin-bottom:clamp(2.75rem,5vw,4.5rem)}
+.head .eyebrow{grid-column:1/-1;color:var(--blue);margin-bottom:-.25rem}
+.dark .head .eyebrow,.dark .eyebrow{color:var(--on-dark)}
+.h2{font-size:clamp(2.3rem,4.2vw,3.75rem);line-height:1.03;letter-spacing:-.032em;color:var(--blue)}
+.dark .h2{color:#fff}
+.head p{color:var(--muted);font-size:1.08rem;justify-self:start;max-width:44ch}
+.head-end{display:flex;flex-direction:column;align-items:flex-start;gap:1.4rem}
+
+/* =====================================================================
+   4. QUÉ HACEMOS (tarjetas en arco)
+   ===================================================================== */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem)}
+.biz-photo{aspect-ratio:5/6}
+.biz h3{margin:2rem 0 .75rem;font-size:1.6rem;letter-spacing:-.02em;color:var(--blue)}
+.biz p{color:var(--muted);margin-bottom:1.5rem;max-width:34ch}
+.biz .pend{white-space:normal}
+
+/* =====================================================================
+   5. MARCAS
+   ===================================================================== */
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+.brand-item a{display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-decoration:none}
+.disc{display:grid;place-items:center;width:min(100%,232px);aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--blue);overflow:hidden;transition:border-width .35s var(--ease)}
+.disc img{width:66%;height:auto;transition:transform .6s var(--ease)}
+.brand-item a:hover .disc img{transform:scale(1.06)}
+.brand-item a:hover .disc{border-width:3px}
+.brand-name{font-weight:700;font-size:1.05rem;color:var(--blue)}
+.brand-name small{display:block;margin-top:.2rem;font-weight:500;font-size:.85rem;color:var(--muted);text-align:center}
+.more{margin-top:clamp(3rem,5vw,4.5rem)}
+
+/* =====================================================================
+   6. MAQUILA
+   ===================================================================== */
+.maquila-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,7rem);align-items:center}
+.maquila-top .eyebrow{margin-bottom:1.6rem}
+.maquila-top .lead{margin:1.6rem 0 0;color:var(--on-dark);font-size:1.12rem;max-width:42ch}
+.clients{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:32px;padding:clamp(1.75rem,3vw,2.75rem)}
+.clients-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.5rem}
+.clients h3{font-size:1.15rem;letter-spacing:-.01em}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.logo-slot{display:grid;place-items:center;aspect-ratio:16/9;border-radius:14px;border:1px dashed rgba(255,255,255,.25);color:var(--on-dark);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.clients .pend{display:inline-block;margin-top:1.3rem;font-size:.78rem;white-space:normal}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);margin-top:clamp(4rem,7vw,6.5rem)}
+.pillar{position:relative;padding-top:1.6rem}
+.pillar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#fff;transform-origin:left}
+.pillar-n{display:block;font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--on-dark);margin-bottom:1rem}
+.pillar dt{font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin-bottom:.55rem}
+.pillar dd{color:var(--on-dark);max-width:34ch}
+
 /* Espacio de las fases siguientes (solo en este borrador) */
 .next-phase{margin:1rem auto 6rem;border:1.5px dashed var(--line);border-radius:24px;padding:5rem 2rem;text-align:center;color:var(--muted);font-weight:600}
 .next-phase b{display:block;color:var(--blue);font-size:1.2rem;margin-bottom:.3rem}
@@ -167,6 +221,28 @@ section{position:relative}
   .js .hero h1{animation:rise .9s var(--ease) .5s both}
   .js .hero-lead{animation:rise .9s var(--ease) .68s both}
   .js .hero .actions{animation:rise .9s var(--ease) .84s both}
+
+
+  /* Revelado general al entrar en pantalla: [data-reveal] recibe .in */
+  .js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}
+  .js [data-reveal].in{opacity:1;transform:none}
+
+  /* Tarjetas: la foto en arco se abre de abajo hacia arriba, una tras otra */
+  .js .biz[data-reveal]{opacity:1;transform:none}
+  .js .biz .biz-photo{clip-path:inset(100% 0 0 0 round 999px 999px 18px 18px);transition:clip-path 1.2s var(--ease-door);transition-delay:calc(var(--i,0) * 180ms)}
+  .js .biz .biz-photo > *{transform:scale(1.08);transition:transform 1.8s var(--ease);transition-delay:calc(var(--i,0) * 180ms)}
+  .js .biz .biz-text{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 180ms + 450ms)}
+  .js .biz.in .biz-photo{clip-path:inset(0 0 0 0 round 999px 999px 18px 18px)}
+  .js .biz.in .biz-photo > *{transform:none}
+  .js .biz.in .biz-text{opacity:1;transform:none}
+
+  /* Marcas: los círculos crecen levemente, uno a uno */
+  .js .brand-item[data-reveal]{transform:scale(.92)}
+  .js .brand-item[data-reveal].in{transform:none}
+
+  /* Maquila: la línea blanca superior de cada columna se dibuja */
+  .js .pillar::before{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 160ms)}
+  .js .pillar.in::before{transform:scaleX(1)}
 
   /* Cifras: cada columna se asienta y su línea vertical se dibuja al entrar en pantalla */
   .js .stat{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 120ms)}
@@ -194,6 +270,10 @@ section{position:relative}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.5rem}
   .stat:nth-child(3){padding-left:0}
   .stat:nth-child(3)::before{display:none}
+  .head{grid-template-columns:1fr}
+  .cards3{grid-template-columns:1fr;max-width:520px}
+  .brands{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:3rem}
+  .maquila-top,.pillars{grid-template-columns:1fr}
   .note{position:static;margin:.75rem var(--gutter) 0;width:fit-content}
 }
 @media (max-width:560px){
@@ -286,8 +366,133 @@ section{position:relative}
   </div>
 </section>
 
-<div class="wrap next-phase" aria-hidden="true">
-  <b>Fase 2</b>Secciones 4 a 6: qué hacemos, marcas y maquila
+<!-- =====================================================================
+     4. QUÉ HACEMOS
+     ===================================================================== -->
+<section class="section" id="que-hacemos" aria-labelledby="t-hacemos">
+  <span class="note">Sección 4, Qué hacemos. Cada tarjeta lleva a su página. La cuadrícula admite una tarjeta más</span>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Qué hacemos</p>
+      <h2 class="h2" id="t-hacemos" data-reveal style="--i:1">Productos para el día a día de los hogares</h2>
+      <p data-reveal style="--i:2">Dos líneas de producto y un servicio de fabricación para otras marcas.</p>
+    </div>
+    <div class="cards3">
+      <article class="biz" data-reveal style="--i:0">
+        <div class="ph arch biz-photo" role="img" aria-label="Espacio para foto de aseo del hogar">
+          <div class="ph-label">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <b>Aseo del hogar</b>
+            Ropa limpia y detergente
+          </div>
+        </div>
+        <div class="biz-text">
+          <h3>Aseo del hogar</h3>
+          <p>Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. <span class="pend">[POR VALIDAR: líneas]</span></p>
+          <a class="link" href="#">Ver aseo del hogar</a>
+        </div>
+      </article>
+      <article class="biz" data-reveal style="--i:1">
+        <div class="ph arch biz-photo" role="img" aria-label="Espacio para foto de cuidado personal">
+          <div class="ph-label">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <b>Cuidado personal</b>
+            Jabón y toalla
+          </div>
+        </div>
+        <div class="biz-text">
+          <h3>Cuidado personal</h3>
+          <p>Jabones y productos para el cuidado diario de toda la familia. <span class="pend">[POR VALIDAR: líneas]</span></p>
+          <a class="link" href="#">Ver cuidado personal</a>
+        </div>
+      </article>
+      <article class="biz" data-reveal style="--i:2">
+        <div class="ph arch biz-photo" role="img" aria-label="Espacio para foto de maquila">
+          <div class="ph-label">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 22l7-6 6 5 4-3 9 7" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <b>Maquila</b>
+            Laboratorio y planta
+          </div>
+        </div>
+        <div class="biz-text">
+          <h3>Maquila</h3>
+          <p>Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.</p>
+          <a class="link" href="#">Conocer la maquila</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     5. MARCAS
+     ===================================================================== -->
+<section class="section tinted" id="marcas" aria-labelledby="t-marcas">
+  <span class="note">Sección 5, Marcas. Cada marca lleva a su página</span>
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow" data-reveal>Marcas propias</p>
+      <h2 class="h2" id="t-marcas" data-reveal style="--i:1">Nuestras marcas</h2>
+      <p data-reveal style="--i:2">Marcas propias que llegan a los hogares colombianos.</p>
+    </div>
+    <ul class="brands">
+      <li class="brand-item" data-reveal style="--i:0"><a href="#">
+        <span class="disc"><img src="data:image/png;base64,%%marca-victory-recorte.png%%" alt="" width="360" height="185"></span>
+        <span class="brand-name">Victory</span>
+      </a></li>
+      <li class="brand-item" data-reveal style="--i:1"><a href="#">
+        <span class="disc"><img src="data:image/png;base64,%%marca-arras-recorte.png%%" alt="" width="360" height="107"></span>
+        <span class="brand-name">Arras</span>
+      </a></li>
+      <li class="brand-item" data-reveal style="--i:2"><a href="#">
+        <span class="disc"><img src="data:image/png;base64,%%marca-bow-recorte.png%%" alt="" width="360" height="184"></span>
+        <span class="brand-name">Bow</span>
+      </a></li>
+      <li class="brand-item" data-reveal style="--i:3"><a href="#">
+        <span class="disc"><img src="data:image/png;base64,%%marca-rio-ka-recorte.png%%" alt="" width="360" height="208"></span>
+        <span class="brand-name">Rio Ka</span>
+      </a></li>
+    </ul>
+    <div data-reveal style="--i:4"><a class="link more" href="#">Ver todas las marcas</a></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. MAQUILA
+     ===================================================================== -->
+<section class="section dark deep" id="maquila" aria-labelledby="t-maquila">
+  <span class="note">Sección 6, Maquila. El bloque de logos es opcional: depende de si se pueden mostrar los clientes</span>
+  <div class="wrap">
+    <div class="maquila-top">
+      <div>
+        <p class="eyebrow" data-reveal>Maquila</p>
+        <h2 class="h2" id="t-maquila" data-reveal style="--i:1">Fabricamos para tu marca</h2>
+        <p class="lead" data-reveal style="--i:2">Fórmulas y empaques a la medida del cliente, del desarrollo a la producción.</p>
+        <div class="actions" data-reveal style="--i:3">
+          <a class="btn btn-red" href="#">Contacto comercial</a>
+          <a class="btn btn-line" href="#">Conocer la maquila
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <div class="clients" data-reveal style="--i:2">
+        <div class="clients-head"><h3>Ya confiaron en nosotros</h3></div>
+        <div class="logos" aria-hidden="true">
+          <div class="logo-slot">Logo cliente</div><div class="logo-slot">Logo cliente</div><div class="logo-slot">Logo cliente</div>
+          <div class="logo-slot">Logo cliente</div><div class="logo-slot">Logo cliente</div><div class="logo-slot">Logo cliente</div>
+        </div>
+        <span class="pend">[POR VALIDAR: si se pueden mostrar los clientes]</span>
+      </div>
+    </div>
+    <dl class="pillars">
+      <div class="pillar" data-reveal style="--i:0"><span class="pillar-n">01</span><dt>Desarrollo</dt><dd>Fórmulas y empaques a la medida del cliente.</dd></div>
+      <div class="pillar" data-reveal style="--i:1"><span class="pillar-n">02</span><dt>Producción</dt><dd><span class="pend">[CAPACIDAD DE PLANTA]</span></dd></div>
+      <div class="pillar" data-reveal style="--i:2"><span class="pillar-n">03</span><dt>Calidad</dt><dd><span class="pend">[CERTIFICACIONES VIGENTES]</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="wrap next-phase" aria-hidden="true" style="margin-top:6rem">
+  <b>Fase 3</b>Secciones 7 a 11: planta, sostenibilidad, noticias, trabajemos juntos y pie
 </div>
 
 </main>
@@ -345,7 +550,7 @@ section{position:relative}
   }
 
   /* Revelado al entrar en pantalla */
-  var targets = document.querySelectorAll('.stats');
+  var targets = document.querySelectorAll('.stats, [data-reveal]');
   if (!('IntersectionObserver' in window)){
     targets.forEach(function(s){ s.classList.add('in'); });
     return;
@@ -358,7 +563,7 @@ section{position:relative}
       s.querySelectorAll('[data-count]').forEach(countUp);
       io.unobserve(s);
     });
-  }, {threshold:.35, rootMargin:'0px 0px -8% 0px'});
+  }, {threshold:.2, rootMargin:'0px 0px -8% 0px'});
   targets.forEach(function(s){ io.observe(s); });
 })();
 </script>
