@@ -1,6 +1,5 @@
 <!--CSS-->
-/* Círculos que flotan, con los nombres de las marcas deslizándose de fondo */
-.drift-word{position:absolute;left:0;top:56%;white-space:nowrap;font-size:clamp(7rem,15vw,14rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(11,42,99,.08);pointer-events:none;transform:translate3d(var(--x,0),-50%,0)}
+/* Círculos que flotan sobre un fondo de ondas */
 
 
 .brands{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem}
@@ -47,7 +46,6 @@
   .brand-item{width:calc(50% - .625rem)}
 }
 <!--HTML-->
-    <span class="drift-word" data-drift aria-hidden="true">%%BRAND_DRIFT%%</span>
     <ul class="brands">
 %%BRANDS%%
     </ul>
