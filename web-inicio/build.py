@@ -33,14 +33,15 @@ def svc_arcos(i, foto, alt, pos, tag, titulo, texto, enlace):
 
 
 SERVICIOS = [  # foto, texto alternativo, encuadre, etiqueta, título, texto, enlace
-    ("aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "Línea 01", "Aseo del hogar",
-     'Detergentes y jabones para lavar la ropa y limpiar cada espacio de la casa. '
-     '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver aseo del hogar"),
-    ("cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "Línea 02", "Cuidado personal",
+    ("aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "", "Cuidado de tu ropa",
+     'Detergentes y jabones para lavar la ropa. '
+     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
+    ("cuidado-hogar.webp", "Mano con guante sosteniendo un atomizador de limpieza", "64% 50%", "", "Cuidado de tu hogar",
+     'Productos para limpiar cada espacio de la casa. '
+     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
+    ("cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "", "Cuidado personal",
      'Jabones y productos para el cuidado diario de toda la familia. '
-     '<span class="pend">[POR VALIDAR: líneas]</span>', "Ver cuidado personal"),
-    ("maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
-     "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
+     '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
 ]
 
 
@@ -213,11 +214,10 @@ def partes(archivo):
     return css, html, js
 
 
-def armar(marcas, hacemos, pilares="p0"):
+def armar(marcas, hacemos):
     """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
     out = src
-    for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html"),
-                           ("PILARES", f"pilares-{pilares}.html")):
+    for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html")):
         css, html, js = partes(archivo)
         out = (out.replace(f"%%{clave}_CSS%%\n", css).replace(f"%%{clave}_HTML%%\n", html)
                   .replace(f"%%{clave}_JS%%\n", js))
@@ -233,12 +233,8 @@ def armar(marcas, hacemos, pilares="p0"):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PILARES_ELEGIDA = "p1"     # recorrido conectado
-PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, PILARES_ELEGIDA)]
-PAGINAS += [(f"inicio-marcas-v{n}.html", f"v{n}", HACEMOS_ELEGIDA, PILARES_ELEGIDA) for n in range(1, 7)]
-PAGINAS += [(f"inicio-hacemos-{h}.html", MARCAS_ELEGIDA, h, PILARES_ELEGIDA) for h in ("h1", "h2", "h3")]
-PAGINAS += [(f"inicio-maquila-{q}.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, q) for q in ("p0", "p2", "p3")]
-for nombre, marcas, hacemos, pilares in PAGINAS:
-    out = armar(marcas, hacemos, pilares)
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA)]
+for nombre, marcas, hacemos in PAGINAS:
+    out = armar(marcas, hacemos)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")
