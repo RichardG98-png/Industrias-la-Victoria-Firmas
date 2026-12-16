@@ -64,6 +64,33 @@ def brand_shelf(i, nombre, archivo, w, h, accent):
             f'<span class="sh-more">Ver productos {ARROW}</span></a></li>')
 
 
+def brand_cc(i, nombre, archivo, w, h, accent):
+    on = " is-on" if i == 0 else ""
+    return (f'        <li class="cc-item{on}" style="--accent:{accent}"><a href="#">'
+            f'<span class="cc-disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="cc-name">{nombre}</span><span class="cc-more">Ver productos {ARROW}</span></a></li>')
+
+
+def brand_sat(i, nombre, archivo, w, h, accent, total):
+    ang = round(-90 + i * 360 / total, 2)
+    sel = "true" if i == 0 else "false"
+    return (f'          <div class="sat" style="--a:{ang}deg;--accent:{accent}"><a href="#" aria-pressed="{sel}" '
+            f'data-name="{nombre}" aria-label="Ver {nombre} en el centro">'
+            f'<img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></a></div>')
+
+
+def brand_core(i, nombre, archivo, w, h, accent):
+    on = ' class="is-on"' if i == 0 else ""
+    return f'            <img{on} src="data:image/png;base64,%%{archivo}%%" alt="{nombre}" width="{w}" height="{h}">'
+
+
+def brand_rb(i, nombre, archivo, w, h, accent, copia=False):
+    tab = ' tabindex="-1"' if copia else ""
+    return (f'        <li class="rb" style="--accent:{accent}"><a href="#"{tab}>'
+            f'<span class="rb-disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="rb-name">{nombre}</span><span class="rb-more">Ver productos {ARROW}</span></a></li>')
+
+
 def cta(i, clase, foto, alt, titulo, texto):
     return f'''      <a class="cta-card{clase} arch" href="#" data-reveal data-tilt style="--i:{i}">
         <div class="ph">
@@ -103,6 +130,13 @@ FRAG = {
     "BRAND_TILES": "\n".join(brand_tile(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_SHELF": "\n".join(brand_shelf(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_TOTAL": str(len(MARCAS)),
+    "BRAND_CC": "\n".join(brand_cc(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_CC_DOTS": "".join(f'<button class="cc-dot" type="button" aria-label="Ver {m[0]}" aria-current="{str(k == 0).lower()}"></button>'
+                             for k, m in enumerate(MARCAS)),
+    "BRAND_SATS": "\n".join(brand_sat(k, *m, len(MARCAS)) for k, m in enumerate(MARCAS)),
+    "BRAND_CORE": "\n".join(brand_core(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_RB": "\n".join(brand_rb(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_RB_COPY": "\n".join(brand_rb(k, *m, copia=True) for k, m in enumerate(MARCAS)),
 
     "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
     "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
@@ -138,7 +172,9 @@ def armar(variante):
 # Página principal (variante elegida) y las tres variantes para comparar
 PRINCIPAL = "v1"
 for nombre, variante in [("inicio.html", PRINCIPAL), ("inicio-marcas-v1.html", "v1"),
-                         ("inicio-marcas-v2.html", "v2"), ("inicio-marcas-v3.html", "v3")]:
+                         ("inicio-marcas-v2.html", "v2"), ("inicio-marcas-v3.html", "v3"),
+                         ("inicio-marcas-v4.html", "v4"), ("inicio-marcas-v5.html", "v5"),
+                         ("inicio-marcas-v6.html", "v6")]:
     out = armar(variante)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")

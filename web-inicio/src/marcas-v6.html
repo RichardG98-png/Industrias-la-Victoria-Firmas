@@ -1,0 +1,44 @@
+<!--CSS-->
+/* Cinta de círculos: las marcas pasan despacio; al señalar una, se detiene y se destaca */
+.ribbon{display:flex;overflow:hidden;padding:2.5rem 0 3.5rem;margin-inline:calc(-1 * var(--gutter));-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.rb-track{display:flex;flex:none;gap:clamp(1.5rem,3vw,2.75rem);padding-right:clamp(1.5rem,3vw,2.75rem)}
+.rb{list-style:none;flex:none;width:clamp(170px,17vw,240px)}
+.rb:nth-child(even){margin-top:3rem}
+.rb a{display:flex;flex-direction:column;align-items:center;gap:1rem;text-decoration:none;color:var(--blue)}
+.rb-disc{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-soft);transition:translate .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease)}
+.rb-disc::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--accent);opacity:0;scale:.92;transition:opacity .5s var(--ease),scale .6s var(--ease)}
+.rb-disc img{width:66%;height:auto;transition:transform .6s var(--ease)}
+.rb-name{font-size:1.1rem;font-weight:800}
+.rb-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:-.55rem;font-size:.8rem;font-weight:700;color:var(--muted);opacity:0;translate:0 -4px;transition:opacity .45s var(--ease),translate .45s var(--ease)}
+.rb-more svg{width:14px}
+.rb a:hover .rb-disc,.rb a:focus-visible .rb-disc{translate:0 -10px;box-shadow:var(--shadow-lift);border-color:transparent}
+.rb a:hover .rb-disc::after,.rb a:focus-visible .rb-disc::after{opacity:1;scale:1}
+.rb a:hover .rb-disc img,.rb a:focus-visible .rb-disc img{transform:scale(1.08)}
+.rb a:hover .rb-more,.rb a:focus-visible .rb-more{opacity:1;translate:0 0}
+.rb a:focus-visible{outline:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .rb-track{animation:slide 38s linear infinite}
+  .ribbon:hover .rb-track,.ribbon:focus-within .rb-track{animation-play-state:paused}
+}
+/* Sin movimiento: la cinta se desliza con el dedo o el trackpad */
+@media (prefers-reduced-motion:reduce){
+  .ribbon{overflow-x:auto}
+  .rb-track[aria-hidden]{display:none}
+}
+html:not(.js) .ribbon{overflow-x:auto}
+html:not(.js) .rb-track[aria-hidden]{display:none}
+@media (max-width:760px){
+  .rb{width:150px}
+  .rb:nth-child(even){margin-top:2rem}
+  .rb-more{opacity:1;translate:0 0}
+}
+<!--HTML-->
+    <div class="ribbon" data-reveal style="--i:3">
+      <ul class="rb-track">
+%%BRAND_RB%%
+      </ul>
+      <ul class="rb-track" aria-hidden="true">
+%%BRAND_RB_COPY%%
+      </ul>
+    </div>
+<!--JS-->

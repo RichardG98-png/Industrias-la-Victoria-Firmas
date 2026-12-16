@@ -1,0 +1,67 @@
+<!--CSS-->
+/* Órbita: las marcas giran despacio alrededor de la elegida */
+.orbit{position:relative;width:min(100%,620px);aspect-ratio:1;margin:0 auto}
+.orbit-ring{position:absolute;inset:10%;border-radius:50%;border:1.5px dashed rgba(11,42,99,.18)}
+.orbit-ring.r2{inset:-2%;border:1px solid rgba(11,42,99,.08)}
+.orbit-spin{position:absolute;inset:0}
+.sat{position:absolute;left:50%;top:50%;width:20%;aspect-ratio:1;margin:-10% 0 0 -10%;transform:rotate(var(--a)) translate(200%) rotate(calc(-1 * var(--a)))}
+.sat a{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-soft);transition:scale .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.sat img{width:72%;height:auto}
+.sat a:hover{scale:1.1}
+.sat a[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 18%,transparent),var(--shadow-soft)}
+.sat a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.orbit-core{--accent:#E01A14;position:absolute;inset:27%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:var(--shadow-lift);text-decoration:none;color:var(--blue);isolation:isolate}
+.orbit-core::before{content:"";position:absolute;inset:-22%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 28%,transparent),transparent);transition:background .8s var(--ease)}
+.core-logos{display:grid;place-items:center;width:62%;margin-top:4%}
+.core-logos img{grid-area:1/1;width:100%;height:auto}
+.js .core-logos img{opacity:0;scale:.85;transition:opacity .6s var(--ease),scale .8s var(--ease)}
+.js .core-logos img.is-on{opacity:1;scale:1}
+html:not(.js) .core-logos img:not(:first-child){display:none}
+.core-more{display:inline-flex;white-space:nowrap;align-items:center;gap:.45rem;margin-top:1rem;font-size:.9rem;font-weight:700}
+.core-more svg{width:15px;transition:translate .4s var(--ease)}
+.orbit-core:hover .core-more svg{translate:4px 0}
+.orbit-hint{max-width:none;margin:1rem auto 0;text-align:center;font-size:.85rem;font-weight:600;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .js .orbit-spin{animation:orbit 70s linear infinite}
+  .js .sat a{animation:orbit 70s linear infinite reverse}
+  .orbit:hover .orbit-spin,.orbit:hover .sat a,.orbit:focus-within .orbit-spin,.orbit:focus-within .sat a{animation-play-state:paused}
+}
+@keyframes orbit{to{rotate:360deg}}
+@media (max-width:560px){
+  .sat{width:23%;margin:-11.5% 0 0 -11.5%;transform:rotate(var(--a)) translate(168%) rotate(calc(-1 * var(--a)))}
+  .orbit-core{inset:25%}
+  .core-more{font-size:.78rem;margin-top:.6rem}
+  .core-of{display:none}
+}
+<!--HTML-->
+    <div data-reveal style="--i:3">
+      <div class="orbit">
+        <span class="orbit-ring r2" aria-hidden="true"></span>
+        <span class="orbit-ring" aria-hidden="true"></span>
+        <a class="orbit-core" href="#">
+          <span class="core-logos">
+%%BRAND_CORE%%
+          </span>
+          <span class="core-more">Ver productos<span class="core-of">&nbsp;de&nbsp;<span class="core-name">Victory</span></span> %%ARROW%%</span>
+        </a>
+        <div class="orbit-spin">
+%%BRAND_SATS%%
+        </div>
+      </div>
+      <p class="orbit-hint">Toca una marca para verla en el centro</p>
+    </div>
+<!--JS-->
+  /* Órbita: al tocar una marca pasa al centro */
+  (function(){
+    var sats = [].slice.call(document.querySelectorAll('.sat a')); if (!sats.length) return;
+    var core = document.querySelector('.orbit-core'), logos = core.querySelectorAll('.core-logos img'), name = core.querySelector('.core-name');
+    sats.forEach(function(a, k){
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        sats.forEach(function(o, j){ o.setAttribute('aria-pressed', j === k); logos[j].classList.toggle('is-on', j === k); });
+        core.style.setProperty('--accent', a.parentNode.style.getPropertyValue('--accent'));
+        name.textContent = a.getAttribute('data-name');
+      });
+    });
+  })();
+

@@ -1,0 +1,79 @@
+<!--CSS-->
+/* Carrusel de círculos: la marca del centro crece y se tiñe con su color */
+.cc{--cw:clamp(210px,24vw,300px);position:relative}
+.cc-track{display:flex;gap:clamp(.5rem,2vw,1.5rem);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:1.5rem calc(50% - var(--cw) / 2) 1rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.cc-track::-webkit-scrollbar{display:none}
+.cc-track:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:12px}
+.cc-item{flex:0 0 var(--cw);scroll-snap-align:center;list-style:none}
+.cc-item a{display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-decoration:none;color:var(--blue)}
+.cc-disc{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow-soft);transition:scale .7s var(--ease),box-shadow .7s var(--ease),border-color .7s var(--ease)}
+.cc-disc::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 30%,transparent),transparent);opacity:0;transition:opacity .7s var(--ease)}
+.cc-disc img{width:66%;height:auto;transition:transform .7s var(--ease)}
+.cc-name{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;transition:opacity .5s var(--ease)}
+.cc-more{display:inline-flex;align-items:center;gap:.45rem;margin-top:-.6rem;font-size:.85rem;font-weight:700;color:var(--muted);transition:opacity .5s var(--ease)}
+.cc-more svg{width:15px}
+/* Con JavaScript: las de los lados se achican; la del centro sobresale */
+.js .cc-item:not(.is-on) .cc-disc{scale:.74}
+.js .cc-item:not(.is-on) .cc-name{opacity:.55}
+.js .cc-item:not(.is-on) .cc-more{opacity:0}
+.cc-item.is-on .cc-disc{border-color:color-mix(in srgb,var(--accent) 45%,#fff);box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 12%,transparent),var(--shadow-lift)}
+.cc-item.is-on .cc-disc::before{opacity:1}
+.cc-item.is-on a:hover .cc-disc img{transform:scale(1.07)}
+.cc-item.is-on a:hover .cc-more{color:var(--blue)}
+.cc-nav{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:1.2rem}
+.cc-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease)}
+.cc-btn:hover{background:var(--blue);color:#fff}
+.cc-btn svg{width:18px}
+.cc-prev svg{rotate:180deg}
+.cc-dots{display:flex;gap:.5rem}
+.cc-dot{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:rgba(11,42,99,.2);cursor:pointer;transition:width .45s var(--ease),background-color .45s var(--ease)}
+.cc-dot[aria-current="true"]{width:30px;background:var(--blue)}
+html:not(.js) .cc-nav{display:none}
+@media (max-width:760px){
+  .cc{--cw:56vw}
+  .cc-btn{width:44px;height:44px}
+}
+<!--HTML-->
+    <div class="cc" data-reveal style="--i:3">
+      <ul class="cc-track" tabindex="0" aria-label="Carrusel de marcas: usa las flechas para moverte">
+%%BRAND_CC%%
+      </ul>
+      <div class="cc-nav">
+        <button class="cc-btn cc-prev" type="button" aria-label="Marca anterior">%%ARROW%%</button>
+        <div class="cc-dots">%%BRAND_CC_DOTS%%</div>
+        <button class="cc-btn cc-next" type="button" aria-label="Marca siguiente">%%ARROW%%</button>
+      </div>
+    </div>
+<!--JS-->
+  /* Carrusel de marcas: la más cercana al centro queda activa */
+  (function(){
+    var root = document.querySelector('.cc'); if (!root) return;
+    var track = root.querySelector('.cc-track'), items = [].slice.call(track.children), dots = [].slice.call(root.querySelectorAll('.cc-dot'));
+    var on = -1, raf = 0;
+    function go(i){ i = Math.max(0, Math.min(items.length - 1, i)); var it = items[i];
+      track.scrollTo({left: it.offsetLeft + it.offsetWidth / 2 - track.clientWidth / 2, behavior: reduce ? 'auto' : 'smooth'}); }
+    function update(){ raf = 0; var mid = track.scrollLeft + track.clientWidth / 2, best = 0, d = 1e9;
+      items.forEach(function(it, k){ var c = Math.abs(it.offsetLeft + it.offsetWidth / 2 - mid); if (c < d){ d = c; best = k; } });
+      if (best === on) return; on = best;
+      items.forEach(function(it, k){ it.classList.toggle('is-on', k === on); });
+      dots.forEach(function(dt, k){ dt.setAttribute('aria-current', k === on); });
+    }
+    track.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(update); }, {passive:true});
+    window.addEventListener('resize', function(){ go(on); });
+    items.forEach(function(it, k){ it.querySelector('a').addEventListener('click', function(e){ if (k !== on){ e.preventDefault(); go(k); } }); });
+    root.querySelector('.cc-prev').addEventListener('click', function(){ go(on - 1); });
+    root.querySelector('.cc-next').addEventListener('click', function(){ go(on + 1); });
+    dots.forEach(function(dt, k){ dt.addEventListener('click', function(){ go(k); }); });
+    track.addEventListener('keydown', function(e){
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight'){ e.preventDefault(); go(on + 1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); go(on - 1); }
+    });
+    /* Empieza en la marca del medio para que se vea que hay más a ambos lados */
+    var mid = Math.floor(items.length / 2), it = items[mid];
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = it.offsetLeft + it.offsetWidth / 2 - track.clientWidth / 2;
+    track.style.scrollBehavior = '';
+    update();
+  })();
+
