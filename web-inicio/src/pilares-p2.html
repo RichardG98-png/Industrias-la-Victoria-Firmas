@@ -1,0 +1,54 @@
+<!--CSS-->
+/* Tarjetas de vidrio: flotan suavemente y una luz sigue al puntero por dentro y por el borde */
+.vidrios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.4vw,2.25rem);align-items:start;list-style:none;margin:clamp(4rem,7vw,6rem) 0 0;padding:0}
+.vidrio:nth-child(2){margin-top:3rem}
+.vidrio-in{--mx:50%;--my:0%;position:relative;overflow:hidden;padding:2rem 2rem 2.3rem;border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 60px -34px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+/* Borde fino que se enciende cerca del puntero */
+.vidrio-in::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(280px circle at var(--mx) var(--my),rgba(255,255,255,.7),rgba(255,255,255,.12) 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+/* Resplandor interior que sigue al puntero */
+.vidrio-in::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx) var(--my),rgba(120,165,255,.22),transparent 65%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.vidrio:hover .vidrio-in::after{opacity:1}
+.vidrio-ico{position:relative;display:grid;place-items:center;width:68px;height:68px;margin-bottom:2.4rem;border-radius:22px;background:linear-gradient(145deg,#fff,#C9D8F5);color:var(--blue);box-shadow:0 14px 30px -14px rgba(0,0,0,.6);transition:rotate .7s var(--ease),scale .7s var(--ease)}
+.vidrio-ico svg{width:28px;height:28px}
+.vidrio h3{position:relative;margin-bottom:.65rem;font-size:clamp(1.45rem,1.9vw,1.7rem);letter-spacing:-.02em;color:#fff}
+.vidrio p{position:relative;color:var(--on-dark);line-height:1.6;max-width:32ch}
+.vidrio:hover .vidrio-ico{rotate:-8deg;scale:1.08}
+@media (prefers-reduced-motion:no-preference){
+  .js .vidrio.in{animation:vidrio-float 8s ease-in-out infinite;animation-delay:calc(var(--i,0) * -2.6s)}
+  .vidrio:hover .vidrio-in{transform:translateY(-8px)}
+  .js .vidrio .vidrio-ico{scale:.4;opacity:0;transition:scale .9s var(--ease) calc(var(--i,0) * 160ms + 350ms),opacity .6s var(--ease) calc(var(--i,0) * 160ms + 350ms),rotate .7s var(--ease)}
+  .js .vidrio.in .vidrio-ico{scale:1;opacity:1}
+  .js .vidrio.in:hover .vidrio-ico{scale:1.08;transition-delay:0s}
+}
+@keyframes vidrio-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (max-width:1024px){
+  .vidrios{grid-template-columns:1fr;max-width:560px}
+  .vidrio:nth-child(2){margin-top:0}
+  .vidrio-in{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.3rem;padding:1.6rem}
+  .vidrio-ico{grid-row:span 2;width:56px;height:56px;margin:0;border-radius:18px}
+  .vidrio-ico svg{width:24px;height:24px}
+  .vidrio h3{font-size:1.35rem;align-self:end}
+}
+<!--HTML-->
+    <ul class="vidrios" data-vidrios>
+      <li class="vidrio" data-reveal style="--i:0"><div class="vidrio-in">
+        <span class="vidrio-ico" aria-hidden="true">%%ICO_DES%%</span>
+        <h3>Desarrollo</h3><p>Fórmulas y empaques a la medida del cliente.</p></div></li>
+      <li class="vidrio" data-reveal style="--i:1"><div class="vidrio-in">
+        <span class="vidrio-ico" aria-hidden="true">%%ICO_PRO%%</span>
+        <h3>Producción</h3><p><span class="pend">[CAPACIDAD DE PLANTA]</span></p></div></li>
+      <li class="vidrio" data-reveal style="--i:2"><div class="vidrio-in">
+        <span class="vidrio-ico" aria-hidden="true">%%ICO_CAL%%</span>
+        <h3>Calidad</h3><p><span class="pend">[CERTIFICACIONES VIGENTES]</span></p></div></li>
+    </ul>
+<!--JS-->
+  /* Tarjetas de vidrio: la luz sigue al puntero (solo con mouse) */
+  if (fine.matches) {
+    [].forEach.call(document.querySelectorAll('[data-vidrios] .vidrio-in'), function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }

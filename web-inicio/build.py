@@ -199,6 +199,11 @@ FRAG = {
 
 
 
+# Íconos de los pilares de maquila
+FRAG["ICO_DES"] = '<svg viewBox="0 0 24 24" fill="none"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.6"/></svg>'
+FRAG["ICO_PRO"] = '<svg viewBox="0 0 24 24" fill="none"><path d="M3 20V10l5 3V10l5 3V6l8 4v10H3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+FRAG["ICO_CAL"] = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
 def partes(archivo):
     """Separa un archivo de variante en sus partes CSS, HTML y JS."""
     v = (base / "src" / archivo).read_text(encoding="utf-8")
@@ -208,10 +213,11 @@ def partes(archivo):
     return css, html, js
 
 
-def armar(marcas, hacemos):
+def armar(marcas, hacemos, pilares="p0"):
     """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
     out = src
-    for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html")):
+    for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html"),
+                           ("PILARES", f"pilares-{pilares}.html")):
         css, html, js = partes(archivo)
         out = (out.replace(f"%%{clave}_CSS%%\n", css).replace(f"%%{clave}_HTML%%\n", html)
                   .replace(f"%%{clave}_JS%%\n", js))
@@ -227,10 +233,12 @@ def armar(marcas, hacemos):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA)]
-PAGINAS += [(f"inicio-marcas-v{n}.html", f"v{n}", HACEMOS_ELEGIDA) for n in range(1, 7)]
-PAGINAS += [(f"inicio-hacemos-{h}.html", MARCAS_ELEGIDA, h) for h in ("h1", "h2", "h3")]
-for nombre, marcas, hacemos in PAGINAS:
-    out = armar(marcas, hacemos)
+PILARES_ELEGIDA = "p0"     # columnas con línea superior (diseño actual)
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, PILARES_ELEGIDA)]
+PAGINAS += [(f"inicio-marcas-v{n}.html", f"v{n}", HACEMOS_ELEGIDA, PILARES_ELEGIDA) for n in range(1, 7)]
+PAGINAS += [(f"inicio-hacemos-{h}.html", MARCAS_ELEGIDA, h, PILARES_ELEGIDA) for h in ("h1", "h2", "h3")]
+PAGINAS += [(f"inicio-maquila-{q}.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, q) for q in ("p1", "p2", "p3")]
+for nombre, marcas, hacemos, pilares in PAGINAS:
+    out = armar(marcas, hacemos, pilares)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")

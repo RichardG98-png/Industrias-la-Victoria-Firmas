@@ -1,0 +1,86 @@
+<!--CSS-->
+/* Recorrido: tres pasos unidos por una línea que se llena; el paso activo se ilumina */
+.ruta{margin-top:clamp(4rem,7vw,6rem)}
+.ruta-label{margin-bottom:2.2rem;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark)}
+.ruta-list{--gap:clamp(1rem,2vw,2rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);list-style:none;margin:0;padding:0}
+.paso{position:relative;cursor:default}
+/* Tramo de línea que une un paso con el siguiente (base tenue + relleno blanco) */
+.paso:not(:last-child)::before,.paso:not(:last-child)::after{content:"";position:absolute;top:31px;left:76px;width:calc(100% + var(--gap) - 88px);height:2px;border-radius:2px;background:var(--line-dark)}
+.paso:not(:last-child)::after{background:linear-gradient(90deg,#fff,#9FC0FF);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.paso.hecho::after{transform:scaleX(1)}
+.paso-nodo{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(255,255,255,.03);color:#fff;transition:background-color .5s var(--ease),color .5s var(--ease),border-color .5s var(--ease),scale .5s var(--ease)}
+.paso-nodo svg{width:26px;height:26px}
+/* Halo que respira alrededor del paso activo */
+.paso-nodo::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,255,255,.35);opacity:0;scale:.8;transition:opacity .5s var(--ease),scale .5s var(--ease)}
+.paso-card{margin-top:1.6rem;padding:1.7rem 1.7rem 1.9rem;border-radius:26px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:background-color .6s var(--ease),border-color .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+.paso-card h3{margin-bottom:.6rem;font-size:1.5rem;letter-spacing:-.02em;color:#fff}
+.paso-card p{color:var(--on-dark);max-width:34ch;line-height:1.6}
+.paso.activo .paso-nodo{background:#fff;color:var(--blue);border-color:#fff;scale:1.06}
+.paso.activo .paso-nodo::before{opacity:1;scale:1}
+.paso.activo .paso-card{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.2);transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:no-preference){
+  .paso.activo .paso-nodo::before{animation:halo 2.4s ease-in-out infinite}
+  .js .paso .paso-card{opacity:0;translate:0 24px;transition:opacity .9s var(--ease) calc(var(--i,0) * 180ms + 250ms),translate .9s var(--ease) calc(var(--i,0) * 180ms + 250ms),background-color .6s var(--ease),border-color .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+  .js .paso.in .paso-card{opacity:1;translate:none}
+}
+@keyframes halo{0%,100%{scale:1;opacity:1}50%{scale:1.14;opacity:.25}}
+@media (max-width:1024px){
+  /* En pantallas angostas el recorrido baja en vertical */
+  .ruta-list{grid-template-columns:1fr;--gap:1.4rem}
+  .paso{display:grid;grid-template-columns:56px minmax(0,1fr);gap:1.1rem;align-items:start}
+  .paso-nodo{width:56px;height:56px}
+  .paso-nodo svg{width:22px;height:22px}
+  .paso-card{margin-top:0;padding:1.4rem 1.4rem 1.5rem}
+  .paso-card h3{font-size:1.3rem}
+  .paso:not(:last-child)::before,.paso:not(:last-child)::after{top:66px;left:27px;width:2px;height:calc(100% + var(--gap) - 76px)}
+  .paso:not(:last-child)::after{transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,#fff,#9FC0FF)}
+  .paso.hecho::after{transform:scaleY(1)}
+  .paso.activo .paso-card{transform:none}
+}
+<!--HTML-->
+    <div class="ruta" data-ruta>
+      <p class="ruta-label" data-reveal>Cómo trabajamos</p>
+      <ol class="ruta-list">
+        <li class="paso activo" data-reveal style="--i:0" tabindex="0">
+          <span class="paso-nodo" aria-hidden="true">%%ICO_DES%%</span>
+          <div class="paso-card"><h3>Desarrollo</h3><p>Fórmulas y empaques a la medida del cliente.</p></div></li>
+        <li class="paso" data-reveal style="--i:1" tabindex="0">
+          <span class="paso-nodo" aria-hidden="true">%%ICO_PRO%%</span>
+          <div class="paso-card"><h3>Producción</h3><p><span class="pend">[CAPACIDAD DE PLANTA]</span></p></div></li>
+        <li class="paso" data-reveal style="--i:2" tabindex="0">
+          <span class="paso-nodo" aria-hidden="true">%%ICO_CAL%%</span>
+          <div class="paso-card"><h3>Calidad</h3><p><span class="pend">[CERTIFICACIONES VIGENTES]</span></p></div></li>
+      </ol>
+    </div>
+<!--JS-->
+  /* Recorrido de maquila: avanza solo de un paso al siguiente; al señalar uno, se detiene ahí */
+  (function () {
+    var ruta = document.querySelector('[data-ruta]');
+    if (!ruta) return;
+    var pasos = [].slice.call(ruta.querySelectorAll('.paso'));
+    var actual = 0, timer = null, visible = false, quieto = false;
+    function marcar(n) {
+      actual = n;
+      pasos.forEach(function (p, i) { p.classList.toggle('activo', i === n); p.classList.toggle('hecho', i < n); });
+    }
+    function parar() { clearInterval(timer); timer = null; }
+    function andar() {
+      parar();
+      if (reduce.matches || !visible || quieto) return;
+      timer = setInterval(function () { marcar((actual + 1) % pasos.length); }, 2800);
+    }
+    pasos.forEach(function (p, i) {
+      p.addEventListener('mouseenter', function () { quieto = true; parar(); marcar(i); });
+      p.addEventListener('focus', function () { quieto = true; parar(); marcar(i); });
+      p.addEventListener('click', function () { quieto = true; parar(); marcar(i); });
+    });
+    ruta.addEventListener('mouseleave', function () { quieto = false; andar(); });
+    ruta.addEventListener('focusout', function (e) { if (!ruta.contains(e.relatedTarget)) { quieto = false; andar(); } });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) andar(); else parar();
+      }, { threshold: .35 }).observe(ruta);
+    }
+    marcar(0);
+  })();
