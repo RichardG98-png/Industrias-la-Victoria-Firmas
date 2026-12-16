@@ -85,7 +85,7 @@ MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
 
 
 def brand(i, nombre, archivo, w, h, accent):
-    return (f'      <li class="brand-item" data-reveal style="--i:{i}"><a href="#">'
+    return (f'      <li class="brand-item" data-reveal style="--i:{i};--accent:{accent}"><a href="#" aria-label="Marca {nombre}">'
             f'<span class="disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
             f'<span class="brand-name">{nombre}</span></a></li>')
 
