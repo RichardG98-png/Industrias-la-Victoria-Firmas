@@ -233,8 +233,7 @@ def armar(marcas, hacemos, extra=None):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, None),
-           ("inicio-scroll.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro")]  # versión con animaciones de scroll
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro")]  # con animaciones de scroll
 for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")
