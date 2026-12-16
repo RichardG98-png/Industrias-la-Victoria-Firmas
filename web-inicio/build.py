@@ -212,13 +212,15 @@ def partes(archivo):
     return css, html, js
 
 
-def armar(marcas, hacemos):
+def armar(marcas, hacemos, extra=None):
     """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
     out = src
     for clave, archivo in (("MARCAS", f"marcas-{marcas}.html"), ("HACEMOS", f"hacemos-{hacemos}.html")):
         css, html, js = partes(archivo)
         out = (out.replace(f"%%{clave}_CSS%%\n", css).replace(f"%%{clave}_HTML%%\n", html)
                   .replace(f"%%{clave}_JS%%\n", js))
+    css, _, js = partes(f"{extra}.html") if extra else ("", "", "")
+    out = out.replace("%%EXTRA_CSS%%\n", css).replace("%%EXTRA_JS%%\n", js)
     # 1) fragmentos (pueden contener a su vez %%archivo%%)
     out = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: FRAG[m.group(1)], out)
     # 2) archivos en base64
@@ -231,8 +233,9 @@ def armar(marcas, hacemos):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA)]
-for nombre, marcas, hacemos in PAGINAS:
-    out = armar(marcas, hacemos)
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, None),
+           ("inicio-scroll.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro")]  # versión con animaciones de scroll
+for nombre, marcas, hacemos, extra in PAGINAS:
+    out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")
