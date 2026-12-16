@@ -1,0 +1,39 @@
+<!--CSS-->
+/* Repisa: cinco arcos en ola, cada uno teñido con el color de su marca */
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem;align-items:start;padding-bottom:3rem}
+.sh:nth-child(even){margin-top:3rem}
+.sh{min-width:0}
+.sh a{position:relative;display:flex;flex-direction:column;align-items:center;aspect-ratio:3/4.7;padding:1.4rem 1rem 1.5rem;border-radius:50% 50% 26px 26px / 32% 32% 26px 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 18%,#fff) 0%,#fff 72%);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);box-shadow:var(--shadow-soft);text-decoration:none;color:var(--blue);overflow:hidden;isolation:isolate;transition:box-shadow .6s var(--ease),transform .6s var(--ease)}
+.sh-num{transition:color .5s var(--ease);font-size:clamp(2.6rem,4vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:color-mix(in srgb,var(--accent) 40%,#fff);transition:opacity .5s var(--ease)}
+.sh-disc{display:grid;place-items:center;width:84%;aspect-ratio:1;margin:auto 0;border-radius:50%;background:#fff;box-shadow:0 18px 34px -16px color-mix(in srgb,var(--accent) 60%,rgba(7,28,69,.5));transition:translate .7s var(--ease),box-shadow .7s var(--ease)}
+.sh-disc img{width:74%;height:auto;transition:transform .7s var(--ease)}
+.sh-name{font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
+.sh-more{display:inline-flex;align-items:center;gap:.4rem;margin-top:.35rem;font-size:.8rem;font-weight:700;color:var(--muted);transition:color .4s var(--ease)}
+.sh-more svg{width:14px;transition:translate .4s var(--ease)}
+.sh a:hover{box-shadow:var(--shadow-lift)}
+.sh a:hover .sh-num{transition:color .5s var(--ease);color:color-mix(in srgb,var(--accent) 70%,#fff)}
+.sh a:hover .sh-disc{translate:0 -10px}
+.sh a:hover .sh-disc img{transform:scale(1.08)}
+.sh a:hover .sh-more{color:var(--blue)}
+.sh a:hover .sh-more svg{translate:4px 0}
+.sh a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.shelf-hint{display:none}
+/* Tablet y celular: carrusel que se desliza con el dedo */
+@media (max-width:1024px){
+  .shelf{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding:1rem var(--gutter) 2.5rem;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .sh{flex:0 0 31%;scroll-snap-align:start}
+  .sh a{box-shadow:0 10px 18px -14px rgba(7,28,69,.35)}
+  .sh:nth-child(even){margin-top:0}
+  .shelf-hint{display:flex;align-items:center;gap:.5rem;margin-top:0;font-size:.82rem;font-weight:700;color:var(--muted)}
+  .shelf-hint svg{width:16px;height:16px;flex:none}
+}
+@media (max-width:760px){
+  .sh{flex-basis:64%}
+}
+<!--HTML-->
+    <ul class="shelf" data-reveal style="--i:3">
+%%BRAND_SHELF%%
+    </ul>
+    <p class="shelf-hint" aria-hidden="true">Desliza para ver las %%BRAND_TOTAL%% marcas %%ARROW%%</p>
+<!--JS-->

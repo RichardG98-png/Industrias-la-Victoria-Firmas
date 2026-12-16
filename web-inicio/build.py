@@ -35,6 +35,7 @@ MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
     ("Arras", "marca-arras-recorte.png", 360, 107, "#F2CC00"),
     ("Bow", "marca-bow-recorte.png", 360, 184, "#D7262E"),
     ("Rio Ka", "marca-rio-ka-recorte.png", 360, 208, "#4A2A8C"),
+    ("SuperMatic", "marca-supermatic-recorte.png", 216, 129, "#F2350A"),
 ]
 
 
@@ -46,6 +47,21 @@ def brand_panel(i, nombre, archivo, w, h, accent):
             f'<span class="b-logo"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
             f'<span class="b-foot"><span class="b-name">{nombre}</span>'
             f'<span class="b-go" aria-hidden="true">{ARROW}</span></span></a></li>')
+
+
+def brand_tile(i, nombre, archivo, w, h, accent):
+    return (f'      <li class="bt" data-reveal style="--i:{i};--accent:{accent}"><a href="#">'
+            f'<span class="bt-win"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="bt-foot"><span class="bt-name">{nombre}<small>Ver productos</small></span>'
+            f'<span class="bt-go" aria-hidden="true">{ARROW}</span></span></a></li>')
+
+
+def brand_shelf(i, nombre, archivo, w, h, accent):
+    return (f'      <li class="sh" style="--accent:{accent}"><a href="#" data-tilt>'
+            f'<span class="sh-num" aria-hidden="true">0{i + 1}</span>'
+            f'<span class="sh-disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="sh-name">{nombre}</span>'
+            f'<span class="sh-more">Ver productos {ARROW}</span></a></li>')
 
 
 def cta(i, clase, foto, alt, titulo, texto):
@@ -84,6 +100,9 @@ FRAG = {
              "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
     ]),
     "BRAND_PANELS": "\n".join(brand_panel(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_TILES": "\n".join(brand_tile(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_SHELF": "\n".join(brand_shelf(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_TOTAL": str(len(MARCAS)),
 
     "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
     "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
@@ -97,11 +116,29 @@ FRAG = {
     ]),
 }
 
-# 1) fragmentos (pueden contener a su vez %%archivo%%)
-out = re.sub(r"%%([A-Z_]+)%%", lambda m: FRAG[m.group(1)], src)
-# 2) archivos en base64
-out = re.sub(r"%%([\w./\-]+\.\w+)%%",
-             lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
-assert "%%" not in out, "Quedó un marcador sin reemplazar"
-(base / "inicio.html").write_text(out, encoding="utf-8")
-print(f"inicio.html: {len(out) / 1024:.0f} KB")
+
+
+def armar(variante):
+    """Arma la página con la variante indicada de la sección Marcas (src/marcas-vN.html)."""
+    v = (base / "src" / f"marcas-{variante}.html").read_text(encoding="utf-8")
+    _, resto = v.split("<!--CSS-->\n", 1)
+    css, resto = resto.split("<!--HTML-->\n", 1)
+    html, js = resto.split("<!--JS-->\n", 1)
+    out = (src.replace("%%MARCAS_CSS%%\n", css).replace("%%MARCAS_HTML%%\n", html)
+              .replace("%%MARCAS_JS%%\n", js))
+    # 1) fragmentos (pueden contener a su vez %%archivo%%)
+    out = re.sub(r"%%([A-Z_]+)%%", lambda m: FRAG[m.group(1)], out)
+    # 2) archivos en base64
+    out = re.sub(r"%%([\w./\-]+\.\w+)%%",
+                 lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
+    assert "%%" not in out, "Quedó un marcador sin reemplazar"
+    return out
+
+
+# Página principal (variante elegida) y las tres variantes para comparar
+PRINCIPAL = "v1"
+for nombre, variante in [("inicio.html", PRINCIPAL), ("inicio-marcas-v1.html", "v1"),
+                         ("inicio-marcas-v2.html", "v2"), ("inicio-marcas-v3.html", "v3")]:
+    out = armar(variante)
+    (base / nombre).write_text(out, encoding="utf-8")
+    print(f"{nombre}: {len(out) / 1024:.0f} KB")

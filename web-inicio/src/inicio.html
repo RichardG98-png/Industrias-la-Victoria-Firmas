@@ -205,29 +205,7 @@ section[id]{scroll-margin-top:84px}
 /* =====================================================================
    5. MARCAS
    ===================================================================== */
-/* Paneles en arco: el que se señala se abre y se vuelve azul con la luz de su marca */
-.b-panels{display:flex;gap:1rem;height:clamp(420px,38vw,520px)}
-.b-panel{--r:28px;flex:1 1 0;min-width:0;transition:flex-grow .8s var(--ease)}
-.b-panel a{position:relative;display:flex;flex-direction:column;height:100%;border-radius:150px 150px var(--r) var(--r);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft);text-decoration:none;color:var(--blue);overflow:hidden;isolation:isolate;transition:background-color .6s var(--ease),border-color .6s var(--ease),box-shadow .6s var(--ease)}
-/* Luz del color de la marca (solo se ve en el panel abierto) */
-.b-panel a::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 50% 42%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 70%),radial-gradient(90% 60% at 50% 110%,rgba(47,100,200,.45),transparent 70%);opacity:0;transition:opacity .7s var(--ease)}
-.b-num{position:absolute;top:1.6rem;left:50%;translate:-50% 0;font-size:.75rem;font-weight:700;letter-spacing:.16em;color:var(--muted);transition:color .5s var(--ease)}
-.b-logo{flex:1;display:grid;place-items:center;padding:3.5rem 1.2rem 0}
-.b-logo img{width:min(100%,180px);height:auto;transition:width .8s var(--ease),transform .8s var(--ease),filter .6s var(--ease)}
-.b-foot{display:flex;align-items:center;justify-content:center;gap:0;padding:0 1.4rem 1.6rem;min-height:5rem}
-.b-name{font-weight:800;font-size:1.1rem;letter-spacing:-.01em;white-space:nowrap;transition:font-size .6s var(--ease)}
-.b-go{display:grid;place-items:center;flex:none;width:0;height:46px;border-radius:50%;background:#fff;color:var(--blue);opacity:0;overflow:hidden;transition:width .6s var(--ease),opacity .4s var(--ease),transform .5s var(--ease)}
-/* Panel abierto: el último señalado, o el que tiene el foco */
-.b-panels:not(:hover) .b-panel.is-on,.b-panel:hover,.b-panel:focus-within{flex-grow:2.5}
-.b-panels:not(:hover) .is-on a,.b-panel:hover a,.b-panel a:focus-visible{background:var(--blue-deep);border-color:var(--blue-deep);box-shadow:var(--shadow-lift);color:#fff}
-.b-panels:not(:hover) .is-on a::before,.b-panel:hover a::before,.b-panel a:focus-visible::before{opacity:1}
-.b-panels:not(:hover) .is-on .b-num,.b-panel:hover .b-num,.b-panel a:focus-visible .b-num{color:var(--on-dark)}
-.b-panels:not(:hover) .is-on .b-logo img,.b-panel:hover .b-logo img,.b-panel a:focus-visible .b-logo img{width:min(84%,320px);filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
-.b-panels:not(:hover) .is-on .b-foot,.b-panel:hover .b-foot,.b-panel a:focus-visible .b-foot{justify-content:space-between}
-.b-panels:not(:hover) .is-on .b-name,.b-panel:hover .b-name,.b-panel a:focus-visible .b-name{font-size:1.6rem}
-.b-panels:not(:hover) .is-on .b-go,.b-panel:hover .b-go,.b-panel a:focus-visible .b-go{width:46px;opacity:1}
-.b-panel a:hover .b-go{transform:rotate(-45deg)}
-.b-panel a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+%%MARCAS_CSS%%
 .more{margin-top:clamp(3rem,5vw,4.5rem)}
 
 /* =====================================================================
@@ -437,8 +415,6 @@ section[id]{scroll-margin-top:84px}
   .stat:nth-child(3){padding-left:0}
   .stat:nth-child(3)::before{display:none}
   .cards3{grid-template-columns:1fr;max-width:520px}
-  .b-panels{height:400px;gap:.75rem}
-  .b-name{font-size:1rem}
   .story-photo,.story-card{grid-area:auto;width:100%}
   .story-card{margin-top:-3rem;width:calc(100% - 2rem);justify-self:center}
   .pill-banner{grid-template-columns:1fr;border-radius:40px}
@@ -446,18 +422,6 @@ section[id]{scroll-margin-top:84px}
   .pill-copy{padding:2.5rem 2rem}
   .cta-card{aspect-ratio:1/1;--arch-y:50%}
   .foot-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:760px){
-  /* En celular: cuadrícula 2×2, todo visible, sin paneles que se abran */
-  .b-panels{display:grid;grid-template-columns:1fr 1fr;height:auto;gap:.75rem}
-  .b-panel a{aspect-ratio:3/4;border-radius:50% 50% 22px 22px / 38% 38% 22px 22px}
-  .b-logo{padding:2.6rem .8rem 0}
-  .b-logo img,.b-panels:not(:hover) .is-on .b-logo img,.b-panel:hover .b-logo img{width:min(100%,150px)}
-  .b-foot{min-height:3.6rem;padding:0 1rem 1.1rem}
-  .b-num{top:1.1rem}
-  .b-panels:not(:hover) .is-on .b-name,.b-panel:hover .b-name{font-size:1rem}
-  .b-go{display:none}
-  .b-panels:not(:hover) .is-on .b-foot,.b-panel:hover .b-foot{justify-content:center}
 }
 @media (max-width:560px){
   .stat{padding:.4rem 1rem}
@@ -580,9 +544,7 @@ section[id]{scroll-margin-top:84px}
       <h2 class="h2" id="t-marcas" data-reveal style="--i:1">Nuestras marcas</h2>
       <p data-reveal style="--i:2">Marcas propias que llegan a los hogares colombianos.</p>
     </div>
-    <ul class="b-panels">
-%%BRAND_PANELS%%
-    </ul>
+%%MARCAS_HTML%%
     <div class="more" data-reveal style="--i:4"><a class="link" href="#">Ver todas las marcas %%ARROW%%</a></div>
   </div>
 </section>
@@ -794,12 +756,7 @@ section[id]{scroll-margin-top:84px}
   document.getElementById('year').textContent = new Date().getFullYear();
   document.getElementById('to-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });
 
-  /* Marcas: el panel abierto se queda en el último que se señaló */
-  [].forEach.call(document.querySelectorAll('.b-panel'), function(p, k, all){
-    function open(){ [].forEach.call(all, function(o){ o.classList.toggle('is-on', o === p); }); }
-    p.addEventListener('mouseenter', open); p.addEventListener('focusin', open);
-  });
-
+%%MARCAS_JS%%
   /* Titular: cada palabra sube desde su máscara */
   document.querySelectorAll('[data-split]').forEach(function(h){
     var text = h.textContent.trim();
