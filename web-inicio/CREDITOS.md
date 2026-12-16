@@ -19,4 +19,4 @@ Las fotos de esta maqueta son **de referencia** y deben reemplazarse por fotos p
 
 Fotos bajo la licencia de Unsplash (https://unsplash.com/license). Los enlaces usan el identificador de la imagen; verificar autor y licencia antes de publicar.
 
-Logo de clientes: `assets/cliente-d1.png` (Tiendas D1) tomado de Wikimedia Commons (`File:Tiendas_D1_logo.png`). Es una marca registrada de su titular: mostrarlo requiere autorización del cliente. Éxito, Makro y Carulla aparecen como texto hasta tener sus logos oficiales.
+Logos de clientes (`assets/cliente-*.webp`): Tiendas D1, Éxito, Corporación Favorita, AJE y 3A Hard Discount, entregados por Industrias La Victoria. Son marcas registradas de sus titulares: mostrarlos requiere autorización de cada cliente.

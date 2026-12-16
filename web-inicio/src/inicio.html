@@ -241,7 +241,7 @@ section{position:relative}
 .clients:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-100%)}}
 .logo-tile{display:grid;place-items:center;flex:none;width:172px;height:92px;border-radius:18px;background:#fff;color:var(--blue);padding:.7rem 1rem;text-align:center}
-.logo-tile img{max-height:70px;width:auto}
+.logo-tile img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
 .logo-tile b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1}
 .logo-tile small{display:block;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
 .clients .pend{display:inline-block;margin:1.4rem clamp(1.75rem,3vw,2.5rem) 0;font-size:.78rem}
@@ -586,7 +586,7 @@ section{position:relative}
 <section class="section dark maquila grain" id="maquila" aria-labelledby="t-maquila">
   <div class="dots" aria-hidden="true"></div>
   <span class="deco-arch" aria-hidden="true"></span>
-  <span class="note">Maquila. Clientes como referencia: confirmar autorización. Éxito, Makro y Carulla con logo oficial pendiente</span>
+  <span class="note">Maquila. Logos de clientes: confirmar autorización de cada empresa antes de publicar</span>
   <div class="wrap">
     <div class="maquila-top">
       <div>
@@ -600,7 +600,7 @@ section{position:relative}
       </div>
       <div class="clients" data-reveal style="--i:2">
         <h3>Ya confiaron en nosotros</h3>
-        <p class="sr-only">Clientes: Tiendas D1, Éxito, Makro y Carulla.</p>
+        <p class="sr-only">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE y 3A Hard Discount.</p>
         <div class="marquee" aria-hidden="true"><div class="track">%%LOGOS_A%%</div><div class="track">%%LOGOS_A%%</div></div>
         <div class="marquee rev" aria-hidden="true"><div class="track">%%LOGOS_B%%</div><div class="track">%%LOGOS_B%%</div></div>
         <span class="pend">[POR VALIDAR: autorización para mostrar los logos de clientes]</span>

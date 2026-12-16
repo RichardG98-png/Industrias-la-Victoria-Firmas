@@ -48,12 +48,18 @@ def cta(i, clase, foto, alt, titulo, texto):
       </a>'''
 
 
-D1 = '<div class="logo-tile"><img src="data:image/png;base64,%%cliente-d1.png%%" alt="" width="305" height="380"></div>'
+def logo(archivo, w, h):
+    return (f'<div class="logo-tile"><img src="data:image/webp;base64,%%{archivo}%%" '
+            f'alt="" width="{w}" height="{h}"></div>')
 
 
-def word(nombre):
-    # Marcador hasta tener el logo oficial del cliente
-    return f'<div class="logo-tile"><span><b>{nombre}</b><small>Logo pendiente</small></span></div>'
+L = {
+    "d1": logo("cliente-d1.webp", 140, 140),
+    "exito": logo("cliente-exito.webp", 140, 140),
+    "favorita": logo("cliente-favorita.webp", 320, 113),
+    "aje": logo("cliente-aje.webp", 320, 116),
+    "3a": logo("cliente-3a.webp", 256, 140),
+}
 
 
 FRAG = {
@@ -74,8 +80,8 @@ FRAG = {
         brand(2, "Bow", "marca-bow-recorte.png", 360, 184),
         brand(3, "Rio Ka", "marca-rio-ka-recorte.png", 360, 208),
     ]),
-    "LOGOS_A": D1 + word("Éxito") + word("Makro") + word("Carulla"),
-    "LOGOS_B": word("Carulla") + word("Makro") + D1 + word("Éxito"),
+    "LOGOS_A": L["d1"] + L["exito"] + L["favorita"] + L["aje"] + L["3a"],
+    "LOGOS_B": L["aje"] + L["3a"] + L["d1"] + L["favorita"] + L["exito"],
     "CTAS": "\n".join([
         cta(0, " contact", "cta-comercial.webp", "Apretón de manos en una reunión", "Contacto comercial",
             "Cotiza un producto o consulta por maquila."),
