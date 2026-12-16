@@ -15,27 +15,27 @@
 .brand-item a:focus-visible .brand-name{text-decoration:underline}
 .brand-name{font-weight:700;font-size:1.05rem;color:var(--blue)}
 @keyframes disc-move{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(5px,-9px) rotate(2deg)}50%{transform:translate(0,-14px) rotate(0deg)}75%{transform:translate(-5px,-7px) rotate(-2deg)}}
-/* Fondo animado de la sección: ondas circulares que salen del centro sobre un patrón de puntos */
+/* Fondo animado con tema de lavado: una cinta de tela que ondea, ondas de agua limpia y un brillo de superficie recién limpiada */
 #marcas{position:relative;isolation:isolate}
-.mb-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
-  background:radial-gradient(60% 55% at 50% 62%,rgba(58,120,240,.14),transparent 70%)}
-.mb-bg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(11,42,99,.16) 1px,transparent 1.4px);background-size:24px 24px;-webkit-mask-image:radial-gradient(55% 60% at 50% 62%,#000,transparent 75%);mask-image:radial-gradient(55% 60% at 50% 62%,#000,transparent 75%)}
-.mb-bg span{position:absolute;left:50%;top:62%;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;border:2px solid rgba(58,120,240,.3);background:radial-gradient(circle,transparent 62%,rgba(58,120,240,.05) 100%);opacity:0;scale:.25}
-.mb-bg span:nth-child(1){opacity:.9;scale:.35}
-.mb-bg span:nth-child(2){opacity:.6;scale:.6}
-.mb-bg span:nth-child(3){opacity:.35;scale:.85}
-@keyframes mb-ring{0%{scale:.2;opacity:0}15%{opacity:1}100%{scale:1.15;opacity:0}}
+.mb-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60% 55% at 50% 60%,rgba(58,120,240,.10),transparent 70%)}
+.mb-bg svg{position:absolute;left:0;width:max(200%,2400px);max-width:none}
+.mb-silk{top:60%;height:300px;translate:0 -50%;opacity:.9}
+.mb-wave{bottom:0;height:150px}
+.mb-wave + .mb-wave{height:120px}
+.mb-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%,transparent 100%);transform:translateX(-120%) skewX(-14deg);opacity:0}
+@keyframes mb-flow{to{transform:translateX(-50%)}}
+@keyframes mb-sheen{0%{transform:translateX(-120%) skewX(-14deg);opacity:0}5%{opacity:1}45%{transform:translateX(330%) skewX(-14deg);opacity:1}50%,100%{transform:translateX(330%) skewX(-14deg);opacity:0}}
 @media (prefers-reduced-motion:no-preference){
   .js .brand-item[data-reveal]{scale:.86;transition:opacity 1s var(--ease),translate 1s var(--ease),scale 1s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}
   .js .brand-item[data-reveal].in{scale:1}
   /* Cada círculo se mece suavemente, a su propio ritmo */
   .js .brand-item.in .disc{animation:disc-move 9s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.8s)}
   .js .brand-item:nth-child(even).in .disc{animation-duration:10.5s;animation-direction:reverse}
-  /* Fondo: las ondas se expanden despacio, una tras otra */
-  .mb-bg span{animation:mb-ring 16s linear infinite}
-  .mb-bg span:nth-child(2){animation-delay:-4s}
-  .mb-bg span:nth-child(3){animation-delay:-8s}
-  .mb-bg span:nth-child(4){animation-delay:-12s}
+  /* Fondo: la tela y el agua fluyen despacio; el brillo cruza cada cierto tiempo */
+  .mb-silk{animation:mb-flow 38s linear infinite}
+  .mb-wave{animation:mb-flow 30s linear infinite}
+  .mb-wave + .mb-wave{animation-duration:44s;animation-direction:reverse}
+  .mb-shine{animation:mb-sheen 11s ease-in-out infinite 1.5s}
 }
 @media (max-width:1024px){
   .brands{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem 2rem}
