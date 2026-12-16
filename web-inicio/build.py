@@ -39,6 +39,12 @@ MARCAS = [  # nombre, archivo, ancho, alto, color de acento (tomado del logo)
 ]
 
 
+def brand(i, nombre, archivo, w, h, accent):
+    return (f'      <li class="brand-item" data-reveal style="--i:{i}"><a href="#">'
+            f'<span class="disc"><img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}"></span>'
+            f'<span class="brand-name">{nombre}</span></a></li>')
+
+
 def brand_panel(i, nombre, archivo, w, h, accent):
     on = " is-on" if i == 0 else ""
     return (f'      <li class="b-panel{on}" data-reveal style="--i:{i};--accent:{accent}">'
@@ -126,6 +132,8 @@ FRAG = {
         card(2, "maquila-laboratorio.webp", "Equipo de laboratorio trabajando", "50% 40%", "Servicio", "Maquila",
              "Desarrollamos y fabricamos productos de aseo y cuidado personal para otras marcas.", "Conocer la maquila"),
     ]),
+    "BRANDS": "\n".join(brand(k, *m) for k, m in enumerate(MARCAS)),
+    "BRAND_DRIFT": " · ".join([m[0] for m in MARCAS] + [MARCAS[0][0]]),
     "BRAND_PANELS": "\n".join(brand_panel(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_TILES": "\n".join(brand_tile(k, *m) for k, m in enumerate(MARCAS)),
     "BRAND_SHELF": "\n".join(brand_shelf(k, *m) for k, m in enumerate(MARCAS)),
@@ -170,7 +178,7 @@ def armar(variante):
 
 
 # Página principal (variante elegida) y las tres variantes para comparar
-PRINCIPAL = "v1"
+PRINCIPAL = "v0"  # la original: círculos que flotan
 for nombre, variante in [("inicio.html", PRINCIPAL), ("inicio-marcas-v1.html", "v1"),
                          ("inicio-marcas-v2.html", "v2"), ("inicio-marcas-v3.html", "v3"),
                          ("inicio-marcas-v4.html", "v4"), ("inicio-marcas-v5.html", "v5"),
