@@ -189,22 +189,74 @@ section[id]{scroll-margin-top:84px}
 .maquila{isolation:isolate;background:radial-gradient(48% 60% at 86% 32%,rgba(47,100,200,.38),transparent 72%),var(--blue-deep)}
 .maquila .deco-arch{color:#fff;width:520px;height:520px;left:-300px;bottom:-380px;opacity:.08}
 .maquila .wrap{z-index:1}
-.maquila-top{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.maquila-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
 .maquila-top .eyebrow{margin-bottom:1.6rem}
-.maquila-top .lead{margin:1.6rem 0 0;color:var(--on-dark);font-size:1.12rem;max-width:42ch}
-.clients{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:32px;padding:clamp(1.75rem,3vw,2.5rem) 0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:hidden}
-.clients h3{font-size:1.15rem;letter-spacing:-.01em;padding:0 clamp(1.75rem,3vw,2.5rem);margin-bottom:1.5rem}
-.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee + .marquee{margin-top:.9rem}
-.track{display:flex;gap:.9rem;padding-right:.9rem;flex:none;animation:slide 30s linear infinite}
-.marquee.rev .track{animation-direction:reverse;animation-duration:36s}
-.clients:hover .track{animation-play-state:paused}
+.maquila-top .h2{font-size:clamp(2.6rem,5vw,4.6rem);max-width:11ch}
+/* "tu marca" con un degradado azul claro para dar foco */
+.maquila-top .h2 em{font-style:normal;background:linear-gradient(90deg,#fff 0%,#9FC0FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.maquila-top .lead{margin:1.6rem 0 0;color:var(--on-dark);font-size:1.12rem;max-width:40ch}
+/* Imagen con insignias flotantes */
+.mq-visual{position:relative;margin:0;justify-self:end;width:min(100%,520px);padding:0 0 2.5rem 2.5rem}
+.mq-photo{position:relative;aspect-ratio:1/1.06;border-radius:40px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.8);background:var(--blue)}
+.mq-photo img{width:100%;height:100%;object-fit:cover;scale:1.04;transition:scale 1.6s var(--ease)}
+.mq-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(7,28,69,.55))}
+.mq-visual:hover .mq-photo img{scale:1.1}
+.mq-chip{position:absolute;z-index:1;display:flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem .8rem .8rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);font-weight:700;font-size:.95rem;color:#fff;white-space:nowrap}
+.mq-chip i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue)}
+.mq-chip svg{width:19px;height:19px}
+.mq-chip.c1{top:12%;right:-1.5rem}
+.mq-chip.c2{top:50%;right:-2.5rem}
+/* Sello giratorio con las tres etapas */
+.mq-seal{position:absolute;left:0;bottom:0;z-index:1;width:150px;height:150px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 24px 50px -20px rgba(0,0,0,.6);display:grid;place-items:center}
+.mq-seal svg.ring{position:absolute;inset:0;width:100%;height:100%}
+.mq-seal text{font-size:10.4px;font-weight:700;fill:currentColor}
+.mq-seal .core{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff}
+.mq-seal .core svg{width:24px;height:24px}
+/* Franja de clientes */
+.confian{margin-top:clamp(4.5rem,8vw,7rem);text-align:center}
+.confian h3{display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);margin-bottom:2rem}
+.confian h3::before,.confian h3::after{content:"";width:56px;height:1px;background:var(--line-dark)}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.track{display:flex;gap:1.1rem;padding-right:1.1rem;flex:none;animation:slide 34s linear infinite}
+.confian:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-100%)}}
-.logo-tile{display:grid;place-items:center;flex:none;width:172px;height:92px;border-radius:18px;background:#fff;color:var(--blue);padding:.7rem 1rem;text-align:center}
+.logo-tile{display:grid;place-items:center;flex:none;width:184px;height:96px;border-radius:22px;background:#fff;color:var(--blue);padding:.8rem 1.1rem;text-align:center;box-shadow:0 18px 36px -22px rgba(0,0,0,.7);transition:transform .5s var(--ease)}
+.logo-tile:hover{transform:translateY(-6px)}
 .logo-tile img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}
 .logo-tile b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1}
 .logo-tile small{display:block;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
-.clients .pend{display:inline-block;margin:1.4rem clamp(1.75rem,3vw,2.5rem) 0;font-size:.78rem}
+.confian .pend{display:inline-block;margin-top:1.6rem;font-size:.78rem}
+@media (prefers-reduced-motion:no-preference){
+  .mq-seal svg.ring{animation:girar 22s linear infinite}
+  .js .mq-visual.in .mq-chip.c1{animation:chip-float 6s ease-in-out infinite}
+  .js .mq-visual.in .mq-chip.c2{animation:chip-float 7s ease-in-out -3s infinite}
+  .js .mq-visual .mq-chip,.js .mq-visual .mq-seal{opacity:0;scale:.7;transition:opacity .7s var(--ease),scale .9s var(--ease)}
+  .js .mq-visual.in .mq-chip,.js .mq-visual.in .mq-seal{opacity:1;scale:1}
+  .js .mq-visual.in .mq-chip.c1{transition-delay:.5s}
+  .js .mq-visual.in .mq-chip.c2{transition-delay:.7s}
+  .js .mq-visual.in .mq-seal{transition-delay:.9s}
+  .js .mq-photo{clip-path:inset(0 0 100% 0 round 40px);transition:clip-path 1.3s var(--ease-door) .15s}
+  .js .mq-visual.in .mq-photo{clip-path:inset(0 0 0 0 round 40px)}
+}
+@keyframes girar{to{rotate:360deg}}
+@keyframes chip-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@media (max-width:1024px){
+  .mq-visual{justify-self:center;width:min(100%,480px)}
+  .mq-chip.c1{right:-.5rem}
+  .mq-chip.c2{right:-.5rem}
+}
+@media (max-width:560px){
+  .mq-visual{padding:0 0 2rem 1.5rem}
+  .mq-photo{border-radius:30px}
+  .mq-chip{font-size:.82rem;padding:.6rem 1rem .6rem .6rem}
+  .mq-chip i{width:32px;height:32px}
+  .mq-chip.c1{top:8%;right:-.25rem}
+  .mq-chip.c2{top:auto;bottom:28%;right:-.25rem}
+  .mq-seal{width:118px;height:118px}
+  .mq-seal .core{width:46px;height:46px}
+  .logo-tile{width:150px;height:82px}
+  .confian h3::before,.confian h3::after{width:28px}
+}
 %%PILARES_CSS%%
 
 /* =====================================================================
@@ -478,20 +530,28 @@ section[id]{scroll-margin-top:84px}
     <div class="maquila-top">
       <div>
         <p class="eyebrow" data-reveal>Maquila</p>
-        <h2 class="h2" id="t-maquila" data-reveal style="--i:1">Fabricamos para tu marca</h2>
+        <h2 class="h2" id="t-maquila" data-reveal style="--i:1">Fabricamos para <em>tu marca</em></h2>
         <p class="lead" data-reveal style="--i:2">Fórmulas y empaques a la medida del cliente, del desarrollo a la producción.</p>
         <div class="actions" data-reveal style="--i:3">
           <a class="btn btn-red" href="#contacto">Contacto comercial</a>
           <a class="btn btn-line" href="#">Conocer la maquila %%ARROW%%</a>
         </div>
       </div>
-      <div class="clients" data-reveal style="--i:2">
-        <h3>Ya confiaron en nosotros</h3>
-        <p class="sr-only">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE y 3A Hard Discount.</p>
-        <div class="marquee" aria-hidden="true"><div class="track">%%LOGOS_A%%</div><div class="track">%%LOGOS_A%%</div></div>
-        <div class="marquee rev" aria-hidden="true"><div class="track">%%LOGOS_B%%</div><div class="track">%%LOGOS_B%%</div></div>
-        <span class="pend">[POR VALIDAR: autorización para mostrar los logos de clientes]</span>
-      </div>
+      <figure class="mq-visual" data-reveal style="--i:1">
+        <div class="mq-photo"><img src="data:image/webp;base64,%%fotos/maquila-formulas.webp%%" width="999" height="1100" alt="Pipeta dosificando un líquido en tubos de ensayo de laboratorio" loading="lazy"></div>
+        <span class="mq-chip c1"><i aria-hidden="true">%%ICO_DES%%</i>Fórmulas a la medida</span>
+        <span class="mq-chip c2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m4 7 8 4 8-4M12 11v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></i>Empaques a la medida</span>
+        <span class="mq-seal" aria-hidden="true">
+          <svg class="ring" viewBox="0 0 150 150"><defs><path id="mq-circ" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs><text><textPath href="#mq-circ" textLength="348" lengthAdjust="spacing">DESARROLLO · PRODUCCIÓN · CALIDAD ·</textPath></text></svg>
+          <span class="core">%%ICO_CAL%%</span>
+        </span>
+      </figure>
+    </div>
+    <div class="confian" data-reveal>
+      <h3>Ya confiaron en nosotros</h3>
+      <p class="sr-only">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE y 3A Hard Discount.</p>
+      <div class="marquee" aria-hidden="true"><div class="track">%%LOGOS_A%%</div><div class="track">%%LOGOS_A%%</div></div>
+      <span class="pend">[POR VALIDAR: autorización para mostrar los logos de clientes]</span>
     </div>
 %%PILARES_HTML%%
   </div>
