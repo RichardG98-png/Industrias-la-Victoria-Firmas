@@ -33,13 +33,13 @@ def svc_arcos(i, foto, alt, pos, tag, titulo, texto, enlace):
 
 
 SERVICIOS = [  # foto, texto alternativo, encuadre, etiqueta, título, texto, enlace
-    ("aseo-hogar.webp", "Canasta con ropa limpia", "45% 30%", "", "Cuidado de tu ropa",
+    ("prod-ropa.webp", "Detergentes, suavizantes y desmanchador Victory", "50% 60%", "", "Cuidado de tu ropa",
      'Detergentes y jabones para lavar la ropa. '
      '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
-    ("cuidado-hogar.webp", "Mano con guante sosteniendo un atomizador de limpieza", "64% 50%", "", "Cuidado de tu hogar",
+    ("prod-hogar.webp", "Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras", "55% 55%", "", "Cuidado de tu hogar",
      'Productos para limpiar cada espacio de la casa. '
      '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
-    ("cuidado-personal.webp", "Jabones artesanales con lavanda", "50% 50%", "", "Cuidado personal",
+    ("prod-personal.webp", "Jabones de tocador Eco Victory", "50% 55%", "", "Cuidado personal",
      'Jabones y productos para el cuidado diario de toda la familia. '
      '<span class="pend">[POR VALIDAR: líneas]</span>', ""),
 ]
