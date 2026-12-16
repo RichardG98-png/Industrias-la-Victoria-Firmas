@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Industrias La Victoria · Inicio (borrador)</title>
 <meta name="description" content="Industrias La Victoria S.A.S., industria colombiana desde 2002 de productos de aseo del hogar y cuidado personal. Marcas propias y maquila para terceros.">
-<script>document.documentElement.className+=' js';</script>
+<script>
+/* Las animaciones de entrada solo se activan si el script principal funciona.
+   Seguro: si en 2,5 s no ha confirmado que funciona, se muestra todo el contenido sin animación. */
+document.documentElement.className+=' js';
+setTimeout(function(){ if(!window.ILV_OK) document.documentElement.classList.remove('js'); }, 2500);
+</script>
 <style>
 /* =====================================================================
    COLORES Y MEDIDAS: cambiar aquí. Todo el archivo usa estas variables.
@@ -836,21 +841,34 @@ section{position:relative}
   }
 
   /* Revelado al entrar en pantalla */
-  var targets = document.querySelectorAll('.stats, [data-reveal]');
+  var targets = [].slice.call(document.querySelectorAll('.stats, [data-reveal]'));
+  function reveal(s){
+    if (s.classList.contains('in')) return;
+    s.classList.add('in');
+    s.querySelectorAll('[data-count]').forEach(function(el){ countUp(el, reduce ? 0 : 1000); });
+  }
+  /* Respaldo para visores que no avisan al hacer scroll: revisa la posición en cualquier scroll */
+  function checkAll(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    targets.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top < vh * .94) reveal(s); /* en pantalla o ya pasado */ });
+  }
+  document.addEventListener('scroll', checkAll, {passive:true, capture:true});
+  window.addEventListener('resize', checkAll);
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
+      window.ILV_OK = true;
       entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
-        var s = entry.target;
-        s.classList.add('in');
-        s.querySelectorAll('[data-count]').forEach(function(el){ countUp(el, reduce ? 0 : 1000); });
-        io.unobserve(s);
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        reveal(entry.target);
+        io.unobserve(entry.target);
       });
     }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
     targets.forEach(function(s){ io.observe(s); });
   } else {
-    targets.forEach(function(s){ s.classList.add('in'); });
+    window.ILV_OK = true;
+    targets.forEach(reveal);
   }
+  checkAll();
 
   /* Scroll: encabezado que se compacta, se oculta al bajar y vuelve al subir;
      barra de avance; parallax dentro de las fotos; palabra de fondo que se desliza */
