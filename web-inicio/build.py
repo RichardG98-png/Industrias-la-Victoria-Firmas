@@ -20,7 +20,6 @@ def card(i, foto, alt, pos, tag, titulo, texto, enlace):
     return f'''      <a class="biz arch" href="#" data-arch data-reveal data-tilt style="--i:{i}">
         <div class="ph arch biz-photo">
           <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="912" alt="{alt}" style="object-position:{pos}">
-          <span class="ref">Foto de referencia</span>
         </div>
         <div class="biz-text">
           <span class="biz-tag">{tag}</span>
@@ -42,7 +41,6 @@ def cta(i, clase, foto, alt, titulo, texto):
     return f'''      <a class="cta-card{clase} arch" href="#" data-reveal data-tilt style="--i:{i}">
         <div class="ph">
           <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="950" alt="{alt}">
-          <span class="ref">Foto de referencia</span>
         </div>
         <div class="cta-text"><div><strong>{titulo}</strong><small>{texto}</small></div><span class="cta-go" aria-hidden="true">{ARROW}</span></div>
       </a>'''
