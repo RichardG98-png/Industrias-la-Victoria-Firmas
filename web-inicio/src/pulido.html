@@ -1,0 +1,54 @@
+<!--CSS-->
+/* =====================================================================
+   PULIDO: mejoras puntuales de la revisión de diseño (UI/UX Pro Max).
+   No cambia textos, colores ni el estilo; solo lectura, toque y equilibrio.
+   ===================================================================== */
+
+/* 1. La empresa: el párrafo que se ilumina parte más legible (y termina antes, ver build.py) */
+@media (prefers-reduced-motion:no-preference){
+  .js .sp-scrub .sc{opacity:.4}
+}
+
+/* 2. Novedades: las letras pequeñas suben a 12–13 px */
+.meta{font-size:.8rem}
+.nv-tag{font-size:.75rem}
+.nv-demo b{font-size:.75rem}
+
+/* 3. Controles cómodos para el dedo (mín. 44 px de alto donde se puede) */
+.hero-dots{gap:.4rem}
+.hero-dots button{height:44px}
+.social a{width:44px;height:44px}
+.foot-grid li{margin-bottom:.2rem}
+.foot-grid ul a{display:inline-block;padding:.32rem 0;background-position:0 calc(100% - .32rem)}
+.legal a{display:inline-block;padding:.4rem 0}
+@media (max-width:760px){
+  .foot-grid ul a{padding:.55rem 0;background-position:0 calc(100% - .55rem)}
+}
+
+/* 4. Qué hacemos: tarjetas alineadas, con flecha visible que invita a abrirlas */
+.ficha:nth-child(2){margin-top:0}
+.f-go{opacity:1;scale:.85;rotate:0deg;transition:opacity .45s var(--ease),scale .45s var(--ease-out),background-color .3s var(--ease),color .3s var(--ease)}
+.ficha a:hover .f-go,.ficha a:focus-visible .f-go{scale:1;background:var(--blue);color:#fff}
+.f-text{color:#4A5670}
+
+/* 5. La empresa: el «5» destaca y las cifras ganan presencia */
+.story-card .h2 .cifra{display:inline-block;font-size:2.1em;line-height:.82;vertical-align:-.1em;letter-spacing:-.05em;color:var(--blue-glow);margin-inline:.03em}
+.mini-stats strong{font-size:2.1rem}
+
+/* 6. Secciones que crecen al bajar: solo se redondean arriba, así nunca se «pegan» esquina con esquina */
+@media (prefers-reduced-motion:no-preference){
+  .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 4.5%) round calc(var(--e,0) * var(--r-lg)) calc(var(--e,0) * var(--r-lg)) 0 0)}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:760px){
+  .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 3%) round calc(var(--e,0) * var(--r-md)) calc(var(--e,0) * var(--r-md)) 0 0)}
+}
+
+/* 7. Títulos sin media fila vacía: ocupan el ancho y el contenido sube */
+#que-hacemos .head .h2,#contacto .head .h2{grid-column:1/-1}
+#que-hacemos .head,#contacto .head{margin-bottom:clamp(2.25rem,4vw,3.25rem)}
+
+/* 9. Navegación lateral: puntos con más área para hacer clic */
+.sp-nav{gap:.1rem;padding:.4rem}
+.sp-nav a{width:28px;height:28px}
+<!--HTML-->
+<!--JS-->

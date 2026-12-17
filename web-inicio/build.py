@@ -226,6 +226,23 @@ def rediseno_html(out):
     return out
 
 
+def pulido_html(out):
+    """Cambios de marcado y de script de la capa «pulido» (revisión de diseño)."""
+    cambios = [
+        # 1. el párrafo de La empresa termina de iluminarse antes
+        ("var k = clamp((vh * .85 - b.top) / (vh * .45)) * ws.length;",
+         "var k = clamp((vh * .95 - b.top) / (vh * .3)) * ws.length;"),
+        # 5. el «5» se puede destacar sin cambiar el texto
+        ('<h2 class="h2" id="t-historia">Más de 5 plantas', '<h2 class="h2" id="t-historia">Más de <span class="cifra">5</span> plantas'),
+        # 8. foto principal del inicio más liviana (misma foto, 201 KB -> 115 KB)
+        ("%%fotos/hero-madre-hija.webp%%", "%%fotos/hero-madre-hija-ligera.webp%%"),
+    ]
+    for a, b in cambios:
+        assert a in out, a
+        out = out.replace(a, b)
+    return out
+
+
 def armar(marcas, hacemos, extra=None):
     """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
     out = src
@@ -239,6 +256,8 @@ def armar(marcas, hacemos, extra=None):
               .replace("%%EXTRA_JS%%\n", "".join(j for _, _, j in capas)))
     if "rediseno" in extras:
         out = rediseno_html(out)
+    if "pulido" in extras:
+        out = pulido_html(out)
     # 1) fragmentos (pueden contener a su vez %%archivo%%)
     out = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: FRAG[m.group(1)], out)
     # 2) archivos en base64
@@ -252,6 +271,7 @@ def armar(marcas, hacemos, extra=None):
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
 PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro"),  # con animaciones de scroll
+           ("inicio-pulido.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, ("scroll-pro", "pulido")),  # original con las mejoras de la revisión
            ("inicio-rediseno.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, ("scroll-pro", "rediseno")),  # propuesta para comparar
            # tres versiones de «Qué hacemos» dentro del rediseño, para elegir
            ("inicio-rediseno-paneles.html", MARCAS_ELEGIDA, "q1", ("scroll-pro", "rediseno")),
