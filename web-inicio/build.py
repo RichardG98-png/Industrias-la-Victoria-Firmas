@@ -315,8 +315,10 @@ def g_novedades():
     return "\n".join(filas)
 
 
-def glowup():
+def glowup(variante=None):
     out = (base / "src" / "glowup.html").read_text(encoding="utf-8")
+    if variante:
+        out = variante(out)
     pie = re.search(r"<footer.*?</footer>", src, re.S).group(0)
     frag = dict(FRAG)
     frag.update({
@@ -343,3 +345,18 @@ def glowup():
 out = glowup()
 (base / "inicio-glowup.html").write_text(out, encoding="utf-8")
 print(f"inicio-glowup.html: {len(out) / 1024:.0f} KB")
+
+
+def variante_b(html):
+    """Versión B de «Qué hacemos»: placa blanca flotante, inclinación 3D y pila en celular."""
+    extra = (base / "src" / "glowup-b-quehacemos.css").read_text(encoding="utf-8")
+    html = html.replace('<section class="wrap qh"', '<section class="wrap qh vb"', 1)
+    html = html.replace('<div class="light">', '<div class="light vb-band">', 1)
+    html = html.replace("</style>", extra + "\n</style>", 1)
+    js = (base / "src" / "glowup-b-quehacemos.js").read_text(encoding="utf-8")
+    return html.replace("</body>", "<script>\n" + js + "</script>\n</body>", 1)
+
+
+out = glowup(variante_b)
+(base / "inicio-glowup-b.html").write_text(out, encoding="utf-8")
+print(f"inicio-glowup-b.html: {len(out) / 1024:.0f} KB")
