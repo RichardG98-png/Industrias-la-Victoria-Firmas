@@ -1,0 +1,1226 @@
+{
+ "version": "0.4",
+ "title": "Inicio · Industrias La Victoria",
+ "type": "page",
+ "page_settings": {
+  "template": "elementor_canvas"
+ },
+ "content": [
+  {
+   "id": "c29e1aa",
+   "elType": "container",
+   "isInner": false,
+   "settings": {
+    "content_width": "full",
+    "flex_direction": "column",
+    "flex_wrap": "nowrap",
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "flex_gap": {
+     "unit": "px",
+     "size": 0,
+     "column": "0",
+     "row": "0",
+     "isLinked": true
+    },
+    "html_tag": "div",
+    "css_classes": "ilv",
+    "_title": "Página de inicio Industrias La Victoria"
+   },
+   "elements": [
+    {
+     "id": "673161f",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@300..900&display=swap\" rel=\"stylesheet\">\n<script>\n/* Las animaciones de entrada solo se activan si el script principal funciona (en el editor, nunca) */\nif (!document.body.classList.contains('elementor-editor-active')) {\n  document.documentElement.className += ' js';\n  setTimeout(function(){ if(!window.ILV_OK) document.documentElement.classList.remove('js'); }, 2500);\n}\n</script>\n<style>\n\n/* ===== Ajustes para Elementor: quitan los estilos por defecto de Elementor y del tema (van primero) ===== */\n.ilv{font-family:\"Montserrat\",system-ui,-apple-system,\"Segoe UI\",sans-serif;font-size:1.0625rem}\n.ilv .e-con{--padding-top:0px;--padding-right:0px;--padding-bottom:0px;--padding-left:0px;--gap:0px;--row-gap:0px;--column-gap:0px;--width:auto;--min-height:0;padding:0;gap:0}\n.ilv .elementor-widget:not(:last-child){margin-block-end:0;margin-bottom:0}\n.ilv .elementor-widget-container{margin:0;padding:0}\n.ilv .dc,.ilv .dc > .elementor-widget-container{display:contents}\n.ilv .elementor-widget-heading,.ilv .elementor-widget-text-editor{color:inherit;font-family:inherit}\n.ilv .hw{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}\n.ilv .elementor-widget-text-editor p{margin:0}\n.ilv .rv-1{--i:1}.ilv .rv-2{--i:2}.ilv .rv-3{--i:3}\n\n/* =====================================================================\n   COLORES Y MEDIDAS: cambiar aquí. Todo el archivo usa estas variables.\n   ===================================================================== */\n:root{\n  --blue:#0B2A63;        /* azul marino, color principal */\n  --blue-deep:#071C45;   /* azul profundo: franjas oscuras y pie */\n  --blue-glow:#2F64C8;   /* brillo suave en fondos oscuros */\n  --red:#FF1135;         /* rojo: SOLO botones de contacto y hover de enlaces subrayados */\n  --red-hover:#E0062A;\n  --tint:#EDF1F9;        /* gris azulado de fondo */\n  --tint-2:#E1E8F5;\n  --white:#FFFFFF;\n\n  --ink:#0E1A33;\n  --muted:#55617A;\n  --line:#D5DCE8;\n  --on-dark:#D6DFF0;\n  --line-dark:rgba(255,255,255,.2);\n\n  --ph-dark:#133672;\n  --ph-light:#E2E8F3;\n\n  --shadow-soft:0 1px 2px rgba(7,28,69,.06),0 14px 34px -18px rgba(7,28,69,.22);\n  --shadow-lift:0 2px 4px rgba(7,28,69,.06),0 26px 50px -26px rgba(7,28,69,.32);\n  --r-lg:24px;           /* radios: fotos y tarjetas grandes */\n  --r-md:16px;           /* tarjetas pequeñas y fotos internas */\n  --ease-out:cubic-bezier(.23,1,.32,1);  /* respuesta inmediata en interacciones */\n\n  --wrap:1240px;\n  --gutter:clamp(1.25rem,5vw,6.25rem);\n  --ease:cubic-bezier(.22,.61,.36,1);\n  --ease-door:cubic-bezier(.65,.05,.25,1);\n}\n\n\n\n/* ============ Base ============ */\n.ilv *,.ilv *::before,.ilv *::after{box-sizing:border-box;margin:0}\nhtml{scroll-behavior:smooth;-webkit-text-size-adjust:100%}\n.ilv{font-family:\"Montserrat\",system-ui,-apple-system,\"Segoe UI\",sans-serif;font-weight:400;color:var(--ink);background:var(--white);line-height:1.65;font-size:1.0625rem;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}\n.ilv img{display:block;max-width:100%;height:auto}\n.ilv a{color:inherit}\n.ilv ul{padding:0;list-style:none}\n.ilv .wrap{position:relative;width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}\n.ilv h1,.ilv h2,.ilv h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}\n.ilv p{max-width:62ch;text-wrap:pretty}\n.ilv section{position:relative}\n.ilv .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}\n.ilv .skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--blue);padding:.75rem 1rem;z-index:100;font-weight:700}\n.ilv .skip:focus{left:1rem;top:1rem}\n.ilv :focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:4px}\n.ilv .dark :focus-visible{outline-color:#fff}\n.ilv .site-header.scrolled :focus-visible{outline-color:var(--blue)}\n.ilv .dark{background:var(--blue);color:#fff}\n.ilv .deep{background:var(--blue-deep)}\n\n\n.ilv .eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}\n.ilv .eyebrow::before{content:\"\";width:2.5rem;height:1px;background:currentColor;opacity:.6}\n.ilv .dark .eyebrow{color:var(--on-dark)}\n\n/* ============ Fondos con profundidad ============ */\n/* Grano fotográfico muy sutil: evita la sensación de color plano */\n.ilv .grain::after{content:\"\";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:0;\n  background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")}\n/* Retícula de puntos para franjas oscuras */\n.ilv .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}\n/* Arcos de contorno decorativos: eco de la forma de puerta */\n.ilv .deco-arch{position:absolute;pointer-events:none;border:1px solid currentColor;border-bottom:0;border-radius:999px 999px 0 0;opacity:.14}\n\n/* ============ Botones y enlaces ============ */\n.ilv .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.8rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;\n  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}\n.ilv .btn svg{width:1rem;height:1rem;transition:transform .2s var(--ease-out)}\n.ilv .btn:active{transform:scale(.97)}\n.ilv .btn:hover svg{transform:translateX(3px)}\n.ilv .btn-red{background:var(--red);color:#fff}\n.ilv .btn-red:hover{background:var(--red-hover)}\n.ilv .btn-white{background:#fff;color:var(--blue)}\n.ilv .btn-white:hover{background:var(--tint)}\n.ilv .btn-line{border-color:rgba(255,255,255,.85);color:#fff}\n.ilv .btn-line:hover{background:#fff;color:var(--blue);border-color:#fff}\n.ilv a:focus-visible,.ilv button:focus-visible{outline:2px solid currentColor;outline-offset:3px}\n.ilv .btn-sm{min-height:44px;padding:.6rem 1.35rem;font-size:.88rem}\n\n.ilv .link{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;text-decoration:none;padding-bottom:3px;\n  background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:color .3s var(--ease)}\n.ilv .link:hover,.ilv a:hover > .go .link{color:var(--red)}\n.ilv .link svg{width:1rem;height:1rem;transition:transform .2s var(--ease-out)}\n.ilv .link:hover svg{transform:translateX(4px)}\n\n/* ============ Fotos ============ */\n.ilv .ph{position:relative;overflow:hidden;background:var(--ph-light)}\n.ilv .dark .ph{background:var(--ph-dark)}\n/* La imagen es un poco más alta que su marco para permitir el parallax */\n.ilv .ph-img{position:absolute;left:0;top:-7%;width:100%;height:114%;max-width:none;object-fit:cover;will-change:transform}\n/* Arco: arriba semicírculo exacto (--arch-y = mitad del ancho expresada en % del alto), abajo esquinas suaves */\n.ilv .arch{--r:18px;border-radius:50% 50% var(--r) var(--r) / var(--arch-y,40%) var(--arch-y,40%) var(--r) var(--r)}\n/* Etiqueta \"foto de referencia\": se oculta junto con las anotaciones */\n\n/* ============ Anotaciones de borrador ============ */\n\n/* =====================================================================\n   1. ENCABEZADO: cápsula de vidrio que flota sobre el hero\n   ===================================================================== */\n.ilv .site-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background-color .45s var(--ease),transform .3s var(--ease-out),box-shadow .45s var(--ease)}\n.ilv .site-header.dark:not(.scrolled){background:transparent}\n/* Al bajar, el encabezado se vuelve blanco translúcido y el logo pasa a su versión original a color */\n.ilv .site-header.scrolled{background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);box-shadow:0 1px 0 rgba(11,42,99,.08),0 10px 30px -18px rgba(7,28,69,.35)}\n.ilv .site-header.hidden{transform:translateY(-100%)}\n.ilv .bar{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:92px;transition:height .4s var(--ease)}\n.ilv .scrolled .bar{height:74px}\n.ilv .brand{position:relative;display:block;flex:none}\n.ilv .brand img{width:172px;height:auto;transition:width .4s var(--ease),opacity .45s var(--ease)}\n.ilv .brand .logo-c{position:absolute;left:0;top:50%;translate:0 -50%;opacity:0}\n.ilv .scrolled .brand img{width:148px}\n.ilv .scrolled .brand .logo-w{opacity:0}\n.ilv .scrolled .brand .logo-c{opacity:1}\n.ilv .scrolled .nav-toggle{color:var(--blue);border-color:var(--blue)}\n.ilv .scrolled .progress{background:var(--blue)}\n@media (min-width:1025px){\n  .ilv .scrolled .nav ul a{color:var(--blue)}\n  .ilv .scrolled .nav ul a::after{background:var(--blue)}\n}\n.ilv .nav{display:flex;align-items:center;gap:2.1rem}\n.ilv .nav ul{display:flex;gap:2.1rem}\n.ilv .nav ul a{position:relative;display:block;padding:.5rem 0;font-size:.9rem;font-weight:600;text-decoration:none;color:#fff;opacity:.9;transition:opacity .3s var(--ease)}\n.ilv .nav ul a::after{content:\"\";position:absolute;left:0;right:0;bottom:.15rem;height:2px;background:#fff;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}\n.ilv .nav ul a:hover{opacity:1}\n.ilv .nav ul a:hover::after{transform:scaleX(1);transform-origin:left}\n.ilv .nav-toggle{display:none;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:999px;font:inherit;font-weight:700;font-size:.88rem;padding:.5rem 1.1rem;cursor:pointer}\n/* Barra de avance de lectura */\n.ilv .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#fff;transform-origin:left;transform:scaleX(var(--p,0));opacity:.85}\n.ilv section[id]{scroll-margin-top:84px}\n\n/* =====================================================================\n   2. HERO: foto (luego video) a pantalla completa con velo azul\n   ===================================================================== */\n.ilv .hero{position:relative;display:flex;align-items:center;min-height:clamp(700px,100vh,920px);padding:150px 0 200px;overflow:hidden;isolation:isolate;background:var(--blue)}\n.ilv .hero-media{position:absolute;inset:0;z-index:-3;overflow:hidden}\n/* Carrusel del hero: las imágenes cambian cada 5 s con un fundido y un acercamiento lento */\n.ilv .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}\n.ilv .hs.is-on{opacity:1;z-index:1}\n.ilv .hs.was{z-index:0}\n.ilv .hero-dots{position:absolute;z-index:2;right:max(var(--gutter),calc((100% - var(--wrap)) / 2));bottom:clamp(110px,13vw,190px);display:flex;gap:.6rem}\n.ilv .hero-dots button{position:relative;width:46px;height:20px;padding:0;border:0;background:none;cursor:pointer}\n.ilv .hero-dots i{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}\n.ilv .hero-dots i::after{content:\"\";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}\n.ilv .hero-dots [aria-current=\"true\"] i::after{transform:scaleX(1)}\n.ilv .hero-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}\n.ilv .hero-media img,.ilv .hero-media video{position:absolute;left:0;top:-6%;width:100%;height:112%;max-width:none;object-fit:cover;object-position:68% 35%;will-change:transform}\n/* Velo azul: denso a la izquierda para leer el texto, se abre hacia la foto */\n.ilv .hero-veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:\n  linear-gradient(90deg,rgba(11,42,99,.97) 0%,rgba(11,42,99,.9) 26%,rgba(11,42,99,.62) 44%,rgba(11,42,99,.18) 62%,rgba(11,42,99,0) 78%),\n  linear-gradient(0deg,rgba(11,42,99,.45),rgba(11,42,99,0) 35%),\n  radial-gradient(60% 70% at 100% 0%,rgba(47,100,200,.25),transparent 70%)}\n/* Círculo de luz detrás de las personas (eco del arco) */\n.ilv .hero-ring{display:none;position:absolute;z-index:-1;right:-7%;top:50%;width:min(64vw,900px);aspect-ratio:1;border-radius:50%;translate:0 -50%;pointer-events:none;\n  border:1px solid rgba(255,255,255,.38);background:radial-gradient(closest-side,rgba(255,255,255,0) 78%,rgba(255,255,255,.14) 100%)}\n.ilv .hero > .wrap{flex:none}\n.ilv .hero-copy{position:relative;max-width:660px}\n.ilv .eyebrow.after::before{display:none}\n.ilv .eyebrow.after::after{content:\"\";width:9rem;height:1px;background:currentColor;opacity:.6}\n.ilv .hero .eyebrow{margin-bottom:1.6rem;color:#fff;font-size:.82rem;letter-spacing:.26em}\n.ilv .hero h1{font-size:clamp(2.8rem,5.2vw,4.75rem);line-height:1.03;letter-spacing:-.035em;max-width:15ch;text-shadow:0 2px 30px rgba(7,28,69,.25)}\n.ilv .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}\n.ilv .hero h1 .w > span{display:inline-block}\n.ilv .hero-lead{margin-top:1.6rem;font-size:clamp(1.1rem,1.5vw,1.32rem);line-height:1.55;color:#E6ECF8;max-width:36ch}\n.ilv .actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}\n/* Curva inferior hacia el blanco */\n.ilv .hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1;width:100%;height:clamp(70px,9vw,140px);pointer-events:none}\n/* ============ Encabezado de sección ============ */\n.ilv .section{padding:clamp(5rem,9vw,8.5rem) 0;overflow:hidden}\n.ilv .tinted{background:linear-gradient(180deg,#F5F8FD 0%,var(--tint) 45%,var(--tint-2) 100%)}\n.ilv .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.5rem 4rem;align-items:end;margin-bottom:clamp(2.75rem,5vw,4.5rem)}\n.ilv .head .eyebrow{grid-column:1/-1;margin-bottom:-.25rem}\n.ilv .h2{font-size:clamp(2.3rem,4.2vw,3.75rem);line-height:1.03;letter-spacing:-.032em;color:var(--blue)}\n.ilv .dark .h2{color:#fff}\n.ilv .head p{color:var(--muted);font-size:1.08rem;justify-self:start;max-width:44ch}\n/* Encabezado centrado (Marcas) */\n.ilv .head.center{grid-template-columns:1fr;justify-items:center;text-align:center;gap:1.2rem}\n.ilv .head.center .eyebrow{justify-content:center;margin-bottom:0}\n.ilv .head.center .eyebrow::after{content:\"\";width:2.5rem;height:1px;background:currentColor;opacity:.6}\n.ilv .head.center p{justify-self:center}\n\n/* =====================================================================\n   4. QUÉ HACEMOS\n   ===================================================================== */\n/* Tarjetas flotantes: blancas, redondeadas, flotan suavemente y responden al puntero */\n.ilv .fichas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,2.6vw,2.5rem);align-items:start;perspective:1400px;padding-bottom:1rem}\n.ilv .ficha:nth-child(2){margin-top:4rem}\n.ilv .ficha a{position:relative;display:flex;flex-direction:column;padding:12px 12px 0;border-radius:var(--r-lg);background:#fff;box-shadow:var(--shadow-soft);text-decoration:none;color:var(--blue);transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}\n.ilv .f-photo{position:relative;display:block;aspect-ratio:16/10.5;overflow:hidden;border-radius:var(--r-md);background:var(--tint)}\n.ilv .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.02;transition:scale 1.2s var(--ease)}\n/* Brillo suave que cruza la foto al señalar */\n/* Flecha redonda que aparece en la esquina de la foto: indica que la tarjeta se puede abrir */\n.ilv .f-go{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 8px 18px -8px rgba(7,28,69,.4);opacity:0;scale:.6;rotate:-45deg;transition:opacity .45s var(--ease),scale .6s var(--ease),rotate .6s var(--ease)}\n.ilv .f-go svg{width:17px;height:17px}\n.ilv .f-body{display:block;padding:1.5rem 1.1rem 1.8rem}\n.ilv .ficha h3{margin-bottom:.6rem;font-size:clamp(1.45rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.02em}\n.ilv .f-text{display:block;color:var(--muted);line-height:1.6}\n.ilv .ficha a:hover{box-shadow:var(--shadow-lift)}\n.ilv .ficha a:hover .f-photo img{scale:1.09}\n.ilv .ficha a:hover .f-go,.ilv .ficha a:focus-visible .f-go{opacity:1;scale:1;rotate:0deg}\n.ilv .ficha a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}\n@media (prefers-reduced-motion:no-preference){\n  /* Cada tarjeta flota a su ritmo */\n  .js .ilv .ficha.in{animation:card-float 9s ease-in-out infinite;animation-delay:calc(var(--i,0) * -2.3s)}\n  .js .ilv .ficha .f-photo img{clip-path:inset(100% 0 0 0 round var(--r-md));transition:clip-path 1.2s var(--ease-door) calc(var(--i,0) * 160ms + 100ms),scale 1.2s var(--ease)}\n  .js .ilv .ficha.in .f-photo img{clip-path:inset(0 0 0 0 round var(--r-md))}\n  .ilv .ficha a:hover{transform:translateY(-4px)}\n}\n@keyframes card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}\n@media (max-width:1024px){\n  .ilv .fichas{gap:1.25rem}\n  .ilv .ficha:nth-child(2){margin-top:2.5rem}\n}\n@media (max-width:760px){\n  .ilv .fichas{grid-template-columns:1fr;gap:1.75rem}\n  .ilv .ficha:nth-child(2){margin-top:0}\n  .ilv .f-photo{aspect-ratio:16/10}\n  .ilv .f-go{opacity:1;scale:1;rotate:0deg}\n}\n.ilv .circle-go{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);transition:background-color .4s var(--ease),color .4s var(--ease),transform .3s var(--ease-out)}\n.ilv .circle-go svg{width:17px;height:17px}\n\n/* =====================================================================\n   5. MARCAS\n   ===================================================================== */\n/* Círculos que flotan sobre un fondo de ondas */\n\n\n.ilv .brands{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2rem}\n.ilv .brand-item a{display:flex;flex-direction:column;align-items:center;gap:1.4rem;text-decoration:none}\n.ilv .disc{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:min(100%,220px);aspect-ratio:1;border-radius:50%;background:#fff;border:1.5px solid var(--blue);box-shadow:var(--shadow-soft);transition:translate .6s var(--ease),box-shadow .6s var(--ease),border-color .6s var(--ease)}\n/* Fondo azul con un resplandor difuso del color de la marca: aparece al señalar o tocar el círculo */\n.ilv .disc::before{content:\"\";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(55% 50% at 50% 45%,color-mix(in srgb,var(--accent) 70%,transparent),transparent 72%),radial-gradient(80% 55% at 50% 110%,rgba(58,120,240,.55),transparent 70%),linear-gradient(160deg,var(--blue) 0%,var(--blue-deep) 100%);opacity:0;scale:.6;transition:opacity .7s var(--ease),scale .8s var(--ease)}\n.ilv .disc img{width:64%;height:auto;transition:transform .6s var(--ease),filter .6s var(--ease)}\n.ilv .brand-item a:hover .disc,.ilv .brand-item a:focus-visible .disc,.ilv .brand-item.is-on .disc{translate:0 -10px;border-color:transparent;box-shadow:0 30px 60px -26px color-mix(in srgb,var(--accent) 55%,rgba(7,28,69,.6)),var(--shadow-soft)}\n.ilv .brand-item a:hover .disc::before,.ilv .brand-item a:focus-visible .disc::before,.ilv .brand-item.is-on .disc::before{opacity:1;scale:1}\n.ilv .brand-item a:hover .disc img,.ilv .brand-item a:focus-visible .disc img,.ilv .brand-item.is-on .disc img{transform:scale(1.08);filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}\n.ilv .brand-item a:focus-visible{outline:none}\n.ilv .brand-item a:focus-visible .brand-name{text-decoration:underline}\n.ilv .brand-name{font-weight:700;font-size:1.05rem;color:var(--blue)}\n@keyframes disc-move{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(5px,-9px) rotate(2deg)}50%{transform:translate(0,-14px) rotate(0deg)}75%{transform:translate(-5px,-7px) rotate(-2deg)}}\n/* Fondo animado con tema de lavado: una cinta de tela que ondea, ondas de agua limpia y un brillo de superficie recién limpiada */\n.ilv #marcas{position:relative;isolation:isolate}\n.ilv .mb-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(60% 55% at 50% 60%,rgba(58,120,240,.10),transparent 70%)}\n.ilv .mb-bg svg{position:absolute;left:0;width:max(200%,2400px);max-width:none}\n.ilv .mb-silk{top:60%;height:300px;translate:0 -50%;opacity:.9}\n.ilv .mb-wave{bottom:0;height:150px}\n.ilv .mb-wave + .mb-wave{height:120px}\n.ilv .mb-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 70%,transparent 100%);transform:translateX(-120%) skewX(-14deg);opacity:0}\n@keyframes mb-flow{to{transform:translateX(-50%)}}\n@keyframes mb-sheen{0%{transform:translateX(-120%) skewX(-14deg);opacity:0}5%{opacity:1}45%{transform:translateX(330%) skewX(-14deg);opacity:1}50%,100%{transform:translateX(330%) skewX(-14deg);opacity:0}}\n@media (prefers-reduced-motion:no-preference){\n  .js .ilv .brand-item:is([data-reveal],.rv){scale:.86;transition:opacity 1s var(--ease),translate 1s var(--ease),scale 1s var(--ease);transition-delay:calc(var(--i,0) * 140ms)}\n  .js .ilv .brand-item:is([data-reveal],.rv).in{scale:1}\n  /* Cada círculo se mece suavemente, a su propio ritmo */\n  .js .ilv .brand-item.in .disc{animation:disc-move 9s ease-in-out infinite;animation-delay:calc(var(--i,0) * -1.8s)}\n  .js .ilv .brand-item:nth-child(even).in .disc{animation-duration:10.5s;animation-direction:reverse}\n  /* Fondo: la tela y el agua fluyen despacio; el brillo cruza cada cierto tiempo */\n  .ilv .mb-silk{animation:mb-flow 38s linear infinite}\n  .ilv .mb-wave{animation:mb-flow 30s linear infinite}\n  .ilv .mb-wave + .mb-wave{animation-duration:44s;animation-direction:reverse}\n  .ilv .mb-shine{animation:mb-sheen 11s ease-in-out infinite 1.5s}\n}\n@media (max-width:1024px){\n  .ilv .brands{display:flex;flex-wrap:wrap;justify-content:center;gap:3rem 2rem}\n  .ilv .brand-item{width:calc((100% - 4rem) / 3)}\n}\n@media (max-width:760px){\n  .ilv .brands{gap:2.5rem 1.25rem}\n  .ilv .brand-item{width:calc(50% - .625rem)}\n}\n.ilv .more{margin-top:clamp(3rem,5vw,4.5rem)}\n\n/* =====================================================================\n   6. MAQUILA\n   ===================================================================== */\n.ilv .maquila{isolation:isolate;background:radial-gradient(48% 60% at 86% 32%,rgba(47,100,200,.38),transparent 72%),var(--blue-deep)}\n.ilv .maquila .deco-arch{color:#fff;width:520px;height:520px;left:-300px;bottom:-380px;opacity:.08}\n.ilv .maquila .wrap{z-index:1}\n.ilv .maquila-top{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2.5rem,4vw,4rem);align-items:center}\n.ilv .maquila-top .eyebrow{margin-bottom:1.6rem}\n.ilv .maquila-top .h2{font-size:clamp(2.2rem,3.6vw,3.3rem);max-width:15ch}\n/* \"tu marca\" con un degradado azul claro para dar foco */\n.ilv .maquila-top .h2 em{font-style:normal;background:linear-gradient(90deg,#fff 0%,#9FC0FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}\n.ilv .maquila-top .lead{margin:1.5rem 0 0;color:#fff;font-size:clamp(1.15rem,1.5vw,1.35rem);font-weight:600;max-width:32ch}\n/* Imagen con esferas a la izquierda: se pueden seleccionar */\n.ilv .mq-visual{position:relative;margin:0;justify-self:end;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:min(100%,720px)}\n.ilv .mq-chips{position:relative;z-index:2;order:2;display:flex;flex-direction:column;align-items:flex-start;gap:1.1rem;margin:0 0 0 -1.75rem;padding:0;list-style:none}\n.ilv .mq-chips li:nth-child(2){margin-left:1.4rem}\n.ilv .mq-chip{display:flex;align-items:center;gap:.8rem;padding:.75rem 1.25rem .75rem .75rem;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -22px rgba(0,0,0,.7);font:inherit;font-weight:700;font-size:.95rem;color:#fff;white-space:nowrap;cursor:pointer;transition:background .5s var(--ease),border-color .5s var(--ease),box-shadow .3s var(--ease-out)}\n.ilv .mq-chip i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);transition:color .5s var(--ease)}\n.ilv .mq-chip svg{width:19px;height:19px}\n.ilv .mq-chip:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.45)}\n.ilv .mq-chip:focus-visible{outline:3px solid #fff;outline-offset:3px}\n/* Esfera seleccionada: efecto azul */\n.ilv .mq-chip[aria-pressed=\"true\"]{background:linear-gradient(135deg,#3A78F0 0%,#1747B5 100%);border-color:#7FA7F7;box-shadow:0 18px 40px -12px rgba(58,120,240,.75),0 0 0 6px rgba(58,120,240,.16)}\n.ilv .mq-chip[aria-pressed=\"true\"] i{color:#1747B5}\n.ilv .mq-photo{position:relative;aspect-ratio:1/1.08;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.8);background:var(--blue)}\n.ilv .mq-photo img{width:100%;height:100%;object-fit:cover;scale:1.04;transition:scale 1.6s var(--ease)}\n.ilv .mq-photo::after{content:\"\";position:absolute;inset:0;background:linear-gradient(200deg,transparent 45%,rgba(7,28,69,.55))}\n.ilv .mq-visual:hover .mq-photo > img{scale:1.08}\n/* Capa azul con el logotipo que aparece al seleccionar una esfera */\n.ilv .mq-tint{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:1.1rem;padding:2rem;background:linear-gradient(160deg,rgba(58,120,240,.82),rgba(11,42,99,.92));opacity:0;transition:opacity .7s var(--ease)}\n.ilv .mq-tint img{width:min(62%,240px);height:auto;scale:.92;transition:scale .9s var(--ease);filter:drop-shadow(0 10px 24px rgba(7,28,69,.35))}\n.ilv .mq-tint span{font-weight:700;font-size:1.05rem;color:#DCE7FF;letter-spacing:.01em;text-align:center}\n.ilv .mq-photo.azul .mq-tint{opacity:1}\n.ilv .mq-photo.azul .mq-tint img{scale:1}\n/* Franja de clientes */\n.ilv .confian{margin-top:clamp(4.5rem,8vw,7rem);text-align:center}\n.ilv .confian h3{display:flex;align-items:center;justify-content:center;gap:1.2rem;font-size:.82rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark);margin-bottom:2rem}\n.ilv .confian h3::before,.ilv .confian h3::after{content:\"\";width:56px;height:1px;background:var(--line-dark)}\n.ilv .marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}\n.ilv .track{display:flex;gap:1.1rem;padding-right:1.1rem;flex:none;animation:slide 34s linear infinite}\n.ilv .confian:hover .track{animation-play-state:paused}\n@keyframes slide{to{transform:translateX(-100%)}}\n.ilv .logo-tile{display:grid;place-items:center;flex:none;width:184px;height:96px;border-radius:14px;background:#fff;color:var(--blue);padding:.8rem 1.1rem;text-align:center;box-shadow:0 18px 36px -22px rgba(0,0,0,.7);transition:transform .3s var(--ease-out)}\n.ilv .logo-tile:hover{transform:translateY(-3px)}\n.ilv .logo-tile img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}\n.ilv .logo-tile b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1}\n.ilv .logo-tile small{display:block;font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}\n@media (prefers-reduced-motion:no-preference){\n  /* Las esferas flotan suavemente, cada una a su ritmo */\n  .js .ilv .mq-visual.in .mq-chips li{animation:chip-float 6s ease-in-out infinite}\n  .js .ilv .mq-visual.in .mq-chips li:nth-child(2){animation-duration:7s;animation-delay:-2.5s}\n  .js .ilv .mq-visual.in .mq-chips li:nth-child(3){animation-duration:6.5s;animation-delay:-4.5s}\n  .js .ilv .mq-visual .mq-chip{opacity:0;translate:16px 0;transition:opacity .7s var(--ease),translate .9s var(--ease),background .5s var(--ease),border-color .5s var(--ease),box-shadow .3s var(--ease-out)}\n  .js .ilv .mq-visual.in .mq-chip{opacity:1;translate:none}\n  .js .ilv .mq-visual.in li:nth-child(1) .mq-chip{transition-delay:.5s,.5s,0s,0s,0s}\n  .js .ilv .mq-visual.in li:nth-child(2) .mq-chip{transition-delay:.65s,.65s,0s,0s,0s}\n  .js .ilv .mq-visual.in li:nth-child(3) .mq-chip{transition-delay:.8s,.8s,0s,0s,0s}\n  .js .ilv .mq-photo{clip-path:inset(0 0 100% 0 round var(--r-lg));transition:clip-path 1.3s var(--ease-door) .15s}\n  .js .ilv .mq-visual.in .mq-photo{clip-path:inset(0 0 0 0 round var(--r-lg))}\n}\n@keyframes chip-float{0%,100%{translate:0 0}50%{translate:0 -7px}}\n@media (max-width:1024px){\n  .ilv .mq-visual{justify-self:center;grid-template-columns:1fr;width:min(100%,500px)}\n  .ilv .mq-photo{order:-1}\n  .ilv .mq-chips{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.7rem;margin:-1.8rem 0 0}\n  .ilv .mq-chips li:nth-child(2){margin-left:0}\n}\n@media (max-width:560px){\n  .ilv .mq-photo{border-radius:var(--r-lg)}\n  .ilv .mq-chip{font-size:.85rem;padding:.6rem 1rem .6rem .6rem}\n  .ilv .mq-chip i{width:32px;height:32px}\n  .ilv .logo-tile{width:150px;height:82px}\n  .ilv .confian h3::before,.ilv .confian h3::after{width:28px}\n}\n\n/* =====================================================================\n   7. PLANTA E HISTORIA\n   ===================================================================== */\n.ilv .story{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}\n.ilv .story-photo{grid-area:1/1;width:72%;aspect-ratio:16/10;border-radius:var(--r-lg)}\n.ilv .story-card{grid-area:1/1;justify-self:end;width:min(46%,520px);background:#fff;border-radius:var(--r-lg);padding:clamp(2rem,3.5vw,3.25rem);box-shadow:var(--shadow-lift);z-index:2}\n.ilv .story-card .eyebrow{margin-bottom:1.4rem}\n.ilv .story-card .h2{font-size:clamp(2rem,3.1vw,2.85rem);line-height:1.06}\n.ilv .story-card > p:not(.eyebrow){color:var(--muted);margin:1.4rem 0 1.8rem}\n.ilv .mini-stats{display:flex;gap:2.5rem;margin:0 0 1.9rem;padding:1.3rem 0;border-block:1px solid var(--line)}\n.ilv .mini-stats strong{display:block;font-size:1.6rem;font-weight:800;color:var(--blue);letter-spacing:-.03em;line-height:1.1}\n.ilv .mini-stats span{font-size:.85rem;color:var(--muted)}\n\n/* =====================================================================\n   9. NOVEDADES\n   ===================================================================== */\n.ilv .nv-demo{max-width:none;display:flex;align-items:center;gap:.6rem;margin:-1rem 0 1.6rem;font-size:.85rem;color:var(--muted)}\n.ilv .nv-demo b{padding:.22rem .6rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}\n.ilv .nv-filtros{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 2.2rem;padding:0;list-style:none}\n.ilv .nv-filtros button{font:inherit;font-size:.88rem;font-weight:700;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}\n.ilv .nv-filtros button:hover{border-color:var(--blue)}\n.ilv .nv-filtros button[aria-pressed=\"true\"]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 26px -14px rgba(11,42,99,.8)}\n.ilv .nv-filtros button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}\n.ilv .nv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,2.2vw,2rem)}\n.ilv .nv-card{display:flex;flex-direction:column;height:100%;border-radius:20px;background:#fff;overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow-soft);transition:box-shadow .3s var(--ease-out),transform .3s var(--ease-out)}\n.ilv .nv-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-3px)}\n.ilv .nv-card .ph{position:relative;aspect-ratio:16/10.5;flex:none}\n.ilv .nv-card .ph-img{transition:scale 1.2s var(--ease)}\n.ilv .nv-card:hover .ph-img{scale:1.05}\n.ilv .nv-tag{position:absolute;top:1rem;left:1rem;padding:.28rem .65rem;border-radius:999px;background:rgba(7,28,69,.62);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}\n.ilv .nv-body{display:flex;flex-direction:column;flex:1;padding:1.5rem 1.6rem 1.6rem}\n.ilv .nv-body h3{font-size:1.2rem;line-height:1.25;color:var(--blue)}\n.ilv .nv-body p:not(.meta){color:var(--muted);font-size:.93rem;margin:.7rem 0 0}\n.ilv .news-title{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}\n.ilv .nv-card:hover .news-title{background-size:100% 2px}\n.ilv .read{display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:1.2rem;font-weight:700;font-size:.9rem;color:var(--blue)}\n.ilv .read svg{width:1rem;height:1rem;transition:translate .35s var(--ease)}\n.ilv .nv-card:hover .read svg{translate:4px 0}\n.ilv .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}\n.ilv .cat{padding:.28rem .65rem;border-radius:999px;background:var(--tint);color:var(--blue)}\n/* Publicación destacada (vista «Todas») y publicación filtrada: foto a un lado */\n@media (min-width:561px){\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child{grid-column:span 2}\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child .nv-card,.ilv .nv-grid.filtrado .nv-card{flex-direction:row}\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child .ph,.ilv .nv-grid.filtrado .nv-card .ph{aspect-ratio:auto;width:52%;min-height:100%}\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child .nv-body,.ilv .nv-grid.filtrado .nv-body{justify-content:center;padding:clamp(1.6rem,3vw,2.6rem)}\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child h3,.ilv .nv-grid.filtrado h3{font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.18}\n  .ilv .nv-grid:not(.filtrado) .nv-item:first-child .read,.ilv .nv-grid.filtrado .read{margin-top:0}\n  .ilv .nv-grid.filtrado .nv-item{grid-column:1/-1}\n}\n.ilv .nv-item[hidden]{display:none}\n.ilv .nv-item.entra{animation:nv-in .6s var(--ease) both}\n@keyframes nv-in{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}\n\n/* =====================================================================\n   10. TRABAJEMOS JUNTOS\n   ===================================================================== */\n.ilv .cta3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.75rem;perspective:1400px}\n.ilv .cta-card{--arch-y:40%;--r:30px;position:relative;display:block;aspect-ratio:4/5;overflow:hidden;color:#fff;text-decoration:none;background:var(--ph-dark);isolation:isolate;\n  transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}\n.ilv .cta-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift)}\n.ilv .cta-card .ph{position:absolute;inset:0}\n.ilv .cta-card .ph-img{transition:scale 1.4s var(--ease)}\n.ilv .cta-card:hover .ph-img{scale:1.08}\n.ilv .cta-text{position:absolute;inset:auto 0 0 0;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1rem;padding:8rem 2rem 2rem;background:linear-gradient(to bottom,rgba(7,28,69,0),rgba(7,28,69,.55) 35%,rgba(7,28,69,.94) 78%);transition:padding .6s var(--ease)}\n.ilv .cta-card:hover .cta-text{padding-bottom:2.4rem}\n.ilv .cta-text strong{display:block;font-size:1.55rem;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:.45rem}\n.ilv .cta-text small{display:block;font-size:.95rem;line-height:1.5;color:var(--on-dark)}\n.ilv .cta-go{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .3s var(--ease-out)}\n.ilv .cta-go svg{width:18px;height:18px}\n.ilv .cta-card:hover .cta-go{background:#fff;color:var(--blue);border-color:#fff;transform:rotate(-45deg)}\n.ilv .cta-card.contact .cta-go{background:var(--red);border-color:var(--red)}\n.ilv .cta-card.contact:hover .cta-go{background:var(--red-hover);border-color:var(--red-hover);color:#fff}\n\n/* =====================================================================\n   11. PIE\n   ===================================================================== */\n.ilv .footer{position:relative;overflow:hidden;isolation:isolate;padding:clamp(4.5rem,7vw,6.5rem) 0 2.25rem;font-size:.95rem}\n.ilv .footer .wrap{z-index:1}\n/* Llamado a la acción del pie: tarjeta suave */\n.ilv .foot-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;padding:clamp(2rem,4vw,3.25rem) clamp(1.75rem,4vw,3.5rem);margin-bottom:clamp(3.5rem,6vw,5rem);border-radius:var(--r-lg);background:radial-gradient(70% 140% at 100% 0%,rgba(58,120,240,.35),transparent 70%),rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}\n.ilv .foot-cta h2{font-size:clamp(1.9rem,3.2vw,2.9rem);letter-spacing:-.03em;max-width:18ch}\n.ilv .foot-cta p{margin-top:.8rem;color:var(--on-dark);font-size:1.05rem}\n.ilv .foot-cta .actions{margin-top:0}\n.ilv .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:clamp(2rem,3vw,3rem)}\n.ilv .foot-brand img{width:180px;height:auto}\n.ilv .foot-brand p{color:var(--on-dark);margin-top:1.4rem;line-height:1.7;max-width:30ch}\n.ilv .social{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1.6rem}\n.ilv .social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);color:#fff;transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}\n.ilv .social a:hover{background:#fff;color:var(--blue);transform:translateY(-3px)}\n.ilv .social svg{width:18px;height:18px}\n.ilv .foot-grid h3{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark);margin-bottom:1.3rem}\n.ilv .foot-grid li{margin-bottom:.75rem}\n.ilv .foot-grid ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}\n.ilv .foot-grid ul a:hover{background-size:100% 1px}\n.ilv .foot-contact li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:.75rem;align-items:start;justify-items:start;line-height:1.5}\n.ilv .foot-contact svg{width:18px;height:18px;margin-top:.15rem;color:var(--on-dark)}\n.ilv .legal{flex:1;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center}\n.ilv .legal a{color:var(--on-dark);text-decoration:none}\n.ilv .legal a:hover{color:#fff;text-decoration:underline}\n.ilv .copy{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:4rem;padding-top:1.6rem;border-top:1px solid var(--line-dark);color:var(--on-dark);font-size:.85rem}\n.ilv .to-top{display:inline-flex;align-items:center;gap:.6rem;background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}\n.ilv .to-top span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-dark);transition:background-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}\n.ilv .to-top:hover span{background:#fff;color:var(--blue);transform:translateY(-3px)}\n.ilv .to-top svg{width:15px;height:15px}\n\n/* =====================================================================\n   ANIMACIÓN (solo con JS y sin prefers-reduced-motion)\n   ===================================================================== */\n@keyframes door{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}\n@keyframes settle{from{scale:1.14}to{scale:1}}\n@keyframes kenburns{from{scale:1}to{scale:1.07}}\n@keyframes dotfill{to{transform:scaleX(1)}}\n@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}\n@keyframes lineup{from{transform:translateY(108%)}to{transform:none}}\n@keyframes fadein{from{opacity:0}to{opacity:1}}\n@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes ringin{from{opacity:0;scale:.92}to{opacity:1;scale:1}}\n@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}\n\n@media (prefers-reduced-motion:no-preference){\n  .js .ilv .site-header{animation:fadein .9s var(--ease) .1s both}\n  /* La foto (o el video) se asienta suavemente, como si la cámara se acercara */\n  .js .ilv .hero-media img{animation:settle 2.6s var(--ease) both}\n  .ilv .hs.is-on{animation:kenburns 7s linear both}\n  .js .ilv .hero-dots.auto [aria-current=\"true\"] i::after{transform:scaleX(0);animation:dotfill 5s linear forwards}\n  .js .ilv .hero-veil{animation:fadein 1.2s var(--ease) both}\n  /* Texto: uno tras otro, palabra por palabra en el titular */\n  .js .ilv .hero .eyebrow{animation:rise .9s var(--ease) .3s both}\n  .js .ilv .hero h1 .w > span{animation:lineup 1s var(--ease) both;animation-delay:calc(.42s + var(--d,0) * 70ms)}\n  .js .ilv .hero-lead{animation:rise .9s var(--ease) .95s both}\n  .js .ilv .hero .actions{animation:rise .9s var(--ease) 1.1s both}\n\n  .js .ilv :is([data-reveal],.rv){opacity:0;translate:0 26px;transition:opacity 1s var(--ease),translate 1s var(--ease),transform .3s var(--ease-out),box-shadow .3s var(--ease-out),border-color .6s var(--ease);transition-delay:calc(var(--i,0) * 140ms),calc(var(--i,0) * 140ms),0s,0s,0s}\n  .js .ilv :is([data-reveal],.rv).in{opacity:1;translate:none}\n\n\n\n  /* Tarjetas en arco: la foto se abre de abajo hacia arriba, una tras otra */\n\n  /* Marcas: crecen levemente, una a una, y luego flotan con calma */\n\n\n  /* Planta: la foto se abre de izquierda a derecha y la tarjeta entra desde la derecha */\n  .js .ilv .story:is([data-reveal],.rv){opacity:1;translate:none}\n  .js .ilv .story-photo{clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease-door)}\n  .js .ilv .story.in .story-photo{clip-path:inset(0 0 0 0)}\n  .js .ilv .story-card{opacity:0;transform:translateX(60px);transition:opacity 1s var(--ease) .5s,transform 1.2s var(--ease) .5s}\n  .js .ilv .story.in .story-card{opacity:1;transform:none}\n\n  /* Píldora: la foto se desliza hacia dentro mientras el texto se asienta */\n}\n@media (hover:none){\n  .ilv .nv-card:hover,.ilv .cta-card:hover,.ilv .logo-tile:hover,.ilv .ficha a:hover{transform:none}\n}\n@media (prefers-reduced-motion:reduce){\n  html{scroll-behavior:auto}\n  .ilv *,.ilv *::before,.ilv *::after{transition-duration:.01ms!important;animation:none!important}\n}\n\n/* ============ Pantallas menores (el diseño base es 1440 px) ============ */\n@media (max-width:1180px){\n  .ilv .nav,.ilv .nav ul{gap:1.4rem}\n  .ilv .nav ul a{font-size:.85rem}\n  .ilv .nav ul{gap:1.4rem}\n  .ilv .nav{gap:1.4rem}\n}\n@media (max-width:1024px){\n  .ilv .nav-toggle{display:inline-block}\n  .ilv .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:1.2rem;background:var(--blue-deep);padding:1.5rem var(--gutter) 2rem}\n  .ilv .hero{padding:130px 0 200px;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:1.5rem}\n  .ilv .hero-veil{background:linear-gradient(0deg,rgba(11,42,99,.96) 0%,rgba(11,42,99,.86) 45%,rgba(11,42,99,.25) 75%,rgba(11,42,99,.1) 100%)}\n  .ilv .hero-media img{object-position:72% 30%}\n  .ilv .hero{padding-top:200px}\n  .ilv .hero > .wrap{align-self:center}\n  .ilv .hero-ring{display:none}\n  .ilv .nav ul{flex-direction:column;gap:.2rem}\n  .ilv .nav.open{display:flex}\n.ilv .head,.ilv .maquila-top,.ilv .cta3{grid-template-columns:1fr}\n  .ilv .nv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .ilv .story-photo,.ilv .story-card{grid-area:auto;width:100%}\n  .ilv .story-card{margin-top:-3rem;width:calc(100% - 2rem);justify-self:center}\n  .ilv .cta-card{aspect-ratio:1/1;--arch-y:50%}\n  .ilv .foot-grid{grid-template-columns:1fr 1fr}\n  .ilv .foot-brand{grid-column:1/-1}\n}\n@media (max-width:560px){\n  .ilv .brand img{width:140px}\n  .ilv .nv-grid{grid-template-columns:1fr}\n  .ilv .nv-demo{flex-direction:column;align-items:flex-start;margin-top:-.5rem}\n  .ilv .nv-filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--gutter,1.25rem) * -1);padding:0 var(--gutter,1.25rem) .3rem;scrollbar-width:none}\n  .ilv .nv-filtros button{white-space:nowrap}\n  .ilv .foot-grid{grid-template-columns:1fr 1fr;gap:2.25rem 1.5rem}\n  .ilv .foot-grid > div:last-child{grid-column:1/-1}\n  .ilv .copy{flex-direction:column;align-items:flex-start;gap:1.5rem}\n  .ilv .mini-stats{flex-direction:column;gap:1rem}\n}\n/* =====================================================================\n   SCROLL PRO: animaciones ligadas al desplazamiento\n   (solo con JS y sin prefers-reduced-motion; el JS escribe las variables)\n   ===================================================================== */\n/* Navegación lateral por secciones */\n.ilv .sp-nav{position:fixed;right:22px;top:50%;z-index:40;translate:0 -50%;display:none;flex-direction:column;gap:.35rem;margin:0;padding:.55rem;list-style:none;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(11,42,99,.1);box-shadow:0 14px 30px -18px rgba(7,28,69,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .5s var(--ease),border-color .5s var(--ease),opacity .5s var(--ease)}\n.ilv .sp-nav a{position:relative;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;text-decoration:none}\n.ilv .sp-nav a::before{content:\"\";width:7px;height:7px;border-radius:50%;background:rgba(11,42,99,.3);transition:background .4s var(--ease),height .4s var(--ease),border-radius .4s var(--ease)}\n.ilv .sp-nav a[aria-current=\"true\"]::before{background:var(--blue);height:18px;border-radius:4px}\n.ilv .sp-nav a span{position:absolute;right:calc(100% + 14px);top:50%;translate:6px -50%;white-space:nowrap;padding:.35rem .7rem;border-radius:8px;background:var(--blue-deep);color:#fff;font-size:.74rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s var(--ease),translate .3s var(--ease)}\n.ilv .sp-nav a:hover span,.ilv .sp-nav a:focus-visible span{opacity:1;translate:0 -50%}\n.ilv .sp-nav a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}\n.ilv .sp-nav.oscuro{background:rgba(7,28,69,.45);border-color:rgba(255,255,255,.18)}\n.ilv .sp-nav.oscuro a::before{background:rgba(255,255,255,.4)}\n.ilv .sp-nav.oscuro a[aria-current=\"true\"]::before{background:#fff}\n.ilv .sp-nav.oculto{opacity:0;pointer-events:none}\n@media (min-width:1025px){.ilv .sp-nav{display:flex}}\n\n@media (prefers-reduced-motion:no-preference){\n  /* 1. Inicio: al bajar, el texto sube y se desvanece y la imagen se acerca */\n  .js .ilv .hero > .wrap{translate:0 calc(var(--h,0) * -90px);opacity:calc(1 - var(--h,0) * 1.5)}\n  .js .ilv .hero-media{transform:scale(calc(1 + var(--h,0) * .12))}\n  .js .ilv .hero-veil{opacity:calc(1 + var(--h,0) * .4)}\n\n  /* 2. Títulos: cada palabra sube desde su máscara al entrar en pantalla */\n  .js .ilv .h2.sp-split:is([data-reveal],.rv){opacity:1;translate:none}\n  .ilv .sp-split .sw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}\n  .ilv .sp-split .sw > span{display:inline-block;transform:translateY(112%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 55ms + var(--i,0) * 140ms)}\n  .ilv .sp-split.in .sw > span{transform:none}\n\n  /* 3. Secciones de color: crecen de tarjeta a ancho completo */\n  .js .ilv .sp-grow{clip-path:inset(0 calc(var(--e,0) * 4.5%) round calc(var(--e,0) * var(--r-lg)))}\n\n  /* 5. Marcas: los círculos dibujan una ola suave al desplazarse */\n  .js .ilv .brand-item > a{translate:0 calc(var(--c,0) * var(--v,0) * 1px)}\n  .js .ilv .brand-item:nth-child(odd){--v:22}\n  .js .ilv .brand-item:nth-child(even){--v:-18}\n\n  /* 6. Maquila: la foto se aleja con el scroll y las esferas flotan a otro ritmo */\n  .js .ilv .mq-photo > img{transform:scale(calc(1.16 - var(--z,0) * .16))}\n  .js .ilv .mq-chips{translate:0 calc(var(--c,0) * -70px)}\n\n  /* 7. La empresa: la tarjeta se desliza sobre la foto y el texto se ilumina palabra a palabra */\n  .js .ilv .story-card{translate:0 calc(var(--c,0) * -70px)}\n  .js .ilv .story-photo .ph-img{scale:calc(1.12 - var(--z,0) * .12)}\n  .ilv .sp-scrub .sc{transition:opacity .35s var(--ease),color .35s var(--ease)}\n  .js .ilv .sp-scrub .sc{opacity:.2}\n  .js .ilv .sp-scrub .sc.on{opacity:1;color:var(--ink)}\n\n  /* 8. Novedades: la foto de cada publicación se asienta al aparecer */\n  .js .ilv .nv-item .ph-img{scale:1.18;transition:scale 1.5s var(--ease) calc(var(--i,0) * 140ms + .1s)}\n  .js .ilv .nv-item.in .ph-img{scale:1}\n  .js .ilv .nv-item.in .nv-card:hover .ph-img{scale:1.05;transition-delay:0s}\n\n  /* En celular: movimientos más cortos para no encimar elementos */\n  @media (max-width:760px){\n    .js .ilv .mq-chips,.js .ilv .story-card{translate:none}\n    .js .ilv .brand-item > a{translate:0 calc(var(--c,0) * var(--v,0) * .4px)}\n    .js .ilv .sp-grow{clip-path:inset(0 calc(var(--e,0) * 3%) round calc(var(--e,0) * var(--r-md)))}\n  }\n  /* 10. Pie: la invitación final crece hasta su tamaño */\n  .js .ilv .foot-cta{scale:calc(1 - var(--e,0) * .08);opacity:calc(1 - var(--e,0) * .7)}\n}\n\n.ilv .elementor-heading-title{font-size:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;text-shadow:inherit}\n/* El editor de Elementor aplica colores y fuentes globales con más prioridad: se anulan aquí */\n.ilv.ilv .elementor-widget-heading .elementor-heading-title.elementor-heading-title{color:inherit;font-family:inherit;font-weight:inherit}\n.ilv.ilv .elementor-widget-text-editor.elementor-widget-text-editor{color:inherit;font-family:inherit;font-weight:inherit}\n.ilv .hero-lead p{color:#E6ECF8}\n.ilv .maquila-top .lead p{color:#fff;font-weight:600}\n.ilv .story-card .sc-text p{color:var(--muted)}\n/* Botones de Elementor con el estilo de la página */\n.ilv.ilv .ebtn .elementor-button.elementor-button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.8rem 1.7rem;border-radius:999px;font-family:inherit;font-weight:700;font-size:.95rem;line-height:1.2;letter-spacing:0;text-decoration:none;border:1.5px solid transparent;background:none;color:inherit;cursor:pointer;\n  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}\n.ilv.ilv .ebtn .elementor-button.elementor-button:active{transform:scale(.97)}\n.ilv.ilv .ebtn-red .elementor-button.elementor-button{background:var(--red);color:#fff}\n.ilv.ilv .ebtn-red .elementor-button.elementor-button:hover,.ilv.ilv .ebtn-red .elementor-button.elementor-button:focus{background:var(--red-hover);color:#fff}\n.ilv.ilv .ebtn-white .elementor-button.elementor-button{background:#fff;color:var(--blue)}\n.ilv.ilv .ebtn-white .elementor-button.elementor-button:hover,.ilv.ilv .ebtn-white .elementor-button.elementor-button:focus{background:var(--tint);color:var(--blue)}\n.ilv.ilv .ebtn-line .elementor-button.elementor-button{border-color:rgba(255,255,255,.85);color:#fff}\n.ilv.ilv .ebtn-line .elementor-button.elementor-button:hover,.ilv.ilv .ebtn-line .elementor-button.elementor-button:focus{background:#fff;color:var(--blue);border-color:#fff}\n.ilv.ilv .elink .elementor-button.elementor-button{display:inline-flex;align-items:center;gap:.5rem;min-height:0;padding:0 0 3px;border:0;border-radius:0;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.65;letter-spacing:0;color:inherit;\n  background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:color .3s var(--ease)}\n.ilv.ilv .elink .elementor-button.elementor-button:hover,.ilv.ilv .elink .elementor-button.elementor-button:focus{color:var(--red);background-color:transparent}\n.ilv .elementor-button-content-wrapper{display:flex;align-items:center;gap:.6rem}\n.ilv .arrow .elementor-button-text{display:inline-flex;align-items:center;gap:.6rem}\n.ilv .arrow .elementor-button-text::after{content:\"\";flex:none;width:1rem;height:1rem;background:currentColor;\n  -webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center/contain no-repeat;transition:transform .2s var(--ease-out)}\n.ilv .arrow .elementor-button.elementor-button:hover .elementor-button-text::after{transform:translateX(3px)}\n.ilv .story-card .sc-text{color:var(--muted);margin:1.4rem 0 1.8rem}\n.ilv .head .elink{justify-self:start}\n/* En el editor de Elementor todo se ve quieto y completo, para poder editar */\n.elementor-editor-active .ilv .site-header{position:absolute}\n.elementor-editor-active .ilv :is([data-reveal],.rv){opacity:1!important;transform:none!important;clip-path:none!important}\n\n</style>\n",
+      "_css_classes": "dc",
+      "_title": "Estilos de la página (no borrar)"
+     },
+     "elements": []
+    },
+    {
+     "id": "bc24f36",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<header class=\"site-header dark\" id=\"top\">\n  <div class=\"wrap bar\">\n    <a class=\"brand\" href=\"#\" aria-label=\"Industrias La Victoria, inicio\">\n      <img class=\"logo-w\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/logo-industrias-la-victoria-blanco.png\" width=\"227\" height=\"72\" alt=\"Industrias La Victoria S.A.S.\">\n      <img class=\"logo-c\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/logo-industrias-la-victoria.png\" width=\"250\" height=\"76\" alt=\"\" aria-hidden=\"true\">\n    </a>\n    <button class=\"nav-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"menu\">Menú</button>\n    <nav id=\"menu\" class=\"nav\" aria-label=\"Principal\">\n      <ul>\n        <li><a href=\"#empresa\">La empresa</a></li>\n        <li><a href=\"#que-hacemos\">Qué hacemos</a></li>\n        <li><a href=\"#marcas\">Marcas</a></li>\n        <li><a href=\"#maquila\">Maquila</a></li>\n        <li><a href=\"#contacto\">Trabaja con nosotros</a></li>\n      </ul>\n      <a class=\"btn btn-red btn-sm\" href=\"#contacto\">Contáctanos</a>\n    </nav>\n  </div>\n  <span class=\"progress\" aria-hidden=\"true\"></span>\n</header>\n",
+      "_css_classes": "dc",
+      "_title": "Encabezado y menú"
+     },
+     "elements": []
+    },
+    {
+     "id": "46e2bb8",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "row",
+      "flex_wrap": "wrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "hero dark",
+      "_element_id": "contenido",
+      "_title": "Inicio"
+     },
+     "elements": [
+      {
+       "id": "22c0d1f",
+       "elType": "widget",
+       "widgetType": "html",
+       "isInner": false,
+       "settings": {
+        "html": "<div class=\"hero-media\" aria-hidden=\"true\">\n    <div class=\"hs is-on\"><img data-parallax=\"0.06\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/hero-madre-hija.webp\" width=\"1672\" height=\"941\" alt=\"\"></div>\n    <div class=\"hs\"><img data-parallax=\"0.06\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/hero-produccion.webp\" width=\"2000\" height=\"848\" alt=\"\" style=\"object-position:72% 30%\" loading=\"lazy\"></div>\n    <div class=\"hs\"><img data-parallax=\"0.06\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/hero-sede.webp\" width=\"2000\" height=\"1611\" alt=\"\" style=\"object-position:58% 46%\" loading=\"lazy\"></div>\n    <!-- VIDEO DE FONDO: cuando esté listo, reemplazar la línea <img> de arriba por:\n    <video autoplay muted loop playsinline data-parallax=\"0.06\"><source src=\"video-hero.mp4\" type=\"video/mp4\"></video> -->\n  </div>\n  <div class=\"hero-veil\" aria-hidden=\"true\"></div>\n  <span class=\"hero-ring\" aria-hidden=\"true\"></span>\n",
+        "_css_classes": "dc",
+        "_title": "Inicio: fotos de fondo (cambia aquí las fotos)"
+       },
+       "elements": []
+      },
+      {
+       "id": "2700ec2",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "cbb972f",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "hero-copy"
+         },
+         "elements": [
+          {
+           "id": "35e5ce7",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Industria colombiana que cuida los hogares",
+            "header_size": "h1",
+            "_css_classes": "hw"
+           },
+           "elements": []
+          },
+          {
+           "id": "3f8ab1a",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "settings": {
+            "editor": "<p>Somos especialistas en la fabricación y desarrollo de productos de aseo para el hogar y cuidado personal.</p>",
+            "_css_classes": "hero-lead"
+           },
+           "elements": []
+          },
+          {
+           "id": "9848068",
+           "elType": "container",
+           "isInner": false,
+           "settings": {
+            "content_width": "full",
+            "flex_direction": "row",
+            "flex_wrap": "wrap",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "flex_gap": {
+             "unit": "px",
+             "size": 0,
+             "column": "0",
+             "row": "0",
+             "isLinked": true
+            },
+            "html_tag": "div",
+            "css_classes": "actions"
+           },
+           "elements": [
+            {
+             "id": "42bc366",
+             "elType": "widget",
+             "widgetType": "button",
+             "isInner": false,
+             "settings": {
+              "text": "Conocer la empresa",
+              "link": {
+               "url": "#empresa",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "_css_classes": "ebtn ebtn-white arrow"
+             },
+             "elements": []
+            },
+            {
+             "id": "b5691c8",
+             "elType": "widget",
+             "widgetType": "button",
+             "isInner": false,
+             "settings": {
+              "text": "Fabricamos para tu marca",
+              "link": {
+               "url": "#maquila",
+               "is_external": "",
+               "nofollow": ""
+              },
+              "_css_classes": "ebtn ebtn-line arrow"
+             },
+             "elements": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "e78ba1f",
+       "elType": "widget",
+       "widgetType": "html",
+       "isInner": false,
+       "settings": {
+        "html": "<div class=\"hero-dots\" role=\"group\" aria-label=\"Imágenes del inicio\">\n    <button type=\"button\" aria-label=\"Imagen 1: familia\" aria-current=\"true\"><i></i></button>\n    <button type=\"button\" aria-label=\"Imagen 2: línea de producción\"><i></i></button>\n    <button type=\"button\" aria-label=\"Imagen 3: nuestra sede\"><i></i></button>\n  </div>\n  <svg class=\"hero-wave\" viewBox=\"0 0 1440 140\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n    <path d=\"M0 62C260 118 520 134 820 104C1060 80 1260 40 1440 58V140H0Z\" fill=\"#fff\" opacity=\".35\"/>\n    <path d=\"M0 96C300 132 600 140 900 118C1120 102 1300 74 1440 86V140H0Z\" fill=\"#fff\"/>\n  </svg>\n",
+        "_css_classes": "dc",
+        "_title": "Inicio: puntos del carrusel y curva"
+       },
+       "elements": []
+      }
+     ]
+    },
+    {
+     "id": "bf7293e",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section",
+      "_element_id": "que-hacemos",
+      "_title": "Qué hacemos"
+     },
+     "elements": [
+      {
+       "id": "0408efa",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "3439742",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "head"
+         },
+         "elements": [
+          {
+           "id": "a524337",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Qué hacemos",
+            "header_size": "p",
+            "_css_classes": "eyebrow rv"
+           },
+           "elements": []
+          },
+          {
+           "id": "23f963f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Productos para el día a día de los hogares",
+            "header_size": "h2",
+            "_css_classes": "h2 hw rv rv-1"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "a57540f",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<ul class=\"fichas\">\n      <li class=\"ficha\" data-reveal style=\"--i:0\"><a href=\"#\"><span class=\"f-photo\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/prod-ropa.webp\" width=\"1074\" height=\"934\" alt=\"Detergentes, suavizantes y desmanchador Victory\" style=\"object-position:50% 60%\"><span class=\"f-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"f-body\"><h3>Cuidado de tu ropa</h3><span class=\"f-text\">Detergentes y jabones para lavar la ropa.</span></span></a></li>\n      <li class=\"ficha\" data-reveal style=\"--i:1\"><a href=\"#\"><span class=\"f-photo\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/prod-hogar.webp\" width=\"1074\" height=\"934\" alt=\"Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras\" style=\"object-position:55% 55%\"><span class=\"f-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"f-body\"><h3>Cuidado de tu hogar</h3><span class=\"f-text\">Productos para limpiar cada espacio de la casa.</span></span></a></li>\n      <li class=\"ficha\" data-reveal style=\"--i:2\"><a href=\"#\"><span class=\"f-photo\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/prod-personal.webp\" width=\"1074\" height=\"934\" alt=\"Jabones de tocador Eco Victory\" style=\"object-position:50% 55%\"><span class=\"f-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></span><span class=\"f-body\"><h3>Cuidado personal</h3><span class=\"f-text\">Jabones y productos para el cuidado diario de toda la familia.</span></span></a></li>\n    </ul>\n",
+          "_css_classes": "dc",
+          "_title": "Qué hacemos: tarjetas"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "23abde3",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section tinted",
+      "_element_id": "marcas",
+      "_title": "Nuestras marcas"
+     },
+     "elements": [
+      {
+       "id": "20af729",
+       "elType": "widget",
+       "widgetType": "html",
+       "isInner": false,
+       "settings": {
+        "html": "<div class=\"mb-bg\" aria-hidden=\"true\"><svg class=\"mb-silk\" viewBox=\"0 0 2880 240\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,110.0 L24,119.6 L48,128.7 L72,137.0 L96,144.2 L120,149.8 L144,153.7 L168,155.7 L192,155.7 L216,153.7 L240,149.8 L264,144.2 L288,137.0 L312,128.7 L336,119.6 L360,110.0 L384,100.4 L408,91.3 L432,83.0 L456,75.8 L480,70.2 L504,66.3 L528,64.3 L552,64.3 L576,66.3 L600,70.2 L624,75.8 L648,83.0 L672,91.3 L696,100.4 L720,110.0 L744,119.6 L768,128.7 L792,137.0 L816,144.2 L840,149.8 L864,153.7 L888,155.7 L912,155.7 L936,153.7 L960,149.8 L984,144.2 L1008,137.0 L1032,128.7 L1056,119.6 L1080,110.0 L1104,100.4 L1128,91.3 L1152,83.0 L1176,75.8 L1200,70.2 L1224,66.3 L1248,64.3 L1272,64.3 L1296,66.3 L1320,70.2 L1344,75.8 L1368,83.0 L1392,91.3 L1416,100.4 L1440,110.0 L1464,119.6 L1488,128.7 L1512,137.0 L1536,144.2 L1560,149.8 L1584,153.7 L1608,155.7 L1632,155.7 L1656,153.7 L1680,149.8 L1704,144.2 L1728,137.0 L1752,128.7 L1776,119.6 L1800,110.0 L1824,100.4 L1848,91.3 L1872,83.0 L1896,75.8 L1920,70.2 L1944,66.3 L1968,64.3 L1992,64.3 L2016,66.3 L2040,70.2 L2064,75.8 L2088,83.0 L2112,91.3 L2136,100.4 L2160,110.0 L2184,119.6 L2208,128.7 L2232,137.0 L2256,144.2 L2280,149.8 L2304,153.7 L2328,155.7 L2352,155.7 L2376,153.7 L2400,149.8 L2424,144.2 L2448,137.0 L2472,128.7 L2496,119.6 L2520,110.0 L2544,100.4 L2568,91.3 L2592,83.0 L2616,75.8 L2640,70.2 L2664,66.3 L2688,64.3 L2712,64.3 L2736,66.3 L2760,70.2 L2784,75.8 L2808,83.0 L2832,91.3 L2856,100.4 L2880,110.0\" stroke=\"rgba(58,120,240,0.10)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,132.3 L24,141.5 L48,149.7 L72,156.4 L96,161.4 L120,164.5 L144,165.5 L168,164.4 L192,161.2 L216,156.1 L240,149.2 L264,141.0 L288,131.7 L312,121.8 L336,111.6 L360,101.7 L384,92.5 L408,84.3 L432,77.6 L456,72.6 L480,69.5 L504,68.5 L528,69.6 L552,72.8 L576,77.9 L600,84.8 L624,93.0 L648,102.3 L672,112.2 L696,122.4 L720,132.3 L744,141.5 L768,149.7 L792,156.4 L816,161.4 L840,164.5 L864,165.5 L888,164.4 L912,161.2 L936,156.1 L960,149.2 L984,141.0 L1008,131.7 L1032,121.8 L1056,111.6 L1080,101.7 L1104,92.5 L1128,84.3 L1152,77.6 L1176,72.6 L1200,69.5 L1224,68.5 L1248,69.6 L1272,72.8 L1296,77.9 L1320,84.8 L1344,93.0 L1368,102.3 L1392,112.2 L1416,122.4 L1440,132.3 L1464,141.5 L1488,149.7 L1512,156.4 L1536,161.4 L1560,164.5 L1584,165.5 L1608,164.4 L1632,161.2 L1656,156.1 L1680,149.2 L1704,141.0 L1728,131.7 L1752,121.8 L1776,111.6 L1800,101.7 L1824,92.5 L1848,84.3 L1872,77.6 L1896,72.6 L1920,69.5 L1944,68.5 L1968,69.6 L1992,72.8 L2016,77.9 L2040,84.8 L2064,93.0 L2088,102.3 L2112,112.2 L2136,122.4 L2160,132.3 L2184,141.5 L2208,149.7 L2232,156.4 L2256,161.4 L2280,164.5 L2304,165.5 L2328,164.4 L2352,161.2 L2376,156.1 L2400,149.2 L2424,141.0 L2448,131.7 L2472,121.8 L2496,111.6 L2520,101.7 L2544,92.5 L2568,84.3 L2592,77.6 L2616,72.6 L2640,69.5 L2664,68.5 L2688,69.6 L2712,72.8 L2736,77.9 L2760,84.8 L2784,93.0 L2808,102.3 L2832,112.2 L2856,122.4 L2880,132.3\" stroke=\"rgba(58,120,240,0.15)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,154.5 L24,162.3 L48,168.5 L72,172.7 L96,174.8 L120,174.7 L144,172.3 L168,167.9 L192,161.5 L216,153.5 L240,144.2 L264,134.0 L288,123.4 L312,112.8 L336,102.7 L360,93.5 L384,85.7 L408,79.5 L432,75.3 L456,73.2 L480,73.3 L504,75.7 L528,80.1 L552,86.5 L576,94.5 L600,103.8 L624,114.0 L648,124.6 L672,135.2 L696,145.3 L720,154.5 L744,162.3 L768,168.5 L792,172.7 L816,174.8 L840,174.7 L864,172.3 L888,167.9 L912,161.5 L936,153.5 L960,144.2 L984,134.0 L1008,123.4 L1032,112.8 L1056,102.7 L1080,93.5 L1104,85.7 L1128,79.5 L1152,75.3 L1176,73.2 L1200,73.3 L1224,75.7 L1248,80.1 L1272,86.5 L1296,94.5 L1320,103.8 L1344,114.0 L1368,124.6 L1392,135.2 L1416,145.3 L1440,154.5 L1464,162.3 L1488,168.5 L1512,172.7 L1536,174.8 L1560,174.7 L1584,172.3 L1608,167.9 L1632,161.5 L1656,153.5 L1680,144.2 L1704,134.0 L1728,123.4 L1752,112.8 L1776,102.7 L1800,93.5 L1824,85.7 L1848,79.5 L1872,75.3 L1896,73.2 L1920,73.3 L1944,75.7 L1968,80.1 L1992,86.5 L2016,94.5 L2040,103.8 L2064,114.0 L2088,124.6 L2112,135.2 L2136,145.3 L2160,154.5 L2184,162.3 L2208,168.5 L2232,172.7 L2256,174.8 L2280,174.7 L2304,172.3 L2328,167.9 L2352,161.5 L2376,153.5 L2400,144.2 L2424,134.0 L2448,123.4 L2472,112.8 L2496,102.7 L2520,93.5 L2544,85.7 L2568,79.5 L2592,75.3 L2616,73.2 L2640,73.3 L2664,75.7 L2688,80.1 L2712,86.5 L2736,94.5 L2760,103.8 L2784,114.0 L2808,124.6 L2832,135.2 L2856,145.3 L2880,154.5\" stroke=\"rgba(58,120,240,0.19)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,174.8 L24,180.2 L48,183.5 L72,184.5 L96,183.1 L120,179.5 L144,173.7 L168,166.1 L192,156.9 L216,146.6 L240,135.7 L264,124.5 L288,113.6 L312,103.4 L336,94.5 L360,87.2 L384,81.8 L408,78.5 L432,77.5 L456,78.9 L480,82.5 L504,88.3 L528,95.9 L552,105.1 L576,115.4 L600,126.3 L624,137.5 L648,148.4 L672,158.6 L696,167.5 L720,174.8 L744,180.2 L768,183.5 L792,184.5 L816,183.1 L840,179.5 L864,173.7 L888,166.1 L912,156.9 L936,146.6 L960,135.7 L984,124.5 L1008,113.6 L1032,103.4 L1056,94.5 L1080,87.2 L1104,81.8 L1128,78.5 L1152,77.5 L1176,78.9 L1200,82.5 L1224,88.3 L1248,95.9 L1272,105.1 L1296,115.4 L1320,126.3 L1344,137.5 L1368,148.4 L1392,158.6 L1416,167.5 L1440,174.8 L1464,180.2 L1488,183.5 L1512,184.5 L1536,183.1 L1560,179.5 L1584,173.7 L1608,166.1 L1632,156.9 L1656,146.6 L1680,135.7 L1704,124.5 L1728,113.6 L1752,103.4 L1776,94.5 L1800,87.2 L1824,81.8 L1848,78.5 L1872,77.5 L1896,78.9 L1920,82.5 L1944,88.3 L1968,95.9 L1992,105.1 L2016,115.4 L2040,126.3 L2064,137.5 L2088,148.4 L2112,158.6 L2136,167.5 L2160,174.8 L2184,180.2 L2208,183.5 L2232,184.5 L2256,183.1 L2280,179.5 L2304,173.7 L2328,166.1 L2352,156.9 L2376,146.6 L2400,135.7 L2424,124.5 L2448,113.6 L2472,103.4 L2496,94.5 L2520,87.2 L2544,81.8 L2568,78.5 L2592,77.5 L2616,78.9 L2640,82.5 L2664,88.3 L2688,95.9 L2712,105.1 L2736,115.4 L2760,126.3 L2784,137.5 L2808,148.4 L2832,158.6 L2856,167.5 L2880,174.8\" stroke=\"rgba(58,120,240,0.22)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,191.6 L24,193.8 L48,193.5 L72,190.8 L96,185.8 L120,178.7 L144,169.8 L168,159.6 L192,148.4 L216,136.7 L240,125.1 L264,114.0 L288,104.0 L312,95.5 L336,88.9 L360,84.4 L384,82.2 L408,82.5 L432,85.2 L456,90.2 L480,97.3 L504,106.2 L528,116.4 L552,127.6 L576,139.3 L600,150.9 L624,162.0 L648,172.0 L672,180.5 L696,187.1 L720,191.6 L744,193.8 L768,193.5 L792,190.8 L816,185.8 L840,178.7 L864,169.8 L888,159.6 L912,148.4 L936,136.7 L960,125.1 L984,114.0 L1008,104.0 L1032,95.5 L1056,88.9 L1080,84.4 L1104,82.2 L1128,82.5 L1152,85.2 L1176,90.2 L1200,97.3 L1224,106.2 L1248,116.4 L1272,127.6 L1296,139.3 L1320,150.9 L1344,162.0 L1368,172.0 L1392,180.5 L1416,187.1 L1440,191.6 L1464,193.8 L1488,193.5 L1512,190.8 L1536,185.8 L1560,178.7 L1584,169.8 L1608,159.6 L1632,148.4 L1656,136.7 L1680,125.1 L1704,114.0 L1728,104.0 L1752,95.5 L1776,88.9 L1800,84.4 L1824,82.2 L1848,82.5 L1872,85.2 L1896,90.2 L1920,97.3 L1944,106.2 L1968,116.4 L1992,127.6 L2016,139.3 L2040,150.9 L2064,162.0 L2088,172.0 L2112,180.5 L2136,187.1 L2160,191.6 L2184,193.8 L2208,193.5 L2232,190.8 L2256,185.8 L2280,178.7 L2304,169.8 L2328,159.6 L2352,148.4 L2376,136.7 L2400,125.1 L2424,114.0 L2448,104.0 L2472,95.5 L2496,88.9 L2520,84.4 L2544,82.2 L2568,82.5 L2592,85.2 L2616,90.2 L2640,97.3 L2664,106.2 L2688,116.4 L2712,127.6 L2736,139.3 L2760,150.9 L2784,162.0 L2808,172.0 L2832,180.5 L2856,187.1 L2880,191.6\" stroke=\"rgba(58,120,240,0.23)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,203.5 L24,201.8 L48,197.7 L72,191.3 L96,182.9 L120,172.8 L144,161.4 L168,149.4 L192,137.2 L216,125.3 L240,114.3 L264,104.6 L288,96.7 L312,90.9 L336,87.4 L360,86.5 L384,88.2 L408,92.3 L432,98.7 L456,107.1 L480,117.2 L504,128.6 L528,140.6 L552,152.8 L576,164.7 L600,175.7 L624,185.4 L648,193.3 L672,199.1 L696,202.6 L720,203.5 L744,201.8 L768,197.7 L792,191.3 L816,182.9 L840,172.8 L864,161.4 L888,149.4 L912,137.2 L936,125.3 L960,114.3 L984,104.6 L1008,96.7 L1032,90.9 L1056,87.4 L1080,86.5 L1104,88.2 L1128,92.3 L1152,98.7 L1176,107.1 L1200,117.2 L1224,128.6 L1248,140.6 L1272,152.8 L1296,164.7 L1320,175.7 L1344,185.4 L1368,193.3 L1392,199.1 L1416,202.6 L1440,203.5 L1464,201.8 L1488,197.7 L1512,191.3 L1536,182.9 L1560,172.8 L1584,161.4 L1608,149.4 L1632,137.2 L1656,125.3 L1680,114.3 L1704,104.6 L1728,96.7 L1752,90.9 L1776,87.4 L1800,86.5 L1824,88.2 L1848,92.3 L1872,98.7 L1896,107.1 L1920,117.2 L1944,128.6 L1968,140.6 L1992,152.8 L2016,164.7 L2040,175.7 L2064,185.4 L2088,193.3 L2112,199.1 L2136,202.6 L2160,203.5 L2184,201.8 L2208,197.7 L2232,191.3 L2256,182.9 L2280,172.8 L2304,161.4 L2328,149.4 L2352,137.2 L2376,125.3 L2400,114.3 L2424,104.6 L2448,96.7 L2472,90.9 L2496,87.4 L2520,86.5 L2544,88.2 L2568,92.3 L2592,98.7 L2616,107.1 L2640,117.2 L2664,128.6 L2688,140.6 L2712,152.8 L2736,164.7 L2760,175.7 L2784,185.4 L2808,193.3 L2832,199.1 L2856,202.6 L2880,203.5\" stroke=\"rgba(58,120,240,0.22)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,209.3 L24,203.7 L48,195.9 L72,186.1 L96,174.8 L120,162.6 L144,149.9 L168,137.2 L192,125.3 L216,114.4 L240,105.3 L264,98.1 L288,93.4 L312,91.1 L336,91.6 L360,94.7 L384,100.3 L408,108.1 L432,117.9 L456,129.2 L480,141.4 L504,154.1 L528,166.8 L552,178.7 L576,189.6 L600,198.7 L624,205.9 L648,210.6 L672,212.9 L696,212.4 L720,209.3 L744,203.7 L768,195.9 L792,186.1 L816,174.8 L840,162.6 L864,149.9 L888,137.2 L912,125.3 L936,114.4 L960,105.3 L984,98.1 L1008,93.4 L1032,91.1 L1056,91.6 L1080,94.7 L1104,100.3 L1128,108.1 L1152,117.9 L1176,129.2 L1200,141.4 L1224,154.1 L1248,166.8 L1272,178.7 L1296,189.6 L1320,198.7 L1344,205.9 L1368,210.6 L1392,212.9 L1416,212.4 L1440,209.3 L1464,203.7 L1488,195.9 L1512,186.1 L1536,174.8 L1560,162.6 L1584,149.9 L1608,137.2 L1632,125.3 L1656,114.4 L1680,105.3 L1704,98.1 L1728,93.4 L1752,91.1 L1776,91.6 L1800,94.7 L1824,100.3 L1848,108.1 L1872,117.9 L1896,129.2 L1920,141.4 L1944,154.1 L1968,166.8 L1992,178.7 L2016,189.6 L2040,198.7 L2064,205.9 L2088,210.6 L2112,212.9 L2136,212.4 L2160,209.3 L2184,203.7 L2208,195.9 L2232,186.1 L2256,174.8 L2280,162.6 L2304,149.9 L2328,137.2 L2352,125.3 L2376,114.4 L2400,105.3 L2424,98.1 L2448,93.4 L2472,91.1 L2496,91.6 L2520,94.7 L2544,100.3 L2568,108.1 L2592,117.9 L2616,129.2 L2640,141.4 L2664,154.1 L2688,166.8 L2712,178.7 L2736,189.6 L2760,198.7 L2784,205.9 L2808,210.6 L2832,212.9 L2856,212.4 L2880,209.3\" stroke=\"rgba(58,120,240,0.19)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,208.8 L24,199.5 L48,188.5 L72,176.1 L96,163.1 L120,149.8 L144,136.9 L168,125.0 L192,114.6 L216,106.1 L240,100.0 L264,96.4 L288,95.6 L312,97.5 L336,102.1 L360,109.2 L384,118.5 L408,129.5 L432,141.9 L456,154.9 L480,168.2 L504,181.1 L528,193.0 L552,203.4 L576,211.9 L600,218.0 L624,221.6 L648,222.4 L672,220.5 L696,215.9 L720,208.8 L744,199.5 L768,188.5 L792,176.1 L816,163.1 L840,149.8 L864,136.9 L888,125.0 L912,114.6 L936,106.1 L960,100.0 L984,96.4 L1008,95.6 L1032,97.5 L1056,102.1 L1080,109.2 L1104,118.5 L1128,129.5 L1152,141.9 L1176,154.9 L1200,168.2 L1224,181.1 L1248,193.0 L1272,203.4 L1296,211.9 L1320,218.0 L1344,221.6 L1368,222.4 L1392,220.5 L1416,215.9 L1440,208.8 L1464,199.5 L1488,188.5 L1512,176.1 L1536,163.1 L1560,149.8 L1584,136.9 L1608,125.0 L1632,114.6 L1656,106.1 L1680,100.0 L1704,96.4 L1728,95.6 L1752,97.5 L1776,102.1 L1800,109.2 L1824,118.5 L1848,129.5 L1872,141.9 L1896,154.9 L1920,168.2 L1944,181.1 L1968,193.0 L1992,203.4 L2016,211.9 L2040,218.0 L2064,221.6 L2088,222.4 L2112,220.5 L2136,215.9 L2160,208.8 L2184,199.5 L2208,188.5 L2232,176.1 L2256,163.1 L2280,149.8 L2304,136.9 L2328,125.0 L2352,114.6 L2376,106.1 L2400,100.0 L2424,96.4 L2448,95.6 L2472,97.5 L2496,102.1 L2520,109.2 L2544,118.5 L2568,129.5 L2592,141.9 L2616,154.9 L2640,168.2 L2664,181.1 L2688,193.0 L2712,203.4 L2736,211.9 L2760,218.0 L2784,221.6 L2808,222.4 L2832,220.5 L2856,215.9 L2880,208.8\" stroke=\"rgba(58,120,240,0.15)\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M0,202.3 L24,190.0 L48,176.7 L72,162.9 L96,149.3 L120,136.4 L144,124.8 L168,114.9 L192,107.4 L216,102.3 L240,100.1 L264,100.8 L288,104.3 L312,110.4 L336,119.1 L360,129.7 L384,142.0 L408,155.3 L432,169.1 L456,182.7 L480,195.6 L504,207.2 L528,217.1 L552,224.6 L576,229.7 L600,231.9 L624,231.2 L648,227.7 L672,221.6 L696,212.9 L720,202.3 L744,190.0 L768,176.7 L792,162.9 L816,149.3 L840,136.4 L864,124.8 L888,114.9 L912,107.4 L936,102.3 L960,100.1 L984,100.8 L1008,104.3 L1032,110.4 L1056,119.1 L1080,129.7 L1104,142.0 L1128,155.3 L1152,169.1 L1176,182.7 L1200,195.6 L1224,207.2 L1248,217.1 L1272,224.6 L1296,229.7 L1320,231.9 L1344,231.2 L1368,227.7 L1392,221.6 L1416,212.9 L1440,202.3 L1464,190.0 L1488,176.7 L1512,162.9 L1536,149.3 L1560,136.4 L1584,124.8 L1608,114.9 L1632,107.4 L1656,102.3 L1680,100.1 L1704,100.8 L1728,104.3 L1752,110.4 L1776,119.1 L1800,129.7 L1824,142.0 L1848,155.3 L1872,169.1 L1896,182.7 L1920,195.6 L1944,207.2 L1968,217.1 L1992,224.6 L2016,229.7 L2040,231.9 L2064,231.2 L2088,227.7 L2112,221.6 L2136,212.9 L2160,202.3 L2184,190.0 L2208,176.7 L2232,162.9 L2256,149.3 L2280,136.4 L2304,124.8 L2328,114.9 L2352,107.4 L2376,102.3 L2400,100.1 L2424,100.8 L2448,104.3 L2472,110.4 L2496,119.1 L2520,129.7 L2544,142.0 L2568,155.3 L2592,169.1 L2616,182.7 L2640,195.6 L2664,207.2 L2688,217.1 L2712,224.6 L2736,229.7 L2760,231.9 L2784,231.2 L2808,227.7 L2832,221.6 L2856,212.9 L2880,202.3\" stroke=\"rgba(58,120,240,0.10)\" stroke-width=\"1.6\" fill=\"none\"/></svg><svg class=\"mb-wave\" viewBox=\"0 0 2880 200\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,70.0 L24,75.4 L48,80.6 L72,85.3 L96,89.3 L120,92.5 L144,94.7 L168,95.9 L192,95.9 L216,94.7 L240,92.5 L264,89.3 L288,85.3 L312,80.6 L336,75.4 L360,70.0 L384,64.6 L408,59.4 L432,54.7 L456,50.7 L480,47.5 L504,45.3 L528,44.1 L552,44.1 L576,45.3 L600,47.5 L624,50.7 L648,54.7 L672,59.4 L696,64.6 L720,70.0 L744,75.4 L768,80.6 L792,85.3 L816,89.3 L840,92.5 L864,94.7 L888,95.9 L912,95.9 L936,94.7 L960,92.5 L984,89.3 L1008,85.3 L1032,80.6 L1056,75.4 L1080,70.0 L1104,64.6 L1128,59.4 L1152,54.7 L1176,50.7 L1200,47.5 L1224,45.3 L1248,44.1 L1272,44.1 L1296,45.3 L1320,47.5 L1344,50.7 L1368,54.7 L1392,59.4 L1416,64.6 L1440,70.0 L1464,75.4 L1488,80.6 L1512,85.3 L1536,89.3 L1560,92.5 L1584,94.7 L1608,95.9 L1632,95.9 L1656,94.7 L1680,92.5 L1704,89.3 L1728,85.3 L1752,80.6 L1776,75.4 L1800,70.0 L1824,64.6 L1848,59.4 L1872,54.7 L1896,50.7 L1920,47.5 L1944,45.3 L1968,44.1 L1992,44.1 L2016,45.3 L2040,47.5 L2064,50.7 L2088,54.7 L2112,59.4 L2136,64.6 L2160,70.0 L2184,75.4 L2208,80.6 L2232,85.3 L2256,89.3 L2280,92.5 L2304,94.7 L2328,95.9 L2352,95.9 L2376,94.7 L2400,92.5 L2424,89.3 L2448,85.3 L2472,80.6 L2496,75.4 L2520,70.0 L2544,64.6 L2568,59.4 L2592,54.7 L2616,50.7 L2640,47.5 L2664,45.3 L2688,44.1 L2712,44.1 L2736,45.3 L2760,47.5 L2784,50.7 L2808,54.7 L2832,59.4 L2856,64.6 L2880,70.0 L2880,200 L0,200 Z\" fill=\"rgba(58,120,240,.07)\"/></svg><svg class=\"mb-wave\" viewBox=\"0 0 2880 200\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0,115.0 L24,114.4 L48,113.0 L72,110.8 L96,107.9 L120,104.5 L144,100.6 L168,96.5 L192,92.3 L216,88.3 L240,84.5 L264,81.2 L288,78.5 L312,76.5 L336,75.3 L360,75.0 L384,75.6 L408,77.0 L432,79.2 L456,82.1 L480,85.5 L504,89.4 L528,93.5 L552,97.7 L576,101.7 L600,105.5 L624,108.8 L648,111.5 L672,113.5 L696,114.7 L720,115.0 L744,114.4 L768,113.0 L792,110.8 L816,107.9 L840,104.5 L864,100.6 L888,96.5 L912,92.3 L936,88.3 L960,84.5 L984,81.2 L1008,78.5 L1032,76.5 L1056,75.3 L1080,75.0 L1104,75.6 L1128,77.0 L1152,79.2 L1176,82.1 L1200,85.5 L1224,89.4 L1248,93.5 L1272,97.7 L1296,101.7 L1320,105.5 L1344,108.8 L1368,111.5 L1392,113.5 L1416,114.7 L1440,115.0 L1464,114.4 L1488,113.0 L1512,110.8 L1536,107.9 L1560,104.5 L1584,100.6 L1608,96.5 L1632,92.3 L1656,88.3 L1680,84.5 L1704,81.2 L1728,78.5 L1752,76.5 L1776,75.3 L1800,75.0 L1824,75.6 L1848,77.0 L1872,79.2 L1896,82.1 L1920,85.5 L1944,89.4 L1968,93.5 L1992,97.7 L2016,101.7 L2040,105.5 L2064,108.8 L2088,111.5 L2112,113.5 L2136,114.7 L2160,115.0 L2184,114.4 L2208,113.0 L2232,110.8 L2256,107.9 L2280,104.5 L2304,100.6 L2328,96.5 L2352,92.3 L2376,88.3 L2400,84.5 L2424,81.2 L2448,78.5 L2472,76.5 L2496,75.3 L2520,75.0 L2544,75.6 L2568,77.0 L2592,79.2 L2616,82.1 L2640,85.5 L2664,89.4 L2688,93.5 L2712,97.7 L2736,101.7 L2760,105.5 L2784,108.8 L2808,111.5 L2832,113.5 L2856,114.7 L2880,115.0 L2880,200 L0,200 Z\" fill=\"rgba(11,42,99,.045)\"/></svg><span class=\"mb-shine\"></span></div>\n",
+        "_css_classes": "dc",
+        "_title": "Marcas: fondo decorativo"
+       },
+       "elements": []
+      },
+      {
+       "id": "2d0297a",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "6296539",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "head center"
+         },
+         "elements": [
+          {
+           "id": "5c53f10",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Nuestras marcas",
+            "header_size": "h2",
+            "_css_classes": "h2 hw rv"
+           },
+           "elements": []
+          },
+          {
+           "id": "a2d7362",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "settings": {
+            "editor": "<p>Llegan a los hogares colombianos.</p>",
+            "_css_classes": "rv rv-1"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "0f89287",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<ul class=\"brands\">\n      <li class=\"brand-item\" data-reveal style=\"--i:0;--accent:#E01A14\"><a href=\"#\" aria-label=\"Marca Victory\"><span class=\"disc\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/marca-victory-recorte.png\" alt=\"\" width=\"360\" height=\"185\"></span><span class=\"brand-name\">Victory</span></a></li>\n      <li class=\"brand-item\" data-reveal style=\"--i:1;--accent:#F2CC00\"><a href=\"#\" aria-label=\"Marca Arras\"><span class=\"disc\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/marca-arras-recorte.png\" alt=\"\" width=\"360\" height=\"107\"></span><span class=\"brand-name\">Arras</span></a></li>\n      <li class=\"brand-item\" data-reveal style=\"--i:2;--accent:#D7262E\"><a href=\"#\" aria-label=\"Marca Bow\"><span class=\"disc\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/marca-bow-recorte.png\" alt=\"\" width=\"360\" height=\"184\"></span><span class=\"brand-name\">Bow</span></a></li>\n      <li class=\"brand-item\" data-reveal style=\"--i:3;--accent:#4A2A8C\"><a href=\"#\" aria-label=\"Marca Rio Ka\"><span class=\"disc\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/marca-rio-ka-recorte.png\" alt=\"\" width=\"360\" height=\"208\"></span><span class=\"brand-name\">Rio Ka</span></a></li>\n      <li class=\"brand-item\" data-reveal style=\"--i:4;--accent:#F2350A\"><a href=\"#\" aria-label=\"Marca SuperMatic\"><span class=\"disc\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/marca-supermatic-recorte.png\" alt=\"\" width=\"216\" height=\"129\"></span><span class=\"brand-name\">SuperMatic</span></a></li>\n    </ul>\n",
+          "_css_classes": "dc",
+          "_title": "Marcas: logos flotantes"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "dfd2382",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section dark maquila grain",
+      "_element_id": "maquila",
+      "_title": "Maquila"
+     },
+     "elements": [
+      {
+       "id": "1ebc376",
+       "elType": "widget",
+       "widgetType": "html",
+       "isInner": false,
+       "settings": {
+        "html": "<div class=\"dots\" aria-hidden=\"true\"></div>\n  <span class=\"deco-arch\" aria-hidden=\"true\"></span>\n",
+        "_css_classes": "dc",
+        "_title": "Maquila: fondo decorativo"
+       },
+       "elements": []
+      },
+      {
+       "id": "9fb2982",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "6dee039",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "maquila-top"
+         },
+         "elements": [
+          {
+           "id": "8fa2132",
+           "elType": "container",
+           "isInner": false,
+           "settings": {
+            "content_width": "full",
+            "flex_direction": "column",
+            "flex_wrap": "nowrap",
+            "padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "flex_gap": {
+             "unit": "px",
+             "size": 0,
+             "column": "0",
+             "row": "0",
+             "isLinked": true
+            },
+            "html_tag": "div",
+            "css_classes": ""
+           },
+           "elements": [
+            {
+             "id": "cb9ed0a",
+             "elType": "widget",
+             "widgetType": "heading",
+             "isInner": false,
+             "settings": {
+              "title": "Maquila",
+              "header_size": "p",
+              "_css_classes": "eyebrow rv"
+             },
+             "elements": []
+            },
+            {
+             "id": "2b10949",
+             "elType": "widget",
+             "widgetType": "heading",
+             "isInner": false,
+             "settings": {
+              "title": "Fabricamos y desarrollamos productos para <em>tu marca</em>",
+              "header_size": "h2",
+              "_css_classes": "h2 hw rv rv-1"
+             },
+             "elements": []
+            },
+            {
+             "id": "31c7fef",
+             "elType": "widget",
+             "widgetType": "text-editor",
+             "isInner": false,
+             "settings": {
+              "editor": "<p>Tu aliado estratégico en maquila.</p>",
+              "_css_classes": "lead rv rv-2"
+             },
+             "elements": []
+            },
+            {
+             "id": "98d8324",
+             "elType": "container",
+             "isInner": false,
+             "settings": {
+              "content_width": "full",
+              "flex_direction": "row",
+              "flex_wrap": "wrap",
+              "padding": {
+               "unit": "px",
+               "top": "0",
+               "right": "0",
+               "bottom": "0",
+               "left": "0",
+               "isLinked": true
+              },
+              "flex_gap": {
+               "unit": "px",
+               "size": 0,
+               "column": "0",
+               "row": "0",
+               "isLinked": true
+              },
+              "html_tag": "div",
+              "css_classes": "actions rv rv-3"
+             },
+             "elements": [
+              {
+               "id": "b78f8ad",
+               "elType": "widget",
+               "widgetType": "button",
+               "isInner": false,
+               "settings": {
+                "text": "Contacto comercial",
+                "link": {
+                 "url": "#contacto",
+                 "is_external": "",
+                 "nofollow": ""
+                },
+                "_css_classes": "ebtn ebtn-red"
+               },
+               "elements": []
+              },
+              {
+               "id": "9ea386f",
+               "elType": "widget",
+               "widgetType": "button",
+               "isInner": false,
+               "settings": {
+                "text": "Conocer la maquila",
+                "link": {
+                 "url": "#",
+                 "is_external": "",
+                 "nofollow": ""
+                },
+                "_css_classes": "ebtn ebtn-line arrow"
+               },
+               "elements": []
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "6648df3",
+           "elType": "widget",
+           "widgetType": "html",
+           "isInner": false,
+           "settings": {
+            "html": "<figure class=\"mq-visual\" data-reveal style=\"--i:1\" data-esferas>\n        <ul class=\"mq-chips\" aria-label=\"Lo que ofrecemos\">\n          <li><button class=\"mq-chip\" type=\"button\" aria-pressed=\"false\"><i aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M7.5 15h9\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></i>Fórmulas a la medida</button></li>\n          <li><button class=\"mq-chip\" type=\"button\" aria-pressed=\"false\"><i aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3 4 7v10l8 4 8-4V7l-8-4Z\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"m4 7 8 4 8-4M12 11v10\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg></i>Portafolio listo para tu marca</button></li>\n          <li><button class=\"mq-chip\" type=\"button\" aria-pressed=\"false\"><i aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11Z\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M9.2 15.2a2.9 2.9 0 0 0 2.8 2.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg></i>Materias primas a tu necesidad</button></li>\n        </ul>\n        <div class=\"mq-photo\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/maquila-formulas.webp\" width=\"999\" height=\"1100\" alt=\"Pipeta dosificando un líquido en tubos de ensayo de laboratorio\" loading=\"lazy\">\n          <div class=\"mq-tint\" aria-live=\"polite\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/logo-industrias-la-victoria-blanco.png\" width=\"227\" height=\"72\" alt=\"Industrias La Victoria\"><span></span></div></div>\n      </figure>\n",
+            "_css_classes": "dc",
+            "_title": "Maquila: foto y opciones"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "f280829",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<div class=\"confian\" data-reveal>\n      <h3>Ya confiaron en nosotros</h3>\n      <p class=\"sr-only\">Clientes: Tiendas D1, Éxito, Corporación Favorita, AJE, 3A Hard Discount y Makro.</p>\n      <div class=\"marquee\" aria-hidden=\"true\"><div class=\"track\"><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-d1.webp\" alt=\"\" width=\"140\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-exito.webp\" alt=\"\" width=\"140\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-favorita.webp\" alt=\"\" width=\"320\" height=\"113\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-aje.webp\" alt=\"\" width=\"320\" height=\"116\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-3a.webp\" alt=\"\" width=\"256\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-makro.webp\" alt=\"\" width=\"320\" height=\"80\"></div></div><div class=\"track\"><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-d1.webp\" alt=\"\" width=\"140\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-exito.webp\" alt=\"\" width=\"140\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-favorita.webp\" alt=\"\" width=\"320\" height=\"113\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-aje.webp\" alt=\"\" width=\"320\" height=\"116\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-3a.webp\" alt=\"\" width=\"256\" height=\"140\"></div><div class=\"logo-tile\"><img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cliente-makro.webp\" alt=\"\" width=\"320\" height=\"80\"></div></div></div>\n    </div>\n",
+          "_css_classes": "dc",
+          "_title": "Maquila: logos de clientes"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "99b60c8",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section",
+      "_element_id": "empresa",
+      "_title": "La empresa"
+     },
+     "elements": [
+      {
+       "id": "72a43cb",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap story rv"
+       },
+       "elements": [
+        {
+         "id": "c658414",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<div class=\"ph story-photo\">\n      <img class=\"ph-img\" data-parallax=\"0.07\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/planta-empaque.webp\" width=\"1600\" height=\"900\" alt=\"Operarias en las líneas de empaque de una de nuestras plantas\">\n    </div>\n",
+          "_css_classes": "dc",
+          "_title": "La empresa: foto"
+         },
+         "elements": []
+        },
+        {
+         "id": "11bbbb8",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "story-card"
+         },
+         "elements": [
+          {
+           "id": "df83e03",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "La empresa",
+            "header_size": "p",
+            "_css_classes": "eyebrow"
+           },
+           "elements": []
+          },
+          {
+           "id": "67c5204",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Más de 5 plantas al servicio de tu marca",
+            "header_size": "h2",
+            "_css_classes": "h2 hw"
+           },
+           "elements": []
+          },
+          {
+           "id": "fb798dc",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "isInner": false,
+           "settings": {
+            "editor": "<p>Contamos con infraestructura, tecnología y líneas de producción preparadas para impulsar tus proyectos y hacer crecer tu marca.</p>",
+            "_css_classes": "sc-text"
+           },
+           "elements": []
+          },
+          {
+           "id": "2af9263",
+           "elType": "widget",
+           "widgetType": "html",
+           "isInner": false,
+           "settings": {
+            "html": "<div class=\"mini-stats\">\n        <div><strong>2002</strong><span>año de inicio</span></div>\n        <div><strong>Caldas</strong><span>Chinchiná, Colombia</span></div>\n      </div>\n",
+            "_css_classes": "dc",
+            "_title": "La empresa: cifras (2002 / Caldas)"
+           },
+           "elements": []
+          },
+          {
+           "id": "28e0765",
+           "elType": "widget",
+           "widgetType": "button",
+           "isInner": false,
+           "settings": {
+            "text": "Conocer la empresa",
+            "link": {
+             "url": "#",
+             "is_external": "",
+             "nofollow": ""
+            },
+            "_css_classes": "elink arrow"
+           },
+           "elements": []
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4470f33",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section tinted",
+      "_element_id": "novedades",
+      "_title": "Novedades"
+     },
+     "elements": [
+      {
+       "id": "38771e6",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "4dd4d47",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "head"
+         },
+         "elements": [
+          {
+           "id": "40ec55b",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Comunicación",
+            "header_size": "p",
+            "_css_classes": "eyebrow rv"
+           },
+           "elements": []
+          },
+          {
+           "id": "18c4e4f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Novedades",
+            "header_size": "h2",
+            "_css_classes": "h2 hw rv rv-1"
+           },
+           "elements": []
+          },
+          {
+           "id": "ff13229",
+           "elType": "widget",
+           "widgetType": "button",
+           "isInner": false,
+           "settings": {
+            "text": "Ver todas las novedades",
+            "link": {
+             "url": "#",
+             "is_external": "",
+             "nofollow": ""
+            },
+            "_css_classes": "elink arrow rv rv-2"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "f3ae5d7",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<p class=\"nv-demo\" data-reveal><b>Demostración</b>Publicaciones de ejemplo con contenido ficticio, para mostrar cómo se verá esta sección.</p>\n    <ul class=\"nv-filtros\" aria-label=\"Filtrar novedades por categoría\" data-reveal>\n      <li><button type=\"button\" data-filtro=\"todas\" aria-pressed=\"true\">Todas</button></li>\n      <li><button type=\"button\" data-filtro=\"actualidad\" aria-pressed=\"false\">Actualidad</button></li>\n      <li><button type=\"button\" data-filtro=\"tips\" aria-pressed=\"false\">Tips</button></li>\n      <li><button type=\"button\" data-filtro=\"oportunidades\" aria-pressed=\"false\">Oportunidades</button></li>\n      <li><button type=\"button\" data-filtro=\"marcas\" aria-pressed=\"false\">Nuestras marcas</button></li>\n      <li><button type=\"button\" data-filtro=\"innovacion\" aria-pressed=\"false\">Innovación</button></li>\n    </ul>\n    <ul class=\"nv-grid\" role=\"list\" data-novedades>\n      <li class=\"nv-item\" data-cat=\"actualidad\" data-reveal style=\"--i:0\">\n        <a class=\"nv-card\" href=\"#\">\n          <div class=\"ph\"><img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/planta.webp\" width=\"1100\" height=\"690\" alt=\"\" loading=\"lazy\"><span class=\"nv-tag\">Ejemplo</span></div>\n          <div class=\"nv-body\">\n            <p class=\"meta\"><span class=\"cat\">Actualidad</span><time datetime=\"2026-12-10\">10 dic 2026</time></p>\n            <h3><span class=\"news-title\">Así preparamos cada pedido antes de llegar a tu tienda</span></h3>\n            <p>Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p>\n            <span class=\"read\">Leer más <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          </div>\n        </a>\n      </li>\n      <li class=\"nv-item\" data-cat=\"tips\" data-reveal style=\"--i:1\">\n        <a class=\"nv-card\" href=\"#\">\n          <div class=\"ph\"><img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/aseo-hogar.webp\" width=\"1250\" height=\"673\" alt=\"\" loading=\"lazy\"><span class=\"nv-tag\">Ejemplo</span></div>\n          <div class=\"nv-body\">\n            <p class=\"meta\"><span class=\"cat\">Tips</span><time datetime=\"2026-12-03\">3 dic 2026</time></p>\n            <h3><span class=\"news-title\">5 hábitos para que tu ropa se vea como nueva por más tiempo</span></h3>\n            <p>Separa por colores, dosifica bien el detergente y sigue las etiquetas: pequeños cambios que cuidan tus prendas.</p>\n            <span class=\"read\">Leer más <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          </div>\n        </a>\n      </li>\n      <li class=\"nv-item\" data-cat=\"oportunidades\" data-reveal style=\"--i:2\">\n        <a class=\"nv-card\" href=\"#\">\n          <div class=\"ph\"><img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/noticia-2.webp\" width=\"400\" height=\"400\" alt=\"\" loading=\"lazy\"><span class=\"nv-tag\">Ejemplo</span></div>\n          <div class=\"nv-body\">\n            <p class=\"meta\"><span class=\"cat\">Oportunidades</span><time datetime=\"2026-11-26\">26 nov 2026</time></p>\n            <h3><span class=\"news-title\">¿Quieres trabajar con nosotros? Así publicaremos nuestras convocatorias</span></h3>\n            <p>En este espacio encontrarás las ofertas laborales vigentes y los pasos para postularte.</p>\n            <span class=\"read\">Leer más <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          </div>\n        </a>\n      </li>\n      <li class=\"nv-item\" data-cat=\"marcas\" data-reveal style=\"--i:0\">\n        <a class=\"nv-card\" href=\"#\">\n          <div class=\"ph\"><img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/novedad-marcas.webp\" width=\"1000\" height=\"750\" alt=\"\" loading=\"lazy\"><span class=\"nv-tag\">Ejemplo</span></div>\n          <div class=\"nv-body\">\n            <p class=\"meta\"><span class=\"cat\">Nuestras marcas</span><time datetime=\"2026-11-18\">18 nov 2026</time></p>\n            <h3><span class=\"news-title\">Lanzamientos y novedades de nuestras marcas en un solo lugar</span></h3>\n            <p>Aquí compartiremos nuevos productos y presentaciones de Victory, Arras, Bow, Rio Ka y SuperMatic.</p>\n            <span class=\"read\">Leer más <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          </div>\n        </a>\n      </li>\n      <li class=\"nv-item\" data-cat=\"innovacion\" data-reveal style=\"--i:1\">\n        <a class=\"nv-card\" href=\"#\">\n          <div class=\"ph\"><img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/maquila-laboratorio.webp\" width=\"1074\" height=\"934\" alt=\"\" loading=\"lazy\"><span class=\"nv-tag\">Ejemplo</span></div>\n          <div class=\"nv-body\">\n            <p class=\"meta\"><span class=\"cat\">Innovación</span><time datetime=\"2026-11-05\">5 nov 2026</time></p>\n            <h3><span class=\"news-title\">Del laboratorio a tu hogar: así desarrollamos una fórmula</span></h3>\n            <p>Investigación, pruebas y control de calidad: las etapas detrás de cada producto que fabricamos.</p>\n            <span class=\"read\">Leer más <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>\n          </div>\n        </a>\n      </li>\n    </ul>\n",
+          "_css_classes": "dc",
+          "_title": "Novedades: publicaciones de ejemplo y filtros"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "6ee8b68",
+     "elType": "container",
+     "isInner": false,
+     "settings": {
+      "content_width": "full",
+      "flex_direction": "column",
+      "flex_wrap": "nowrap",
+      "padding": {
+       "unit": "px",
+       "top": "0",
+       "right": "0",
+       "bottom": "0",
+       "left": "0",
+       "isLinked": true
+      },
+      "flex_gap": {
+       "unit": "px",
+       "size": 0,
+       "column": "0",
+       "row": "0",
+       "isLinked": true
+      },
+      "html_tag": "section",
+      "css_classes": "section",
+      "_element_id": "contacto",
+      "_title": "Trabajemos juntos"
+     },
+     "elements": [
+      {
+       "id": "7eed02c",
+       "elType": "container",
+       "isInner": false,
+       "settings": {
+        "content_width": "full",
+        "flex_direction": "column",
+        "flex_wrap": "nowrap",
+        "padding": {
+         "unit": "px",
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        },
+        "flex_gap": {
+         "unit": "px",
+         "size": 0,
+         "column": "0",
+         "row": "0",
+         "isLinked": true
+        },
+        "html_tag": "div",
+        "css_classes": "wrap"
+       },
+       "elements": [
+        {
+         "id": "80cf923",
+         "elType": "container",
+         "isInner": false,
+         "settings": {
+          "content_width": "full",
+          "flex_direction": "column",
+          "flex_wrap": "nowrap",
+          "padding": {
+           "unit": "px",
+           "top": "0",
+           "right": "0",
+           "bottom": "0",
+           "left": "0",
+           "isLinked": true
+          },
+          "flex_gap": {
+           "unit": "px",
+           "size": 0,
+           "column": "0",
+           "row": "0",
+           "isLinked": true
+          },
+          "html_tag": "div",
+          "css_classes": "head"
+         },
+         "elements": [
+          {
+           "id": "6c85c9f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Contacto",
+            "header_size": "p",
+            "_css_classes": "eyebrow rv"
+           },
+           "elements": []
+          },
+          {
+           "id": "358a8e4",
+           "elType": "widget",
+           "widgetType": "heading",
+           "isInner": false,
+           "settings": {
+            "title": "Trabajemos juntos",
+            "header_size": "h2",
+            "_css_classes": "h2 hw rv rv-1"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "2151a26",
+         "elType": "widget",
+         "widgetType": "html",
+         "isInner": false,
+         "settings": {
+          "html": "<div class=\"cta3\">\n      <a class=\"cta-card contact arch\" href=\"#\" data-reveal style=\"--i:0\">\n        <div class=\"ph\">\n          <img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cta-comercial.webp\" width=\"760\" height=\"950\" alt=\"Apretón de manos en una reunión\">\n        </div>\n        <div class=\"cta-text\"><div><strong>Contacto comercial</strong><small>Cotiza un producto o consulta por maquila.</small></div><span class=\"cta-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div>\n      </a>\n      <a class=\"cta-card arch\" href=\"#\" data-reveal style=\"--i:1\">\n        <div class=\"ph\">\n          <img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cta-empleo.webp\" width=\"760\" height=\"950\" alt=\"Colaboradora celebrando con su equipo\">\n        </div>\n        <div class=\"cta-text\"><div><strong>Trabaja con nosotros</strong><small>Conoce las vacantes y súmate al equipo.</small></div><span class=\"cta-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div>\n      </a>\n      <a class=\"cta-card arch\" href=\"#\" data-reveal style=\"--i:2\">\n        <div class=\"ph\">\n          <img class=\"ph-img\" src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/cta-usuario.webp\" width=\"760\" height=\"950\" alt=\"Persona sonriendo, atención al usuario\">\n        </div>\n        <div class=\"cta-text\"><div><strong>Queremos escucharte</strong><small>Envíanos tus preguntas, sugerencias o reclamos.</small></div><span class=\"cta-go\" aria-hidden=\"true\"><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></div>\n      </a>\n",
+          "_css_classes": "dc",
+          "_title": "Contacto: tarjetas"
+         },
+         "elements": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fdb1b51",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<footer class=\"footer dark deep grain\">\n  <div class=\"wrap\">\n    <div class=\"foot-cta\">\n      <div>\n        <h2>¿Tienes un proyecto para tu marca?</h2>\n        <p>Tu aliado estratégico en maquila.</p>\n      </div>\n      <div class=\"actions\">\n        <a class=\"btn btn-red\" href=\"#contacto\">Contáctanos</a>\n        <a class=\"btn btn-line\" href=\"#maquila\">Conocer la maquila <svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n      </div>\n    </div>\n    <div class=\"foot-grid\">\n      <div class=\"foot-brand\">\n        <img src=\"https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/logo-industrias-la-victoria-blanco.png\" width=\"227\" height=\"72\" alt=\"Industrias La Victoria S.A.S.\">\n        <p>Industria colombiana de productos de aseo del hogar y cuidado personal desde 2002.</p>\n        <div class=\"social\">\n          <a href=\"#\" aria-label=\"Instagram\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4.5\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"12\" r=\"3.6\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16.8\" cy=\"7.2\" r=\".6\" fill=\"currentColor\"/></svg></a>\n          <a href=\"#\" aria-label=\"Facebook\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M14 8.5h2.5V5H14a3.5 3.5 0 0 0-3.5 3.5V11H8v3.5h2.5V21H14v-6.5h2.5L17 11h-3V9a.5.5 0 0 1 .5-.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n          <a href=\"#\" aria-label=\"LinkedIn\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8.5 10.5V16M8.5 8v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>\n        </div>\n      </div>\n      <div>\n        <h3>Productos</h3>\n        <ul>\n          <li><a href=\"#que-hacemos\">Cuidado de tu ropa</a></li>\n          <li><a href=\"#que-hacemos\">Cuidado de tu hogar</a></li>\n          <li><a href=\"#que-hacemos\">Cuidado personal</a></li>\n          <li><a href=\"#maquila\">Maquila</a></li>\n        </ul>\n      </div>\n      <div>\n        <h3>Marcas</h3>\n        <ul>\n          <li><a href=\"#marcas\">Victory</a></li>\n          <li><a href=\"#marcas\">Arras</a></li>\n          <li><a href=\"#marcas\">Bow</a></li>\n          <li><a href=\"#marcas\">Rio Ka</a></li>\n          <li><a href=\"#marcas\">SuperMatic</a></li>\n        </ul>\n      </div>\n      <div>\n        <h3>La empresa</h3>\n        <ul>\n          <li><a href=\"#empresa\">Quiénes somos</a></li>\n          <li><a href=\"#novedades\">Novedades</a></li>\n          <li><a href=\"#contacto\">Trabaja con nosotros</a></li>\n          <li><a href=\"#\">Materias primas</a></li>\n        </ul>\n      </div>\n      <div>\n        <h3>Contacto</h3>\n        <ul class=\"foot-contact\">\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"12\" cy=\"10\" r=\"2.4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Chinchiná, Caldas, Colombia</span></li>\n        </ul>\n      </div>\n    </div>\n    <div class=\"copy\">\n      <div class=\"legal\"><span>© <span id=\"year\">2026</span> Industrias La Victoria S.A.S. Todos los derechos reservados.</span><a href=\"#\">Política de tratamiento de datos</a><a href=\"#\">Términos y condiciones</a></div>\n      <button class=\"to-top\" type=\"button\" id=\"to-top\">Volver arriba <span><svg viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 13V3M4 7l4-4 4 4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span></button>\n    </div>\n  </div>\n</footer>\n",
+      "_css_classes": "dc",
+      "_title": "Pie de página"
+     },
+     "elements": []
+    },
+    {
+     "id": "5ffff00",
+     "elType": "widget",
+     "widgetType": "html",
+     "isInner": false,
+     "settings": {
+      "html": "<script>\n(function(){\n  if (document.body.classList.contains('elementor-editor-active')) return;\n  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;\n\n  /* Menú móvil */\n  var toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('menu');\n  toggle.addEventListener('click', function(){\n    var open = menu.classList.toggle('open');\n    toggle.setAttribute('aria-expanded', open);\n  });\n  menu.addEventListener('click', function(e){\n    if (e.target.closest('a')){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded', false); }\n  });\n\n  /* Enlaces sin destino (en el borrador) no navegan */\n  document.querySelectorAll('a[href=\"#\"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); }); });\n\n  /* Anotaciones del borrador */\n  document.getElementById('year').textContent = new Date().getFullYear();\n  document.getElementById('to-top').addEventListener('click', function(){ window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); });\n\n  /* Carrusel del hero: cambia cada 5 s; se detiene con movimiento reducido o si la pestaña no está visible */\n  (function () {\n    var slides = [].slice.call(document.querySelectorAll('.hero-media .hs'));\n    var dots = [].slice.call(document.querySelectorAll('.hero-dots button'));\n    var box = document.querySelector('.hero-dots');\n    if (slides.length < 2) return;\n    var cur = 0, timer = null;\n    function show(n) {\n      slides[cur].classList.remove('is-on'); slides[cur].classList.add('was');\n      var prev = slides[cur];\n      setTimeout(function () { prev.classList.remove('was'); }, 1500);\n      cur = (n + slides.length) % slides.length;\n      slides[cur].classList.add('is-on');\n      dots.forEach(function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });\n      /* reinicia la barra de avance */\n      if (box.classList.contains('auto')) { box.classList.remove('auto'); void box.offsetWidth; box.classList.add('auto'); }\n    }\n    function play() { stop(); if (reduce) return; box.classList.add('auto'); timer = setInterval(function () { show(cur + 1); }, 5000); }\n    function stop() { clearInterval(timer); timer = null; }\n    dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); play(); }); });\n    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });\n    play();\n  })();\n  /* Marcas: en pantallas táctiles, tocar un círculo lo deja encendido */\n  (function () {\n    var items = [].slice.call(document.querySelectorAll('.brand-item'));\n    items.forEach(function (it) {\n      it.querySelector('a').addEventListener('click', function () {\n        if (fine) return;\n        items.forEach(function (x) { x.classList.toggle('is-on', x === it && !it.classList.contains('is-on')); });\n      });\n    });\n  })();\n  /* Novedades: filtro por categoría */\n  (function () {\n    var grid = document.querySelector('[data-novedades]');\n    if (!grid) return;\n    var items = [].slice.call(grid.children);\n    var bs = [].slice.call(document.querySelectorAll('[data-filtro]'));\n    bs.forEach(function (b) {\n      b.addEventListener('click', function () {\n        var f = b.getAttribute('data-filtro');\n        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });\n        grid.classList.toggle('filtrado', f !== 'todas');\n        items.forEach(function (it) {\n          var ver = f === 'todas' || it.getAttribute('data-cat') === f;\n          it.hidden = !ver;\n          it.classList.remove('entra');\n          if (ver && !reduce) { void it.offsetWidth; it.classList.add('entra'); }\n        });\n      });\n    });\n  })();\n  /* Esferas de maquila: al seleccionar una, la foto se vuelve azul y aparece el logotipo */\n  (function () {\n    var box = document.querySelector('[data-esferas]');\n    if (!box) return;\n    var bs = [].slice.call(box.querySelectorAll('.mq-chip'));\n    var foto = box.querySelector('.mq-photo'), txt = box.querySelector('.mq-tint span');\n    bs.forEach(function (b) {\n      b.addEventListener('click', function () {\n        var on = b.getAttribute('aria-pressed') !== 'true';\n        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b && on ? 'true' : 'false'); });\n        foto.classList.toggle('azul', on);\n        txt.textContent = on ? b.textContent.trim() : '';\n      });\n    });\n  })();\n  /* Titular: cada palabra sube desde su máscara */\n  document.querySelectorAll('.hero h1').forEach(function(h){\n    var text = h.textContent.trim();\n    h.setAttribute('aria-label', text);\n    h.innerHTML = text.split(/\\s+/).map(function(w, i){\n      return '<span class=\"w\" aria-hidden=\"true\"><span style=\"--d:' + i + '\">' + w + '</span></span>';\n    }).join(' ');\n  });\n\n  /* Años desde la fundación: se mantiene correcto cada año */\n  document.querySelectorAll('[data-since]').forEach(function(el){\n    var n = new Date().getFullYear() - parseInt(el.dataset.since, 10);\n    el.dataset.count = n; el.textContent = n;\n  });\n\n  /* Conteo de cifras, con desaceleración suave y sin rebote */\n  function countUp(el, delay){\n    var to = parseFloat(el.dataset.count);\n    if (isNaN(to)) return;\n    if (reduce){ el.textContent = to.toLocaleString('es-CO'); return; }\n    el.textContent = '0';\n    setTimeout(function(){\n      var dur = 1800, t0 = null;\n      function step(t){\n        if (t0 === null) t0 = t;\n        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);\n        el.textContent = Math.round(to * e).toLocaleString('es-CO');\n        if (p < 1) requestAnimationFrame(step);\n      }\n      requestAnimationFrame(step);\n    }, delay || 0);\n  }\n\n  /* Revelado al entrar en pantalla */\n  var targets = [].slice.call(document.querySelectorAll('.stats, [data-reveal], .rv'));\n  function reveal(s){\n    if (s.classList.contains('in')) return;\n    s.classList.add('in');\n    s.querySelectorAll('[data-count]').forEach(function(el){ countUp(el, reduce ? 0 : 1000); });\n  }\n  /* Respaldo para visores que no avisan al hacer scroll: revisa la posición en cualquier scroll */\n  function checkAll(){\n    var vh = window.innerHeight || document.documentElement.clientHeight;\n    targets.forEach(function(s){ var r = s.getBoundingClientRect(); if (r.top < vh * .94) reveal(s); /* en pantalla o ya pasado */ });\n  }\n  document.addEventListener('scroll', checkAll, {passive:true, capture:true});\n  window.addEventListener('resize', checkAll);\n  if ('IntersectionObserver' in window){\n    var io = new IntersectionObserver(function(entries){\n      window.ILV_OK = true;\n      entries.forEach(function(entry){\n        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;\n        reveal(entry.target);\n        io.unobserve(entry.target);\n      });\n    }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});\n    targets.forEach(function(s){ io.observe(s); });\n  } else {\n    window.ILV_OK = true;\n    targets.forEach(reveal);\n  }\n  checkAll();\n\n  /* Scroll: encabezado que se compacta, se oculta al bajar y vuelve al subir;\n     barra de avance; parallax dentro de las fotos; palabra de fondo que se desliza */\n  var header = document.querySelector('.site-header'), lastY = window.scrollY, ticking = false;\n  var parallax = reduce ? [] : [].slice.call(document.querySelectorAll('[data-parallax]'));\n  var drift = reduce ? [] : [].slice.call(document.querySelectorAll('[data-drift]'));\n  function frame(){\n    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;\n    header.classList.toggle('scrolled', y > 24);\n    if (!reduce && !menu.classList.contains('open')){\n      if (y > lastY + 4 && y > 760) header.classList.add('hidden');\n      else if (y < lastY - 4) header.classList.remove('hidden');\n    }\n    lastY = y;\n    header.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);\n    parallax.forEach(function(img){\n      var r = img.parentElement.getBoundingClientRect();\n      if (r.bottom < -200 || r.top > vh + 200) return;\n      var c = (r.top + r.height / 2 - vh / 2) / vh;\n      img.style.transform = 'translate3d(0,' + (c * parseFloat(img.dataset.parallax) * 100).toFixed(2) + '%,0)';\n    });\n    drift.forEach(function(el){\n      var r = el.parentElement.getBoundingClientRect();\n      var p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));\n      el.style.setProperty('--x', (-p * 28).toFixed(2) + '%');\n    });\n    ticking = false;\n  }\n  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});\n  window.addEventListener('resize', frame);\n  frame();\n\n  /* Arcos de alto variable: semicírculo exacto arriba */\n  var archs = document.querySelectorAll('[data-arch]');\n  function fitArch(el){ var r = el.getBoundingClientRect(); if (r.height) el.style.setProperty('--arch-y', (r.width / 2 / r.height * 100).toFixed(2) + '%'); }\n  archs.forEach(fitArch);\n  if ('ResizeObserver' in window){ var ro = new ResizeObserver(function(es){ es.forEach(function(e){ fitArch(e.target); }); }); archs.forEach(function(a){ ro.observe(a); }); }\n\n  /* Inclinación 3D sutil de las tarjetas al mover el cursor */\n  if (fine && !reduce){\n    document.querySelectorAll('[data-tilt]').forEach(function(card){\n      card.addEventListener('mousemove', function(e){\n        var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;\n        card.style.transform = 'translateY(-8px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg)';\n      });\n      card.addEventListener('mouseleave', function(){ card.style.transform = ''; });\n    });\n  }\n  /* ===== SCROLL PRO ===== */\n  (function () {\n    /* Navegación lateral (funciona también con movimiento reducido) */\n    var secs = [['contenido','Inicio'],['que-hacemos','Qué hacemos'],['marcas','Marcas'],['maquila','Maquila'],['empresa','La empresa'],['novedades','Novedades'],['contacto','Contacto']]\n      .map(function (s) { var el = document.getElementById(s[0]); return el ? {el: el, id: s[0], t: s[1]} : null; })\n      .filter(Boolean);\n    var nav = document.createElement('ul');\n    nav.className = 'sp-nav';\n    nav.setAttribute('aria-label', 'Secciones de la página');\n    nav.innerHTML = secs.map(function (s) {\n      return '<li><a href=\"#' + s.id + '\"><span>' + s.t + '</span></a></li>';\n    }).join('');\n    nav.querySelectorAll('a').forEach(function (a) { a.setAttribute('aria-label', a.textContent); });\n    (document.querySelector('.ilv') || document.body).appendChild(nav);\n    var links = [].slice.call(nav.querySelectorAll('a'));\n    var oscuros = [].slice.call(document.querySelectorAll('.hero, .maquila, .footer'));\n    var footer = document.querySelector('.footer');\n\n    if (!reduce) {\n      /* Títulos por palabras, respetando <em> */\n      document.querySelectorAll('.section .h2.rv, .section .h2[data-reveal]').forEach(function (h) {\n        var n = 0;\n        (function walk(node) {\n          [].slice.call(node.childNodes).forEach(function (ch) {\n            if (ch.nodeType === 3) {\n              var frag = document.createDocumentFragment();\n              ch.textContent.split(/(\\s+)/).forEach(function (p) {\n                if (!p) return;\n                if (/^\\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }\n                var w = document.createElement('span'); w.className = 'sw';\n                var i = document.createElement('span'); i.style.setProperty('--d', n++); i.textContent = p;\n                w.appendChild(i); frag.appendChild(w);\n              });\n              node.replaceChild(frag, ch);\n            } else if (ch.nodeType === 1) walk(ch);\n          });\n        })(h);\n        h.classList.add('sp-split');\n      });\n      /* Texto que se ilumina palabra a palabra */\n      document.querySelectorAll('.story-card .sc-text p').forEach(function (p) {\n        p.innerHTML = p.textContent.trim().split(/\\s+/).map(function (w) { return '<span class=\"sc\">' + w + '</span>'; }).join(' ');\n        p.classList.add('sp-scrub');\n      });\n      ['#marcas', '#maquila', '#novedades'].forEach(function (s) { var el = document.querySelector(s); if (el) el.classList.add('sp-grow'); });\n    }\n\n    var hero = document.querySelector('.hero');\n    var grow = [].slice.call(document.querySelectorAll('.sp-grow'));\n    var paral = [].slice.call(document.querySelectorAll('.brand-item, .mq-visual, .story'));\n    var fcta = document.querySelector('.foot-cta');\n    var scrub = [].slice.call(document.querySelectorAll('.sp-scrub'));\n    function clamp(v) { return Math.max(0, Math.min(1, v)); }\n    var busy = false;\n    function tick() {\n      busy = false;\n      var vh = window.innerHeight, mid = vh / 2;\n      /* sección activa y fondo bajo la navegación */\n      var act = 0;\n      secs.forEach(function (s, i) { if (s.el.getBoundingClientRect().top <= mid) act = i; });\n      links.forEach(function (a, i) { a.setAttribute('aria-current', i === act ? 'true' : 'false'); });\n      nav.classList.toggle('oscuro', oscuros.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));\n      nav.classList.toggle('oculto', footer && footer.getBoundingClientRect().top < vh * .6);\n      if (reduce) return;\n      var r = hero.getBoundingClientRect();\n      hero.style.setProperty('--h', clamp(-r.top / r.height).toFixed(4));\n      grow.forEach(function (el) {\n        var t = el.getBoundingClientRect().top;\n        el.style.setProperty('--e', clamp((t - vh * .12) / (vh * .8)).toFixed(4));\n      });\n      paral.forEach(function (el) {\n        var b = el.getBoundingClientRect();\n        if (b.bottom < -100 || b.top > vh + 100) return;\n        var c = Math.max(-1, Math.min(1, (b.top + b.height / 2 - mid) / vh));\n        el.style.setProperty('--c', c.toFixed(4));\n        el.style.setProperty('--z', clamp(1 - (b.top - vh * .1) / (vh * .9)).toFixed(4));\n      });\n      if (fcta) fcta.style.setProperty('--e', clamp((fcta.getBoundingClientRect().top - vh * .35) / (vh * .65)).toFixed(4));\n      scrub.forEach(function (p) {\n        var b = p.getBoundingClientRect(), ws = p.children;\n        var k = clamp((vh * .85 - b.top) / (vh * .45)) * ws.length;\n        for (var i = 0; i < ws.length; i++) ws[i].classList.toggle('on', i < k);\n      });\n    }\n    window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(tick); } }, {passive: true});\n    window.addEventListener('resize', tick);\n    tick();\n  })();\n})();\n</script>\n",
+      "_css_classes": "dc",
+      "_title": "Animaciones y funciones (no borrar)"
+     },
+     "elements": []
+    }
+   ]
+  }
+ ]
+}
