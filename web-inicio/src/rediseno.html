@@ -1,0 +1,75 @@
+<!--CSS-->
+/* =====================================================================
+   REDISEÑO (skill frontend-design)
+   Idea: limpieza industrial. La precisión de una planta con la calidez del hogar.
+   Lo memorable: el inicio (titular grande + las tres fotos nombradas como un relato).
+   Todo lo demás, tranquilo: sin etiquetas en mayúsculas, sin decoración que no informe,
+   fondos planos, tipografía con una escala clara (razón 1,333).
+   ===================================================================== */
+:root{
+  --tint:#EEF2F8;          /* niebla: fondo plano de las secciones claras */
+  --muted:#4F5B73;         /* texto secundario con más contraste */
+  --t-body:1.0625rem;      /* 17 px */
+  --t-h3:1.5rem;
+  --t-h2:clamp(2.4rem,4.4vw,4rem);
+  --t-display:clamp(3.1rem,6.6vw,6.2rem);
+}
+
+/* Decoración que no aporta información: fuera */
+.grain::after,.dots,.deco-arch,.hero-wave{display:none!important}
+.tinted{background:var(--tint)}
+.maquila{background:var(--blue-deep)}
+.footer{background:var(--blue-deep)}
+
+/* Títulos: sin etiqueta encima; el título ya dice de qué trata la sección */
+.head > .eyebrow,.story-card > .eyebrow{display:none}
+.h2{font-size:var(--t-h2);letter-spacing:-.035em;line-height:1.02}
+.head{align-items:end}
+.head.center{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);justify-items:stretch;text-align:left}
+.head.center p,.head p{justify-self:end;max-width:38ch;font-size:1.08rem;color:var(--muted)}
+.maquila h2 em{font-style:normal;color:inherit}
+
+/* Enlaces de texto y botones: la palabra basta, sin flecha añadida */
+.link svg,.btn svg,.read svg{display:none}
+.link{gap:0}
+
+/* Etiquetas en minúscula normal, no en versales espaciadas */
+.meta,.nv-tag,.nv-demo b,.foot-grid h3,.confian h3,.mq-chip,.cat{text-transform:none;letter-spacing:0}
+.meta{font-size:.82rem;font-weight:600}
+.cat{font-weight:700}
+.nv-tag{font-size:.74rem}
+.nv-demo b{font-size:.74rem}
+.foot-grid h3{font-size:.95rem;font-weight:700;color:#fff}
+.confian h3{font-size:1.15rem;font-weight:700;color:#fff}
+.confian h3::before,.confian h3::after{display:none}
+
+/* Novedades: superficies planas; la sombra aparece solo como respuesta al cursor */
+.nv-card{box-shadow:none;border:1px solid #DCE3EF}
+@media (hover:hover) and (pointer:fine){.nv-card:hover{box-shadow:var(--shadow-soft)}}
+
+/* ---------- INICIO: lo memorable ---------- */
+.hero{padding:150px 0 170px;align-items:flex-end}
+.hero h1{font-size:var(--t-display);line-height:.94;letter-spacing:-.045em;max-width:11.5ch}
+.hero-lead{max-width:40ch}
+/* Las tres fotos se nombran: hogares → producción → sede. La barra muestra el avance */
+.hero-dots{left:max(var(--gutter),calc((100% - var(--wrap)) / 2));right:max(var(--gutter),calc((100% - var(--wrap)) / 2));bottom:clamp(32px,4.5vw,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2.5rem)}
+.hero-dots button{width:auto;height:auto;padding:1rem 0 0;text-align:left;font:inherit;font-size:.92rem;font-weight:600;color:rgba(255,255,255,.62);transition:color .2s ease}
+.hero-dots button span{display:block}
+.hero-dots button small{display:block;font-size:.8rem;font-weight:400;color:rgba(255,255,255,.55);margin-top:.15rem}
+.hero-dots i{top:0;margin-top:0;height:2px;border-radius:0;background:rgba(255,255,255,.28)}
+.hero-dots [aria-current="true"]{color:#fff}
+@media (hover:hover) and (pointer:fine){.hero-dots button:hover{color:#fff}}
+.hero-dots button:focus-visible{outline-offset:6px}
+
+@media (max-width:1024px){
+  .head.center{grid-template-columns:1fr}
+  .head.center p,.head p{justify-self:start}
+}
+@media (max-width:760px){
+  .hero{padding:120px 0 150px}
+  .hero-dots{gap:.75rem}
+  .hero-dots button{font-size:.78rem}
+  .hero-dots button small{display:none}
+}
+<!--HTML-->
+<!--JS-->

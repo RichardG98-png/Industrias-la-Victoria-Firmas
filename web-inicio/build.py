@@ -212,6 +212,20 @@ def partes(archivo):
     return css, html, js
 
 
+def rediseno_html(out):
+    """Cambios de marcado de la versión rediseñada (skill frontend-design)."""
+    cambios = [
+        ('aria-label="Imagen 1: familia" aria-current="true"><i></i>', 'aria-label="Imagen 1: familia" aria-current="true"><i></i><span>Los hogares</span>'),
+        ('aria-label="Imagen 2: línea de producción"><i></i>', 'aria-label="Imagen 2: línea de producción"><i></i><span>La producción</span>'),
+        ('aria-label="Imagen 3: nuestra sede"><i></i>', 'aria-label="Imagen 3: nuestra sede"><i></i><span>Nuestra sede</span>'),
+        ('productos para <em>tu marca</em>', 'productos para tu marca'),
+    ]
+    for a, b in cambios:
+        assert a in out, a
+        out = out.replace(a, b)
+    return out
+
+
 def armar(marcas, hacemos, extra=None):
     """Arma la página con la variante de Marcas (src/marcas-*.html) y la de Qué hacemos (src/hacemos-*.html)."""
     out = src
@@ -219,8 +233,12 @@ def armar(marcas, hacemos, extra=None):
         css, html, js = partes(archivo)
         out = (out.replace(f"%%{clave}_CSS%%\n", css).replace(f"%%{clave}_HTML%%\n", html)
                   .replace(f"%%{clave}_JS%%\n", js))
-    css, _, js = partes(f"{extra}.html") if extra else ("", "", "")
-    out = out.replace("%%EXTRA_CSS%%\n", css).replace("%%EXTRA_JS%%\n", js)
+    extras = (extra,) if isinstance(extra, str) else (extra or ())
+    capas = [partes(f"{e}.html") for e in extras]
+    out = (out.replace("%%EXTRA_CSS%%\n", "".join(c for c, _, _ in capas))
+              .replace("%%EXTRA_JS%%\n", "".join(j for _, _, j in capas)))
+    if "rediseno" in extras:
+        out = rediseno_html(out)
     # 1) fragmentos (pueden contener a su vez %%archivo%%)
     out = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: FRAG[m.group(1)], out)
     # 2) archivos en base64
@@ -233,7 +251,8 @@ def armar(marcas, hacemos, extra=None):
 # Página principal (variantes elegidas) y las variantes para comparar
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
-PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro")]  # con animaciones de scroll
+PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro"),  # con animaciones de scroll
+           ("inicio-rediseno.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, ("scroll-pro", "rediseno"))]  # propuesta para comparar
 for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")
