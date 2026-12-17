@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viktor Oddy — Creative Studio</title>
+<style>
+@font-face{font-family:'PP Neue Montreal';src:url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9bb43e36419997ecfe_PPNeueMontreal-Book.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'PP Neue Montreal';src:url('https://assets.website-files.com/6009ec8cda7f305645c9d91b/60176f9b39c5673e51a86f5a_PPNeueMontreal-Medium.otf') format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'PP Mondwest';src:url('/PPMondwest-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+
+:root{
+  --dark:#051A24;--dark2:#0D212C;--muted:#273C46;
+  --sans:'PP Neue Montreal',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --serif:'PP Mondwest',ui-serif,Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  --sh-primary:0 1px 2px 0 rgba(5,26,36,.1),0 4px 4px 0 rgba(5,26,36,.09),0 9px 6px 0 rgba(5,26,36,.05),0 17px 7px 0 rgba(5,26,36,.01),0 26px 7px 0 rgba(5,26,36,0),inset 0 2px 8px 0 rgba(255,255,255,.5);
+  --sh-secondary:0 0 0 .5px rgba(0,0,0,.05),0 4px 30px rgba(0,0,0,.08);
+  --sh-card:0 4px 16px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--sans);color:var(--dark);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:7rem}
+img{display:block}
+a{color:inherit;text-decoration:none}
+.serif{font-family:var(--serif)}
+.big{font-size:32px;line-height:1.1;letter-spacing:-.025em;color:var(--dark2);font-weight:400}
+@media(min-width:768px){.big{font-size:40px}}
+@media(min-width:1024px){.big{font-size:44px}}
+
+/* Animations */
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0}
+.animate-fade-in-up{animation:fadeInUp .8s ease-out forwards;opacity:0}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.animate-marquee{animation:marquee 10s linear infinite;width:max-content}
+@media(min-width:768px){.animate-marquee{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.animate-marquee{animation:none}.reveal,.animate-fade-in-up{animation:none;opacity:1}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;border-radius:9999px;padding:.75rem 1.75rem;font-size:.875rem;font-weight:500;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+@media(min-width:768px){.btn{font-size:1rem}}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--dark);color:#fff;box-shadow:var(--sh-primary)}
+.btn-primary:hover{background:var(--dark2)}
+.btn-secondary{background:#fff;color:var(--dark);box-shadow:var(--sh-secondary)}
+.btn-tertiary{background:#fff;color:var(--dark);box-shadow:var(--sh-secondary),0 1px 2px 0 rgba(5,26,36,.1),0 4px 4px 0 rgba(5,26,36,.09)}
+
+/* Hero */
+.hero{max-width:440px;margin:0 auto;padding:3rem 1.5rem 0}
+@media(min-width:768px){.hero{padding-top:4rem}}
+.logo{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.025em;color:var(--dark);margin-bottom:1rem}
+@media(min-width:768px){.logo{font-size:40px}}
+@media(min-width:1024px){.logo{font-size:44px}}
+.tagline{font-family:var(--mono);font-size:.75rem;margin-bottom:.5rem}
+@media(min-width:768px){.tagline{font-size:.875rem}}
+.hero h1{white-space:nowrap}
+.desc{display:flex;flex-direction:column;gap:1.5rem;font-size:.875rem;line-height:1.625;margin-top:1.25rem}
+.hero-btns{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem}
+@media(min-width:640px){.hero-btns{flex-direction:row}}
+@media(min-width:768px){.desc{font-size:1rem;margin-top:1.5rem}.hero-btns{gap:1rem;margin-top:1.5rem}}
+
+/* Marquee */
+.marquee{width:100%;overflow:hidden;margin:4rem 0}
+@media(min-width:768px){.marquee{margin-top:5rem}}
+.marquee .track{display:flex;padding:1rem 0}
+.marquee img{height:280px;width:auto;flex-shrink:0;margin:0 .75rem;border-radius:1rem;object-fit:cover;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);background:#f1f4f6}
+@media(min-width:768px){.marquee img{height:500px}}
+
+/* Quote */
+.quote{max-width:42rem;margin:0 auto;padding:3rem 1.5rem;text-align:center}
+.quote .icon{display:flex;justify-content:center;margin-bottom:1.5rem;color:#0f172a}
+.quote .author{margin-top:1.5rem;font-size:.875rem;font-style:italic;color:var(--muted)}
+.logos{margin-top:2.5rem;display:flex;justify-content:center;gap:2rem;font-weight:500;color:#0f172a;font-size:24px}
+.logos span{text-align:center}
+.parallax-wrap{margin-top:4rem;padding:6rem 0;display:flex;justify-content:center}
+.parallax-wrap img{width:100%;max-width:20rem;border-radius:1rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);will-change:transform}
+
+/* Pricing */
+.pricing{padding:3rem 1.5rem}
+.pricing .outer{max-width:1200px;margin:0 auto;display:flex}
+.pricing .grid{display:grid;grid-template-columns:1fr;gap:2rem;width:100%}
+@media(min-width:768px){.pricing .outer{justify-content:flex-end}.pricing .grid{grid-template-columns:1fr 1fr;max-width:56rem}}
+.card{border-radius:40px;padding:2.75rem 2.5rem 2.5rem}
+@media(min-width:768px){.card{padding-right:6rem}}
+.card h3{font-size:22px;font-weight:500}
+.card .d{margin-top:.75rem;font-size:.875rem;line-height:1.625}
+.card .price{margin-top:2rem;font-size:1.5rem}
+.card .per{font-size:.875rem}
+.card .btns{margin-top:2rem;display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}
+@media(min-width:640px){.card .btns{flex-direction:row}}
+@media(min-width:768px){.card .d{font-size:1rem}}
+.card-dark{background:var(--dark);box-shadow:inset 0 2px 12px 0 rgba(255,255,255,.12)}
+.card-dark h3,.card-dark .price{color:#F6FCFF}
+.card-dark .d,.card-dark .per{color:#E0EBF0}
+.card-dark .btn-primary{background:#0D2A38}
+.card-light{background:#fff;box-shadow:var(--sh-card)}
+.card-light h3,.card-light .price{color:var(--dark2)}
+.card-light .d,.card-light .per{color:var(--muted)}
+
+/* Carousel */
+.carousel{padding:5rem 0}
+.carousel .head-wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.carousel .head{display:flex;flex-direction:column;gap:1.5rem}
+@media(min-width:768px){.carousel .head{flex-direction:row;align-items:flex-end;justify-content:space-between;max-width:56rem;margin-left:auto}}
+.stars{display:flex;align-items:center;gap:.75rem;font-size:.875rem;font-weight:500}
+.stars .s{display:flex;gap:2px}
+.viewport{margin-top:3rem;overflow:hidden}
+.viewport .pad{padding:0 1.5rem}
+@media(min-width:768px){.viewport .pad{padding-left:max(24px,calc((100vw - 1200px)/2 + 24px))}}
+.slides{display:flex;gap:24px;padding:1.5rem 0}
+.t-card{flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border-radius:32px;box-shadow:var(--sh-card);padding:2rem 1.5rem}
+@media(min-width:768px){.t-card{border-radius:40px;padding:2rem 6rem 2rem 2.5rem}}
+.t-card p.q{margin-top:1.5rem;font-size:1rem;line-height:1.625;color:var(--dark2)}
+.t-author{margin-top:2rem;display:flex;align-items:center;gap:1rem}
+.t-author img{width:3rem;height:3rem;border-radius:9999px;object-fit:cover;background:#eef2f4}
+.t-author .n{font-size:.875rem;font-weight:600}
+.t-author .r{font-size:.875rem;color:var(--muted)}
+.nav-btns{max-width:1200px;margin:1.5rem auto 0;padding:0 1.5rem;display:flex;gap:.75rem}
+.circle{width:3rem;height:3rem;border-radius:9999px;border:1px solid rgba(13,33,44,.2);background:transparent;color:var(--dark2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .2s}
+.circle:hover{background:rgba(13,33,44,.05)}
+.circle:active{transform:scale(.95)}
+
+/* Projects */
+.projects{max-width:1200px;margin:0 auto;padding:3rem 1.5rem;display:flex;flex-direction:column;gap:4rem}
+@media(min-width:768px){.projects{gap:5rem}}
+.project{display:flex;flex-direction:column;gap:1.5rem}
+.project .txt{margin-left:5rem}
+@media(min-width:768px){.project .txt{margin-left:7rem}}
+.project h3{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--dark)}
+@media(min-width:768px){.project h3{font-size:1.875rem}}
+.project p{margin-top:.25rem;font-size:.875rem;color:rgba(5,26,36,.7)}
+@media(min-width:768px){.project p{font-size:1rem}}
+.project img{width:100%;border-radius:1rem;object-fit:cover;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);background:#f1f4f6;min-height:200px}
+
+/* Partner */
+.partner{padding:3rem 1.5rem}
+.partner .box{position:relative;max-width:80rem;margin:0 auto;overflow:hidden;border-radius:40px;background:#fff;padding:12rem 1.5rem;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 4px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:center;text-align:center}
+.partner h2{position:relative;z-index:1;font-family:var(--serif);font-weight:400;font-size:48px;line-height:1;color:var(--dark2);margin-bottom:3rem}
+@media(min-width:768px){.partner h2{font-size:64px}}
+@media(min-width:1024px){.partner h2{font-size:80px}}
+.partner .cta{position:relative;z-index:1}
+.partner .btn{padding:.5rem 1.75rem .5rem .5rem}
+.partner .btn img{width:2.5rem;height:2.5rem;border-radius:9999px;object-fit:cover}
+.trail{position:absolute;pointer-events:none;width:10rem;border-radius:.75rem;box-shadow:0 10px 15px -3px rgba(0,0,0,.1);transition:opacity 1000ms ease-out,transform 1000ms ease-out}
+@media(min-width:768px){.trail{width:12rem}}
+
+/* Footer */
+footer{max-width:1200px;margin:0 auto;padding:3rem 1.5rem}
+footer .row{display:flex;flex-direction:column;gap:2.5rem}
+@media(min-width:768px){footer .row{flex-direction:row;justify-content:space-between;align-items:flex-start}}
+footer .links{display:flex;align-items:flex-start;gap:2rem}
+@media(min-width:768px){footer .links{gap:3rem}}
+footer nav{display:flex;flex-direction:column;gap:.5rem}
+footer nav a{font-size:1rem;color:var(--dark);transition:opacity .2s}
+footer nav a:hover{opacity:.7}
+.copyright{max-width:1200px;margin:0 auto;padding:1rem 1.5rem;display:flex;justify-content:space-between;font-size:.875rem}
+
+/* Bottom nav */
+.bottom-nav{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:1.5rem;background:#fff;border-radius:9999px;padding:.5rem 2rem;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 2px 0 rgba(5,26,36,.08),0 4px 8px 0 rgba(5,26,36,.06),0 12px 24px 0 rgba(5,26,36,.06),0 24px 48px 0 rgba(5,26,36,.04)}
+.bottom-nav .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--dark)}
+</style>
+</head>
+<body>
+
+<!-- 1. HERO -->
+<section class="hero" data-animate>
+  <div class="reveal" data-delay="0.1"><h2 class="logo">Viktor Oddy</h2></div>
+  <p class="tagline reveal" data-delay="0.2">The creative studio of Viktor Oddy</p>
+  <h1 class="big reveal" data-delay="0.3">Build the <span class="serif">next wave</span>,<br>the <span class="serif">bold way.</span></h1>
+  <div class="desc reveal" data-delay="0.4">
+    <p>I spent seven years at Apple crafting products used by over a billion people. I founded Vortex Studio to bring that same level of thinking to innovators shaping what comes next.</p>
+    <p>The studio is deliberately small. I guide the creative vision on every project, backed by a veteran design crew that moves fast without cutting corners.</p>
+    <p>Projects start at $5,000 per month.</p>
+  </div>
+  <div class="hero-btns reveal" data-delay="0.5">
+    <a class="btn btn-primary" href="https://halaskastudio.com/./book">Start a chat</a>
+    <a class="btn btn-secondary" href="#work">View projects</a>
+  </div>
+</section>
+
+<!-- 2. MARQUEE -->
+<section class="marquee" aria-label="Selected work reel"><div class="track animate-marquee" id="marquee"></div></section>
+
+<!-- 3. QUOTE -->
+<section class="quote" data-animate>
+  <div class="icon reveal" data-delay="0.1">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+  </div>
+  <blockquote class="big reveal" data-delay="0.2">I left <span class="serif">Apple</span> to build the studio I always wanted to work with</blockquote>
+  <p class="author reveal" data-delay="0.3">Viktor Oddy</p>
+  <div class="logos reveal" data-delay="0.4">
+    <span style="width:80px">Apple</span><span style="width:83px">IDEO</span><span style="width:110px">Polygon</span>
+  </div>
+  <div class="parallax-wrap reveal" data-delay="0.5" id="parallax">
+    <img loading="lazy" alt="Chris Halaska" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260330_103804_7aa5494f-4d5b-432e-9dc7-20715275f143.png&amp;w=1280&amp;q=85">
+  </div>
+</section>
+
+<!-- 4. PRICING -->
+<section class="pricing" id="services" data-animate>
+  <div class="outer"><div class="grid">
+    <div class="card card-dark reveal" data-delay="0.1">
+      <h3>Monthly Partnership</h3>
+      <p class="d">A dedicated creative design team.<br>You work directly with Viktor.</p>
+      <p class="price">$5,000</p><p class="per">Monthly</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="https://halaskastudio.com/./book">Start a chat</a>
+        <a class="btn btn-secondary" href="https://halaskastudio.com/./book">How it works</a>
+      </div>
+    </div>
+    <div class="card card-light reveal" data-delay="0.2">
+      <h3>Custom Project</h3>
+      <p class="d">Fixed scope, fixed timeline.<br>Same team, same standards.</p>
+      <p class="price">$5,000</p><p class="per">Minimum</p>
+      <div class="btns"><a class="btn btn-tertiary" href="https://halaskastudio.com/./book">Start a chat</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5. CAROUSEL -->
+<section class="carousel" data-animate>
+  <div class="head-wrap"><div class="head reveal" data-delay="0.1">
+    <h2 class="big">What <span class="serif">builders</span> say</h2>
+    <div class="stars"><div class="s" aria-label="5 out of 5 stars" id="stars"></div><span>Clutch 5/5</span></div>
+  </div></div>
+  <div class="viewport reveal" data-delay="0.2" id="viewport">
+    <div class="pad"><div class="slides" id="slides"></div></div>
+  </div>
+  <div class="nav-btns">
+    <button class="circle" id="prev" aria-label="Previous testimonial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="circle" id="next" aria-label="Next testimonial"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<!-- 6. PROJECTS -->
+<section class="projects" id="work"></section>
+
+<!-- 7. PARTNER -->
+<section class="partner" data-animate>
+  <div class="box" id="partner">
+    <h2 class="reveal" data-delay="0.1">Partner with us</h2>
+    <div class="cta reveal" data-delay="0.2">
+      <a class="btn btn-primary" href="https://halaskastudio.com/./book">
+        <img alt="" src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=96&amp;h=96&amp;fit=crop">
+        Start chat with Viktor
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FOOTER -->
+<footer id="about" data-animate>
+  <div class="row reveal" data-delay="0.1">
+    <div><a class="btn btn-primary" href="https://halaskastudio.com/./book">Start a chat</a></div>
+    <div class="links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#051A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      <nav aria-label="Site"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a></nav>
+      <nav aria-label="Social"><a href="https://x.com" target="_blank" rel="noopener noreferrer">x.com</a><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- 9. COPYRIGHT -->
+<div class="copyright"><span>Vortex Studio Limited</span><span>Austin, USA</span></div>
+
+<!-- 10. BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="Quick actions">
+  <a href="#" class="v" aria-label="Back to top">V</a>
+  <a class="btn btn-primary" href="https://halaskastudio.com/./book">Start a chat</a>
+</nav>
+
+<script>
+{
+const IMAGES = [
+  'https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif',
+  'https://motionsites.ai/assets/hero-portfolio-cosmic-preview-BpvWJ3Nc.gif',
+  'https://motionsites.ai/assets/hero-velorah-preview-CJNTtbpd.gif',
+  'https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif',
+  'https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif',
+  'https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif',
+  'https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif',
+  'https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif'
+];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Marquee (8 images duplicated = 16)
+document.getElementById('marquee').innerHTML = [...IMAGES, ...IMAGES]
+  .map((src, i) => `<img src="${src}" alt="" ${i >= 8 ? 'aria-hidden="true"' : ''} loading="${i < 4 ? 'eager' : 'lazy'}">`).join('');
+
+// Projects
+const projects = [
+  ['evr', 'From idea to millions raised for a web3 AI product', 'https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif'],
+  ['Automation Machines', 'Streamlining industrial automation processes', 'https://motionsites.ai/assets/hero-automation-machines-preview-DlTveRIN.gif'],
+  ['xPortfolio', 'Modern portfolio management platform', 'https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif']
+];
+document.getElementById('work').innerHTML = projects.map(([n, d, img]) => `
+  <article class="project" data-animate>
+    <div class="txt reveal" data-delay="0.1"><h3>${n}</h3><p>${d}</p></div>
+    <img class="reveal" data-delay="0.2" src="${img}" alt="${n} project preview" loading="lazy">
+  </article>`).join('');
+
+// In-view fade-in-up (threshold 0.1, once)
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    e.target.querySelectorAll('.reveal').forEach(el => {
+      el.style.animationDelay = el.dataset.delay + 's';
+      el.classList.add('animate-fade-in-up');
+    });
+    io.unobserve(e.target);
+  }
+}, { threshold: 0.1 });
+document.querySelectorAll('[data-animate]').forEach(el => io.observe(el));
+
+// Parallax (IntersectionObserver + scroll + rAF, 200px span)
+const pWrap = document.getElementById('parallax');
+const pImg = pWrap.querySelector('img');
+if (!reduced) {
+  let visible = false, frame = 0;
+  const update = () => {
+    frame = 0;
+    const r = pWrap.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    pImg.style.transform = `translate3d(0, ${(0.5 - p) * 200}px, 0)`;
+  };
+  const onScroll = () => { if (visible && !frame) frame = requestAnimationFrame(update); };
+  const pio = new IntersectionObserver(([e]) => { visible = e.isIntersecting; onScroll(); });
+  pio.observe(pWrap);
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+}
+
+// Stars
+const star = '<svg width="20" height="20" viewBox="0 0 24 24" fill="black" stroke="black" stroke-width="2" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>';
+document.getElementById('stars').innerHTML = star.repeat(5);
+
+// Testimonial carousel
+const px = id => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=128&h=128&fit=crop`;
+const testimonials = [
+  ['With very little guidance team delivered designs that were consistently spot on. They understood our product faster than we expected and raised the bar on every screen.', 'Marcus Anderson', 'CEO', 'Data.storage', px(2379004)],
+  ['Viktor led the creation of our best fundraising deck to date! The narrative, the visuals, the pacing — investors kept bringing it up in follow-ups.', 'alexwu', 'Founder', 'Nexgate', px(1222271)],
+  ['Working with Viktor transformed our product vision. We went from a scattered roadmap to a clear, confident product our users immediately understood.', 'James Mitchell', 'VP Product', 'LaunchPad', px(220453)],
+  ['The design quality exceeded our expectations. Every detail was considered, and the team moved at a pace we didn’t think was possible.', 'Rachel Foster', 'Co-founder', 'Nexus Labs', px(774909)],
+  ['Incredible work from start to finish. Viktor and the crew became an extension of our team and shipped a brand we are genuinely proud of.', 'David Zhang', 'Head of Design', 'Paradigm Labs', px(1681010)]
+];
+const qmark = '<svg width="32" height="24" viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M0 24V14.4C0 10.56 .907 7.28 2.72 4.56 4.587 1.787 7.36.267 11.04 0v4.8c-1.973.373-3.413 1.307-4.32 2.8-.853 1.44-1.28 3.12-1.28 5.04h5.92V24H0Zm18.4 0V14.4c0-3.84.907-7.12 2.72-9.84C22.987 1.787 25.76.267 29.44 0v4.8c-1.973.373-3.413 1.307-4.32 2.8-.853 1.44-1.28 3.12-1.28 5.04h5.92V24H18.4Z" fill="#0D212C"/></svg>';
+const N = testimonials.length, GAP = 24;
+const slides = document.getElementById('slides');
+slides.innerHTML = [...testimonials, ...testimonials, ...testimonials].map(([q, n, r, c, a]) => `
+  <article class="t-card">
+    <div>${qmark}<p class="q">${q}</p></div>
+    <div class="t-author"><img src="${a}" alt="${n}" loading="lazy"><div><p class="n">${n}</p><p class="r">→ ${r}, ${c}</p></div></div>
+  </article>`).join('');
+const cards = [...slides.children];
+let index = N, busy = false, timer = 0, cardW = 427.5;
+
+const render = (animate) => {
+  const t = animate ? 'transform .8s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
+  slides.style.transition = t;
+  slides.style.transform = `translate3d(${-index * (cardW + GAP)}px, 0, 0)`;
+  cards.forEach((c, i) => {
+    const past = i < index;
+    c.style.width = cardW + 'px';
+    c.style.transition = animate ? 'opacity .6s ease, transform .8s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
+    c.style.opacity = past ? 0 : 1;
+    c.style.transform = past ? 'scale(0.9)' : 'scale(1)';
+    c.setAttribute('aria-hidden', i !== index);
+  });
+};
+const measure = () => { cardW = innerWidth >= 768 ? 427.5 : innerWidth - 48; render(false); };
+const go = (dir) => {
+  if (busy) return;
+  busy = true;
+  setTimeout(() => busy = false, 900);
+  index += dir;
+  render(true);
+};
+slides.addEventListener('transitionend', (e) => {
+  if (e.target !== slides || e.propertyName !== 'transform') return;
+  busy = false;
+  if (index >= 2 * N || index < N) {
+    index += index >= 2 * N ? -N : N;
+    render(false);
+  }
+});
+const start = () => { stop(); timer = setInterval(() => go(1), 3000); };
+const stop = () => clearInterval(timer);
+const vp = document.getElementById('viewport');
+vp.addEventListener('mouseenter', stop);
+vp.addEventListener('mouseleave', start);
+document.getElementById('prev').addEventListener('click', () => go(-1));
+document.getElementById('next').addEventListener('click', () => go(1));
+addEventListener('resize', measure);
+measure();
+start();
+
+// Partner mouse trail
+const box = document.getElementById('partner');
+let last = 0, imgI = 0;
+box.addEventListener('mousemove', (e) => {
+  const now = performance.now();
+  if (reduced || now - last < 80) return;
+  last = now;
+  const r = box.getBoundingClientRect();
+  const rot = Math.random() * 20 - 10;
+  const img = document.createElement('img');
+  img.className = 'trail';
+  img.alt = '';
+  img.src = IMAGES[imgI++ % IMAGES.length];
+  img.style.left = (e.clientX - r.left) + 'px';
+  img.style.top = (e.clientY - r.top) + 'px';
+  img.style.transform = `translate(-50%, -50%) rotate(${rot}deg) scale(1)`;
+  box.insertBefore(img, box.firstChild);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    img.style.opacity = 0;
+    img.style.transform = `translate(-50%, -50%) rotate(${rot}deg) scale(0.6)`;
+  }));
+  setTimeout(() => img.remove(), 1000);
+});
+}
+</script>
+</body>
+</html>
