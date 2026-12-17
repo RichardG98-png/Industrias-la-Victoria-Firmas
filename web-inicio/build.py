@@ -49,7 +49,7 @@ def img(foto, alt, pos, clase=""):
 
 
 def svc_h1(i, foto, alt, pos, tag, titulo, texto, enlace):
-    return (f'      <li class="ficha" data-reveal style="--i:{i}"><a href="#" data-tilt>'
+    return (f'      <li class="ficha" data-reveal style="--i:{i}"><a href="#">'
             f'<span class="f-photo">{img(foto, alt, pos)}<span class="f-go" aria-hidden="true">{ARROW}</span></span>'
             f'<span class="f-body"><h3>{titulo}</h3><span class="f-text">{texto}</span></span></a></li>')
 
@@ -140,7 +140,7 @@ def brand_rb(i, nombre, archivo, w, h, accent, copia=False):
 
 
 def cta(i, clase, foto, alt, titulo, texto):
-    return f'''      <a class="cta-card{clase} arch" href="#" data-reveal data-tilt style="--i:{i}">
+    return f'''      <a class="cta-card{clase} arch" href="#" data-reveal style="--i:{i}">
         <div class="ph">
           <img class="ph-img" src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="950" alt="{alt}">
         </div>

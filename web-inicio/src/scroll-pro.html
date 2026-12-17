@@ -30,18 +30,12 @@
   .sp-split.in .sw > span{transform:none}
 
   /* 3. Secciones de color: crecen de tarjeta a ancho completo */
-  .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 4.5%) round calc(var(--e,0) * 56px))}
-
-  /* 4. Qué hacemos: las fichas avanzan a distinta velocidad */
-  .js .ficha > a{translate:0 calc(var(--c,0) * var(--v,0) * 1px)}
-  .js .ficha:nth-child(1){--v:30}
-  .js .ficha:nth-child(2){--v:-30}
-  .js .ficha:nth-child(3){--v:50}
+  .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 4.5%) round calc(var(--e,0) * var(--r-lg)))}
 
   /* 5. Marcas: los círculos dibujan una ola suave al desplazarse */
   .js .brand-item > a{translate:0 calc(var(--c,0) * var(--v,0) * 1px)}
-  .js .brand-item:nth-child(odd){--v:46}
-  .js .brand-item:nth-child(even){--v:-34}
+  .js .brand-item:nth-child(odd){--v:22}
+  .js .brand-item:nth-child(even){--v:-18}
 
   /* 6. Maquila: la foto se aleja con el scroll y las esferas flotan a otro ritmo */
   .js .mq-photo > img{transform:scale(calc(1.16 - var(--z,0) * .16))}
@@ -59,17 +53,11 @@
   .js .nv-item.in .ph-img{scale:1}
   .js .nv-item.in .nv-card:hover .ph-img{scale:1.05;transition-delay:0s}
 
-  /* 9. Contacto: las tarjetas se inclinan hacia adelante al llegar */
-  .js .cta3 > *{perspective:1200px}
-  .js .cta-card{rotate:x calc(var(--e,0) * 22deg);transform-origin:50% 100%}
-  .js .cta3 > *:nth-child(2) .cta-card{rotate:x calc(var(--e,0) * 28deg)}
-  .js .cta3 > *:nth-child(3) .cta-card{rotate:x calc(var(--e,0) * 34deg)}
-
   /* En celular: movimientos más cortos para no encimar elementos */
   @media (max-width:760px){
     .js .mq-chips,.js .story-card{translate:none}
-    .js .ficha > a,.js .brand-item > a{translate:0 calc(var(--c,0) * var(--v,0) * .4px)}
-    .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 3%) round calc(var(--e,0) * 32px))}
+    .js .brand-item > a{translate:0 calc(var(--c,0) * var(--v,0) * .4px)}
+    .js .sp-grow{clip-path:inset(0 calc(var(--e,0) * 3%) round calc(var(--e,0) * var(--r-md)))}
   }
   /* 10. Pie: la invitación final crece hasta su tamaño */
   .js .foot-cta{scale:calc(1 - var(--e,0) * .08);opacity:calc(1 - var(--e,0) * .7)}
@@ -125,8 +113,7 @@
 
     var hero = document.querySelector('.hero');
     var grow = [].slice.call(document.querySelectorAll('.sp-grow'));
-    var paral = [].slice.call(document.querySelectorAll('.ficha, .brand-item, .mq-visual, .story'));
-    var ctas = [].slice.call(document.querySelectorAll('.cta-card'));
+    var paral = [].slice.call(document.querySelectorAll('.brand-item, .mq-visual, .story'));
     var fcta = document.querySelector('.foot-cta');
     var scrub = [].slice.call(document.querySelectorAll('.sp-scrub'));
     function clamp(v) { return Math.max(0, Math.min(1, v)); }
@@ -153,10 +140,6 @@
         var c = Math.max(-1, Math.min(1, (b.top + b.height / 2 - mid) / vh));
         el.style.setProperty('--c', c.toFixed(4));
         el.style.setProperty('--z', clamp(1 - (b.top - vh * .1) / (vh * .9)).toFixed(4));
-      });
-      ctas.forEach(function (el) {
-        var t = el.getBoundingClientRect().top;
-        el.style.setProperty('--e', clamp((t - vh * .45) / (vh * .55)).toFixed(4));
       });
       if (fcta) fcta.style.setProperty('--e', clamp((fcta.getBoundingClientRect().top - vh * .35) / (vh * .65)).toFixed(4));
       scrub.forEach(function (p) {
