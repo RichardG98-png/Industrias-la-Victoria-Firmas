@@ -271,3 +271,73 @@ for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")
+
+
+# ---------------------------------------------------------------------
+# Versión «Glow up»: la página original llevada al diseño de referencia
+# (plantilla propia en src/glowup.html; textos, logos y enlaces del original)
+# ---------------------------------------------------------------------
+ICO = {
+    "sobre": '<svg class="ct-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="38" height="27" rx="3"/><path d="m6 13 18 14 18-14"/></svg>',
+    "manos": '<svg class="ct-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22l7-8 7 3 6-3 6 3 7-3 7 8"/><path d="M18 17l-5 6a2.5 2.5 0 0 0 3.6 3.4L22 22l9 9a2.3 2.3 0 0 1-3.3 3.3L24 31"/><path d="M28 32.5a2.3 2.3 0 0 1-3.3 3.3l-2.6-2.6M24.6 35.4a2.3 2.3 0 0 1-3.3 3.3l-3.6-3.6M11 25l6.5 6.5M37 25l-6 6"/></svg>',
+    "chat": '<svg class="ct-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h24a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3Z"/><path d="M33 16h9a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-2v6l-7-6H21a3 3 0 0 1-3-3v-1"/></svg>',
+}
+
+
+def g_card(i, foto, alt, pos, tag, titulo, texto, enlace):
+    return (f'      <div data-reveal style="--i:{i + 1}"><a class="card" href="#">'
+            f'<img src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" alt="{alt}" style="object-position:{pos}" loading="lazy">'
+            f'<span class="num" aria-hidden="true">0{i + 1}</span>'
+            f'<span class="card-b"><span><h3>{titulo}</h3><p>{texto}</p></span><span class="go" aria-hidden="true">{ARROW}</span></span></a></div>')
+
+
+def g_tile(i, nombre, archivo, w, h, accent):
+    return (f'      <li data-reveal style="--i:{i}"><a class="tile" href="#" style="--accent:{accent}" aria-label="Marca {nombre}">'
+            f'<img src="data:image/png;base64,%%{archivo}%%" alt="" width="{w}" height="{h}" loading="lazy"></a></li>')
+
+
+def g_ct(clase, ico, titulo, texto):
+    return (f'      <a class="ct-item{clase}" href="#" data-reveal>{ICO[ico]}'
+            f'<span><strong>{titulo}</strong><small>{texto}</small></span><span class="go" aria-hidden="true">{ARROW}</span></a>')
+
+
+def g_novedades():
+    filas = []
+    patron = (r'<li class="nv-item" data-cat="([^"]+)".*?%%fotos/([^%]+)%%" width="(\d+)" height="(\d+)".*?'
+              r'<span class="cat">([^<]+)</span><time datetime="([^"]+)">([^<]+)</time>.*?'
+              r'<span class="news-title">([^<]+)</span>')
+    for k, (cat, foto, w, h, nombre, fecha, txt, titulo) in enumerate(re.findall(patron, src, re.S)):
+        filas.append(f'      <li data-cat="{cat}" data-reveal style="--i:{k}"><a href="#">'
+                     f'<span class="r-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="{w}" height="{h}" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></span>'
+                     f'<span><span class="meta"><span class="cat">{nombre}</span><time datetime="{fecha}">{txt}</time></span><h3>{titulo}</h3></span>'
+                     f'<span class="go" aria-hidden="true">{ARROW}</span></a></li>')
+    assert len(filas) == 5, len(filas)
+    return "\n".join(filas)
+
+
+def glowup():
+    out = (base / "src" / "glowup.html").read_text(encoding="utf-8")
+    pie = re.search(r"<footer.*?</footer>", src, re.S).group(0)
+    frag = dict(FRAG)
+    frag.update({
+        "G_CARDS": "\n".join(g_card(k, *x) for k, x in enumerate(SERVICIOS)),
+        "G_TILES": "\n".join(g_tile(k, *m) for k, m in enumerate(MARCAS)),
+        "G_NV": g_novedades(),
+        "G_CT": "\n".join([
+            g_ct(" contact", "sobre", "Contacto comercial", "Cotiza un producto o consulta por maquila."),
+            g_ct("", "manos", "Trabaja con nosotros", "Conoce las vacantes y súmate al equipo."),
+            g_ct("", "chat", "Queremos escucharte", "Envíanos tus preguntas, sugerencias o reclamos."),
+        ]),
+        "FOOTER": pie,
+    })
+    for _ in range(2):  # el pie y las filas traen a su vez marcadores
+        out = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: frag[m.group(1)], out)
+    out = re.sub(r"%%([\w./\-]+\.\w+)%%",
+                 lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
+    assert "%%" not in out, out[out.find("%%") - 80:out.find("%%") + 40]
+    return out
+
+
+out = glowup()
+(base / "inicio-glowup.html").write_text(out, encoding="utf-8")
+print(f"inicio-glowup.html: {len(out) / 1024:.0f} KB")
