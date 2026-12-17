@@ -286,11 +286,11 @@ def movimiento():
           f'<span class="mk-name">{n}{ARROW}</span></a></li>' for k, (n, f, w, h, ac) in enumerate(MARCAS)]
     # Novedades: mismas publicaciones de ejemplo que la página principal
     nv = []
-    for m in re.finditer(r'<li class="nv-item" data-cat="(\w+)".*?%%fotos/([\w.-]+)%%.*?<span class="cat">(.*?)</span><time datetime="(.*?)">(.*?)</time>.*?'
+    for m in re.finditer(r'<li class="nv-item" data-cat="(\w+)".*?%%fotos/([\w.-]+)%%" width="(\d+)" height="(\d+)".*?<span class="cat">(.*?)</span><time datetime="(.*?)">(.*?)</time>.*?'
                          r'<span class="news-title">(.*?)</span>.*?</h3>\s*<p>(.*?)</p>', src, re.S):
-        cat, foto, catn, dt, fecha, titulo, texto = m.groups()
+        cat, foto, fw, fh, catn, dt, fecha, titulo, texto = m.groups()
         nv.append(f'      <li class="nv-row" data-cat="{cat}" data-rise style="--i:{len(nv)}"><a href="#">'
-                  f'<span class="r-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></span>'
+                  f'<span class="r-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="{fw}" height="{fh}" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></span>'
                   f'<span class="r-meta"><span class="cat">{catn}</span><time datetime="{dt}">{fecha}</time></span>'
                   f'<span class="r-main"><h3>{titulo}</h3><p>{texto}</p></span><span class="r-go" aria-hidden="true">{ARROW}</span></a></li>')
     assert len(nv) == 5, len(nv)
@@ -300,7 +300,7 @@ def movimiento():
             ("", "cta-empleo.webp", "Colaboradora celebrando con su equipo", "Trabaja con nosotros", "Conoce las vacantes y súmate al equipo."),
             ("", "cta-usuario.webp", "Persona sonriendo, atención al usuario", "Queremos escucharte", "Envíanos tus preguntas, sugerencias o reclamos.")]):
         ct.append(f'      <a class="ct-row{cl}" href="#" data-rise style="--i:{k}"><span class="ct-num">0{k + 1}</span><strong>{titulo}</strong><small>{texto}</small>'
-                  f'<span class="ct-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" alt="{alt}" loading="lazy"></span>'
+                  f'<span class="ct-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="950" alt="{alt}" loading="lazy"></span>'
                   f'<span class="ct-go" aria-hidden="true">{ARROW}</span></a>')
     band = "".join(f"<span>{n}<b></b></span>" for n, *_ in MARCAS)
     frag = dict(FRAG, FOOTER=pie, HZ_CARDS="\n".join(hz), MK_WALL="\n".join(mk), NV_ROWS="\n".join(nv), CT_ROWS="\n".join(ct),
