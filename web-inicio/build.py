@@ -335,7 +335,9 @@ def glowup():
     out = re.sub(r"%%([\w./\-]+\.\w+)%%",
                  lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), out)
     assert "%%" not in out, out[out.find("%%") - 80:out.find("%%") + 40]
-    return out
+    # Todo va incrustado en el archivo: la carga diferida no ahorra nada y algunos
+    # visores (vista previa del celular, apps de archivos) nunca la disparan.
+    return out.replace(' loading="lazy"', '')
 
 
 out = glowup()

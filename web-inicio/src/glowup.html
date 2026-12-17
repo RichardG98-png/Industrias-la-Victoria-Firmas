@@ -101,7 +101,8 @@ section[id]{scroll-margin-top:76px}
 .hero-media{position:absolute;inset:0;z-index:-2}
 .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .hs.on{opacity:1}
-.hs img{width:100%;height:100%;object-fit:cover;object-position:70% 35%}
+.hs img,.hs video{width:100%;height:100%;object-fit:cover;object-position:70% 35%}
+.hs video{object-position:50% 50%}
 .hero-veil{position:absolute;inset:0;z-index:-1;background:
   linear-gradient(90deg,rgba(7,28,69,.96) 0%,rgba(11,42,99,.88) 30%,rgba(11,42,99,.45) 52%,rgba(11,42,99,0) 72%),
   linear-gradient(0deg,rgba(7,28,69,.55),transparent 35%)}
@@ -354,6 +355,12 @@ section[id]{scroll-margin-top:76px}
   .rail li:not(:last-child)::after{margin-right:.5rem}
   .hero::after{height:40px;bottom:-20px}
   .rail button::before{width:.7rem;height:.7rem}
+  /* En el celular solo se lee el rótulo activo; los demás quedan como puntos */
+  .rail li{flex:none}
+  .rail li:not(:last-child)::after{flex:none;width:1.2rem}
+  .rail li:has([aria-current="true"]){flex:1}
+  .rail li:has([aria-current="true"])::after{flex:1}
+  .rail button:not([aria-current="true"]){font-size:0;gap:0}
   .cards{grid-template-columns:1fr}
   .card{aspect-ratio:1.6/1}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -398,9 +405,10 @@ section[id]{scroll-margin-top:76px}
 <!-- INICIO -->
 <section class="hero" aria-labelledby="t-hero">
   <div class="hero-media" aria-hidden="true">
-    <div class="hs on"><img src="data:image/webp;base64,%%fotos/hero-madre-hija.webp%%" width="1672" height="941" alt=""></div>
-    <div class="hs"><img src="data:image/webp;base64,%%fotos/hero-produccion.webp%%" width="2000" height="848" alt="" style="object-position:72% 30%" loading="lazy"></div>
-    <div class="hs"><img src="data:image/webp;base64,%%fotos/hero-sede.webp%%" width="2000" height="1611" alt="" style="object-position:58% 46%" loading="lazy"></div>
+    <div class="hs hs-video on"><video muted playsinline preload="auto" poster="data:image/webp;base64,%%fotos/video-institucional-poster.webp%%" width="1280" height="720"><source src="data:video/mp4;base64,%%video-institucional.mp4%%" type="video/mp4"></video></div>
+    <div class="hs"><img src="data:image/webp;base64,%%fotos/hero-madre-hija.webp%%" width="1672" height="941" alt=""></div>
+    <div class="hs"><img src="data:image/webp;base64,%%fotos/hero-produccion.webp%%" width="2000" height="848" alt="" style="object-position:72% 30%"></div>
+    <div class="hs"><img src="data:image/webp;base64,%%fotos/hero-sede.webp%%" width="2000" height="1611" alt="" style="object-position:58% 46%"></div>
   </div>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="wrap">
@@ -413,7 +421,8 @@ section[id]{scroll-margin-top:76px}
   </div>
   <div class="rail" role="group" aria-label="Imágenes del inicio">
     <ol class="wrap">
-      <li><button type="button" aria-current="true">Los hogares</button></li>
+      <li><button type="button" aria-current="true">Nuestra empresa</button></li>
+      <li><button type="button" aria-current="false">Los hogares</button></li>
       <li><button type="button">La producción</button></li>
       <li><button type="button">Nuestra sede</button></li>
     </ol>
@@ -454,7 +463,7 @@ section[id]{scroll-margin-top:76px}
           <a class="link" href="#">Conocer la maquila %%ARROW%%</a>
         </div>
       </div>
-      <div class="mq-photo" data-reveal style="--i:1"><img src="data:image/webp;base64,%%fotos/maquila-laboratorio.webp%%" width="1074" height="934" alt="Equipo de laboratorio revisando muestras" loading="lazy"></div>
+      <div class="mq-photo" data-reveal style="--i:1"><img src="data:image/webp;base64,%%fotos/maquila-laboratorio.webp%%" width="1074" height="934" alt="Equipo de laboratorio revisando muestras"></div>
       <ul class="mq-cards" aria-label="Lo que ofrecemos">
         <li class="mq-card" data-reveal style="--i:2"><span class="num" aria-hidden="true">01</span><h3><span>Fórmulas a la</span> medida</h3></li>
         <li class="mq-card" data-reveal style="--i:3"><span class="num" aria-hidden="true">02</span><h3><span>Portafolio listo</span> para tu marca</h3></li>
@@ -489,7 +498,7 @@ section[id]{scroll-margin-top:76px}
       <a class="link" href="#">Conocer la empresa %%ARROW%%</a>
     </div>
     <div class="em-media">
-      <div class="em-photo" data-reveal><img src="data:image/webp;base64,%%fotos/planta-empaque.webp%%" width="1600" height="900" alt="Operarias en las líneas de empaque de una de nuestras plantas" loading="lazy"></div>
+      <div class="em-photo" data-reveal><img src="data:image/webp;base64,%%fotos/planta-empaque.webp%%" width="1600" height="900" alt="Operarias en las líneas de empaque de una de nuestras plantas"></div>
       <span class="em-badge" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 42V22l10 6v-6l10 6v-6l10 6V8h6v34Z"/><path d="M4 42h40M10 34h4M18 34h4M26 34h4M37 14h0"/></svg></span>
     </div>
   </div>
@@ -564,8 +573,22 @@ section[id]{scroll-margin-top:76px}
     slides.forEach(function(s, k){ s.classList.toggle('on', k === cur); });
     rb.forEach(function(b, k){ b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
   }
-  rb.forEach(function(b, k){ b.addEventListener('click', function(){ show(k); clearInterval(timer); }); });
-  if (!reduce) timer = setInterval(function(){ show(cur + 1); }, 6000);
+  var vid = document.querySelector('.hs-video video'), auto = !reduce;
+  function play(){ if (vid && !reduce && cur === 0){ vid.currentTime = 0; var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); } }
+  function next(){
+    clearTimeout(timer);
+    if (!auto) return;
+    if (cur === 0 && vid && !vid.paused) return;          /* el video avanza al terminar */
+    timer = setTimeout(function(){ go(cur + 1); }, 6000);
+  }
+  function go(n){ show(n); if (vid && cur !== 0) vid.pause(); play(); next(); }
+  if (vid){
+    vid.addEventListener('ended', function(){ if (auto) go(1); else play(); });
+    vid.addEventListener('playing', function(){ clearTimeout(timer); });
+    vid.addEventListener('error', function(){ next(); }, true);
+  }
+  rb.forEach(function(b, k){ b.addEventListener('click', function(){ auto = false; go(k); }); });
+  play(); setTimeout(function(){ if (cur === 0 && vid && vid.paused) next(); }, 1500);
 
   /* Entradas al aparecer */
   var io = new IntersectionObserver(function(es){
