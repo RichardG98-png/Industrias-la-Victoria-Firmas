@@ -1,0 +1,59 @@
+<!--CSS-->
+/* Qué hacemos · Vitrina: pestañas que cambian una gran vitrina de foto y texto */
+.qv-tabs{display:inline-flex;gap:.3rem;padding:.35rem;margin:0 0 1.5rem;border-radius:999px;background:var(--tint);list-style:none}
+.qv-tabs button{font:inherit;font-size:.95rem;font-weight:700;color:var(--blue);background:none;border:0;border-radius:999px;padding:.7rem 1.4rem;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out,ease)}
+.qv-tabs button:active{transform:scale(.97)}
+.qv-tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
+.qv-stage{position:relative;display:grid;border-radius:var(--r-lg,24px);overflow:hidden;background:var(--blue);min-height:clamp(420px,36vw,520px)}
+.qv-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.qv-panel.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+.qv-txt{display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:clamp(2rem,4vw,3.75rem);color:#fff}
+.qv-txt h3{font-size:clamp(2rem,3.4vw,3.1rem);line-height:1.02;max-width:10ch}
+.qv-txt p{color:#D6DFF0;font-size:1.08rem;max-width:30ch}
+.qv-txt .btn{align-self:flex-start;margin-top:.8rem;background:#fff;color:var(--blue)}
+.qv-ph{position:relative;overflow:hidden}
+.qv-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s var(--ease-out,ease)}
+.qv-panel.on .qv-ph img{transform:none}
+.qv-count{position:absolute;right:1.5rem;bottom:1.25rem;z-index:2;display:flex;gap:.4rem}
+.qv-count i{width:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.45)}
+.qv-count i.on{background:#fff}
+@media (max-width:760px){
+  .qv-tabs{display:flex;width:100%}
+  .qv-tabs li{flex:1}
+  .qv-tabs button{width:100%;padding:.65rem .5rem;font-size:.86rem}
+  .qv-panel{grid-template-columns:1fr}
+  .qv-ph{order:-1;aspect-ratio:16/10}
+  .qv-count{display:none}
+}
+<!--HTML-->
+    <div class="qv" data-reveal>
+      <ul class="qv-tabs" role="tablist" aria-label="Categorías de productos"><li role="presentation"><button type="button" role="tab" id="qv-t0" aria-controls="qv-p0" aria-selected="true">Ropa</button></li><li role="presentation"><button type="button" role="tab" id="qv-t1" aria-controls="qv-p1" aria-selected="false" tabindex="-1">Hogar</button></li><li role="presentation"><button type="button" role="tab" id="qv-t2" aria-controls="qv-p2" aria-selected="false" tabindex="-1">Personal</button></li></ul>
+      <div class="qv-stage"><div class="qv-panel on" role="tabpanel" id="qv-p0" aria-labelledby="qv-t0"><div class="qv-txt"><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><a class="btn" href="#">Ver productos %%ARROW%%</a></div><div class="qv-ph"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"></div></div><div class="qv-panel" role="tabpanel" id="qv-p1" aria-labelledby="qv-t1" hidden><div class="qv-txt"><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><a class="btn" href="#">Ver productos %%ARROW%%</a></div><div class="qv-ph"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"></div></div><div class="qv-panel" role="tabpanel" id="qv-p2" aria-labelledby="qv-t2" hidden><div class="qv-txt"><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><a class="btn" href="#">Ver productos %%ARROW%%</a></div><div class="qv-ph"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"></div></div><div class="qv-count" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+    </div>
+<!--JS-->
+  /* Qué hacemos · Vitrina: pestañas accesibles (clic y flechas del teclado) */
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.qv-tabs [role="tab"]'));
+    if (!tabs.length) return;
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var marks = [].slice.call(document.querySelectorAll('.qv-count i'));
+    function sel(i, foco) {
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = false;
+        panels[j].classList.toggle('on', on);
+        marks[j].classList.toggle('on', on);
+        if (!on) setTimeout(function () { if (!panels[j].classList.contains('on')) panels[j].hidden = true; }, 360);
+      });
+      if (foco) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { sel(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); sel((i + 1) % tabs.length, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); sel((i + tabs.length - 1) % tabs.length, true); }
+      });
+    });
+  })();

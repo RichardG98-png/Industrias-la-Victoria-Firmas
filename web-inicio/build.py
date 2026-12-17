@@ -256,7 +256,10 @@ PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro"),  # co
            # tres versiones de «Qué hacemos» dentro del rediseño, para elegir
            ("inicio-rediseno-paneles.html", MARCAS_ELEGIDA, "q1", ("scroll-pro", "rediseno")),
            ("inicio-rediseno-color.html", MARCAS_ELEGIDA, "q2", ("scroll-pro", "rediseno")),
-           ("inicio-rediseno-mosaico.html", MARCAS_ELEGIDA, "q3", ("scroll-pro", "rediseno"))]
+           ("inicio-rediseno-mosaico.html", MARCAS_ELEGIDA, "q3", ("scroll-pro", "rediseno")),
+           ("inicio-rediseno-vitrina.html", MARCAS_ELEGIDA, "q4", ("scroll-pro", "rediseno")),
+           ("inicio-rediseno-circulos.html", MARCAS_ELEGIDA, "q5", ("scroll-pro", "rediseno")),
+           ("inicio-rediseno-inmersivo.html", MARCAS_ELEGIDA, "q6", ("scroll-pro", "rediseno"))]
 for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")

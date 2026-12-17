@@ -1,0 +1,45 @@
+<!--CSS-->
+/* Qué hacemos · Inmersivo: una foto a todo el ancho que cambia según la categoría señalada */
+.qi{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(560px,52vw,720px);overflow:hidden;isolation:isolate;background:var(--blue)}
+.qi-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s ease,transform 1.4s var(--ease-out,ease);z-index:-2}
+.qi-bg img.on{opacity:1;transform:none}
+.qi::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,28,69,0) 30%,rgba(7,28,69,.55) 62%,rgba(7,28,69,.96) 100%)}
+.qi-list{position:absolute;left:0;right:0;bottom:0;list-style:none;margin:0 auto;padding:0;width:min(var(--wrap),100% - var(--gutter) * 2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.qi-list a{display:block;height:100%;padding:1.6rem 1.75rem 2.4rem;color:#fff;text-decoration:none;border-top:2px solid rgba(255,255,255,.3);transition:border-color .25s ease,background-color .25s ease}
+.qi-list li + li a{border-left:1px solid rgba(255,255,255,.18)}
+.qi-list a.on{border-top-color:#fff;background:rgba(7,28,69,.5)}
+.qi-list h3{font-size:clamp(1.35rem,2vw,1.85rem)}
+.qi-list p{color:#D6DFF0;font-size:.96rem;margin-top:.45rem;max-width:30ch}
+.qi-list span{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-weight:700;font-size:.9rem;opacity:.75;transition:opacity .2s ease}
+.qi-list span svg{width:15px;height:15px;transition:transform .2s var(--ease-out,ease)}
+.qi-list a.on span{opacity:1}
+@media (hover:hover) and (pointer:fine){.qi-list a:hover span svg{transform:translateX(4px)}}
+.qi-list a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:760px){
+  .qi{height:auto;padding-top:62vw}
+  .qi-bg img{height:66vw;bottom:auto}
+  .qi::after{background:linear-gradient(180deg,rgba(7,28,69,0) 30vw,var(--blue) 62vw)}
+  .qi-list{position:static;grid-template-columns:1fr;width:auto;padding:0 var(--gutter) 1rem}
+  .qi-list li + li a{border-left:0}
+  .qi-list a{padding:1.3rem 0 1.5rem}
+}
+<!--HTML-->
+    <div class="qi" data-reveal>
+      <div class="qi-bg" aria-hidden="true"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy" class="on"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"></div>
+      <ul class="qi-list"><li><a href="#" class="on" data-i="0"><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><span>Ver productos %%ARROW%%</span></a></li><li><a href="#" data-i="1"><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><span>Ver productos %%ARROW%%</span></a></li><li><a href="#" data-i="2"><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><span>Ver productos %%ARROW%%</span></a></li></ul>
+    </div>
+<!--JS-->
+  /* Qué hacemos · Inmersivo: la foto de fondo sigue a la categoría señalada */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.qi-list a'));
+    if (!links.length) return;
+    var imgs = [].slice.call(document.querySelectorAll('.qi-bg img'));
+    function on(i) {
+      links.forEach(function (a, j) { a.classList.toggle('on', j === i); });
+      imgs.forEach(function (m, j) { m.classList.toggle('on', j === i); });
+    }
+    links.forEach(function (a, i) {
+      a.addEventListener('mouseenter', function () { if (fine) on(i); });
+      a.addEventListener('focus', function () { on(i); });
+    });
+  })();

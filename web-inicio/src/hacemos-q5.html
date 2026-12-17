@@ -1,0 +1,32 @@
+<!--CSS-->
+/* Qué hacemos · Círculos: la foto en un círculo grande con el brillo de color de cada línea */
+.qo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);text-align:center}
+.qo-item a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:inherit}
+.qo-disc{position:relative;isolation:isolate;width:min(100%,330px);aspect-ratio:1;border-radius:50%;margin-bottom:1.8rem}
+.qo-disc::before{content:"";position:absolute;inset:-6%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--accent),transparent);opacity:.32;filter:blur(26px);transition:opacity .35s ease,transform .5s var(--ease-out,ease)}
+.qo-disc span{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px -22px rgba(7,28,69,.5)}
+.qo-disc img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out,ease)}
+.qo-disc i{position:absolute;right:6%;bottom:6%;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 10px 20px -10px rgba(7,28,69,.6);transition:background-color .2s ease,transform .2s var(--ease-out,ease)}
+.qo-disc i svg{width:18px;height:18px}
+.qo-item h3{font-size:clamp(1.45rem,2vw,1.8rem);color:var(--blue)}
+.qo-item p{color:var(--muted);margin-top:.55rem;max-width:28ch}
+.qo-item a:active .qo-disc i{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){
+  .qo-item a:hover .qo-disc::before{opacity:.75;transform:scale(1.06)}
+  .qo-item a:hover .qo-disc img{transform:scale(1.07)}
+  .qo-item a:hover .qo-disc i{background:var(--red)}
+}
+.qo-item a:focus-visible{outline:none}
+.qo-item a:focus-visible .qo-disc span{outline:3px solid var(--blue);outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .js .qo-item.in .qo-disc{animation:qo-float 8s ease-in-out infinite;animation-delay:calc(var(--i,0) * -2.6s)}
+}
+@keyframes qo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (max-width:760px){.qo{grid-template-columns:1fr;gap:3rem}.qo-disc{width:min(80%,300px)}}
+<!--HTML-->
+    <ul class="qo">
+      <li class="qo-item" data-reveal style="--i:0;--accent:#2F64C8"><a href="#"><span class="qo-disc"><span><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"></span><i aria-hidden="true">%%ARROW%%</i></span><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p></a></li>
+      <li class="qo-item" data-reveal style="--i:1;--accent:#1FA3D6"><a href="#"><span class="qo-disc"><span><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"></span><i aria-hidden="true">%%ARROW%%</i></span><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p></a></li>
+      <li class="qo-item" data-reveal style="--i:2;--accent:#FF1135"><a href="#"><span class="qo-disc"><span><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"></span><i aria-hidden="true">%%ARROW%%</i></span><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p></a></li>
+    </ul>
+<!--JS-->
