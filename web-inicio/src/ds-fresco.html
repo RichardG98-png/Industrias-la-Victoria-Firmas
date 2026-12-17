@@ -1,0 +1,88 @@
+<!--CSS-->
+/* =====================================================================
+   DISEÑO 2 · FRESCO  (skill UI/UX Pro Max → «Soft Rounded» + formas orgánicas)
+   Sensación de limpio y recién lavado: aguamarina y menta, letra redondeada (Nunito),
+   esquinas muy suaves, fotos con forma de gota y la onda del inicio de vuelta.
+   El rojo de la marca se queda solo en los botones de contacto.
+   ===================================================================== */
+@font-face{font-family:"Nunito";font-style:normal;font-display:swap;font-weight:200 1000;
+  src:url(data:font/woff2;base64,%%nunito-latin-wght.woff2%%) format("woff2")}
+:root{
+  --blue:#0B5566;          /* petróleo: color principal (9,1:1 sobre blanco) */
+  --blue-deep:#063A46;
+  --blue-glow:#2FC7B8;
+  --aqua:#2FC7B8;          /* aguamarina: acentos y estados activos */
+  --mint:#E6F6F2;
+  --tint:var(--mint);
+  --tint-2:#D7EFE9;
+  --ink:#0C2A31;
+  --muted:#46636A;
+  --line:#CFE6E0;
+  --on-dark:#CFEDE8;
+  --ph-dark:#0E6476;
+  --ph-light:#DDF1EC;
+  --r-lg:36px;
+  --r-md:24px;
+  --shadow-soft:0 1px 2px rgba(6,58,70,.05),0 18px 40px -22px rgba(6,58,70,.28);
+  --shadow-lift:0 2px 4px rgba(6,58,70,.06),0 30px 60px -28px rgba(6,58,70,.36);
+}
+body{font-family:"Nunito",system-ui,sans-serif;font-size:1.1rem}
+h1,h2,h3,.h2{font-family:"Nunito",system-ui,sans-serif;font-weight:900}
+.h2{letter-spacing:-.03em}
+.hero h1{letter-spacing:-.035em}
+p{line-height:1.7}
+
+/* Inicio: velo petróleo y la onda inferior hacia el blanco */
+.hero{background:var(--blue)}
+.hero-veil{background:linear-gradient(90deg,rgba(6,58,70,.96) 0%,rgba(11,85,102,.88) 28%,rgba(11,85,102,.5) 48%,rgba(11,85,102,0) 74%),radial-gradient(50% 60% at 0% 100%,rgba(47,199,184,.35),transparent 70%)}
+.hero .hero-wave{display:block!important}
+.hero{padding-bottom:clamp(230px,20vw,270px)}
+.hero-dots{bottom:clamp(110px,11vw,150px)}
+.hero-dots i::after{background:var(--aqua)}
+.btn{font-weight:800}
+.btn-white{color:var(--blue)}
+.btn-white:hover{background:var(--mint)}
+
+/* Encabezados: un punto aguamarina como firma */
+.h2::after{content:"";display:inline-block;width:.22em;height:.22em;margin-left:.08em;border-radius:50%;background:var(--aqua);vertical-align:baseline}
+.dark .h2::after{background:var(--aqua)}
+
+/* Marcas: menta con discos que brillan en aguamarina */
+#marcas{background:var(--mint)!important}
+.mb-bg{background:radial-gradient(60% 55% at 50% 60%,rgba(47,199,184,.18),transparent 70%)}
+.disc{border:0;box-shadow:0 0 0 10px rgba(255,255,255,.7),var(--shadow-soft)}
+.brand-name{color:var(--blue);font-weight:800}
+
+/* Maquila: petróleo profundo con un halo aguamarina */
+.maquila{background:radial-gradient(48% 60% at 86% 32%,rgba(47,199,184,.32),transparent 72%),var(--blue-deep)!important}
+.mq-photo{border-radius:48px 200px 48px 200px}
+.mq-chip[aria-pressed="true"]{background:linear-gradient(135deg,#2FC7B8 0%,#0E7C86 100%);border-color:#8FE6DC;box-shadow:0 18px 40px -12px rgba(47,199,184,.7),0 0 0 6px rgba(47,199,184,.18)}
+.mq-chip[aria-pressed="true"] i{color:var(--blue)}
+.mq-chip i{color:var(--blue)}
+.mq-tint{background:linear-gradient(160deg,rgba(47,199,184,.82),rgba(6,58,70,.94))}
+.logo-tile{border-radius:22px}
+
+/* La empresa: foto con forma de gota y tarjeta muy redondeada */
+.story-photo{border-radius:48px 240px 48px 240px!important}
+.story-card{border-radius:40px}
+.mini-stats strong{color:var(--blue)}
+
+/* Novedades */
+#novedades{background:var(--mint)!important}
+.nv-card{border:0!important;border-radius:28px;box-shadow:var(--shadow-soft)!important}
+.cat{background:var(--mint);color:var(--blue)}
+.nv-filtros button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.nv-tag{background:rgba(6,58,70,.7)}
+
+/* Contacto: tarjetas en arco suave */
+.cta-card{--r:36px}
+.cta-text{background:linear-gradient(to bottom,rgba(6,58,70,0),rgba(6,58,70,.55) 35%,rgba(6,58,70,.95) 78%)}
+
+/* Pie */
+.footer{background:var(--blue-deep)!important}
+.foot-cta{background:radial-gradient(70% 140% at 100% 0%,rgba(47,199,184,.4),transparent 70%),rgba(255,255,255,.06);border-radius:40px}
+
+/* Foco visible en aguamarina sobre fondos oscuros */
+.dark :focus-visible,.dark a:focus-visible,.dark button:focus-visible{outline-color:var(--aqua)}
+<!--HTML-->
+<!--JS-->

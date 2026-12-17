@@ -1,0 +1,102 @@
+<!--CSS-->
+/* =====================================================================
+   DISEÑO 3 · EDITORIAL  (skill UI/UX Pro Max → «Editorial Grid / Magazine»)
+   Como una revista de industria: titulares en serif (Playfair Display) sobre texto
+   en Montserrat, papel cálido, tinta casi negra, filetes finos, esquinas rectas,
+   cada sección numerada. El rojo de la marca es el único acento.
+   ===================================================================== */
+@font-face{font-family:"Playfair Display";font-style:normal;font-display:swap;font-weight:400 900;
+  src:url(data:font/woff2;base64,%%playfair-latin-wght.woff2%%) format("woff2")}
+:root{
+  --blue:#121722;          /* tinta: color principal */
+  --blue-deep:#0B0E15;
+  --blue-glow:#3A4256;
+  --paper:#F4EFE6;         /* papel cálido */
+  --tint:var(--paper);
+  --tint-2:#ECE5D8;
+  --ink:#121722;
+  --muted:#4F5563;
+  --line:#CFC6B6;
+  --on-dark:#D9D4CA;
+  --ph-dark:#1E2431;
+  --ph-light:#E6DFD2;
+  --r-lg:0px;
+  --r-md:0px;
+  --shadow-soft:none;
+  --shadow-lift:none;
+  --serif:"Playfair Display",Georgia,serif;
+}
+h1,h2,h3,.h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em}
+.h2{letter-spacing:-.02em;line-height:1.02}
+.hero h1{font-weight:500;letter-spacing:-.025em;line-height:1}
+.nv-body h3,.cta-text strong,.ficha h3{font-weight:600}
+
+/* Inicio: velo de tinta, sin color de marca de fondo */
+.hero{background:var(--blue-deep)}
+.hero-veil{background:linear-gradient(90deg,rgba(11,14,21,.94) 0%,rgba(11,14,21,.84) 30%,rgba(11,14,21,.45) 52%,rgba(11,14,21,0) 76%),linear-gradient(0deg,rgba(11,14,21,.5),transparent 40%)}
+.hero-dots i::after{background:var(--red)}
+.btn{border-radius:2px;font-weight:600;letter-spacing:.01em}
+.btn-white{color:var(--ink)}
+.btn-white:hover{background:var(--paper)}
+
+/* Secciones numeradas con filete superior, como un índice de revista */
+main{counter-reset:sec}
+.section > .wrap{border-top:1px solid var(--line);padding-top:clamp(1.5rem,2.5vw,2.25rem)}
+.section.dark > .wrap{border-top-color:rgba(255,255,255,.22)}
+.section .h2{counter-increment:sec}
+.section .h2::before{content:"0" counter(sec);display:block;margin-bottom:.9rem;font-family:"Montserrat",sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.story .h2::before{margin-bottom:.7rem}
+.maquila h2 em,.h2 em{font-style:italic}
+
+/* Marcas: papel; los logos en círculos con filete fino */
+#marcas{background:var(--paper)!important}
+.mb-bg{display:none}
+.disc{border:1px solid var(--ink);box-shadow:none}
+.brand-name{font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--ink)}
+
+/* Maquila: tinta con foto rectangular */
+.maquila{background:var(--blue-deep)!important}
+.maquila-top .eyebrow{display:none}
+.mq-photo{border-radius:0;box-shadow:none}
+.mq-chip{border-radius:2px;background:rgba(255,255,255,.08)}
+.mq-chip i{border-radius:2px;color:var(--ink)}
+.mq-chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);box-shadow:none}
+.mq-chip[aria-pressed="true"] i{color:var(--red)}
+.mq-tint{background:linear-gradient(160deg,rgba(18,23,34,.86),rgba(11,14,21,.95))}
+.logo-tile{border-radius:0;box-shadow:none}
+
+/* La empresa: foto grande y tarjeta de papel con filetes */
+.story-card{background:var(--paper);border:1px solid var(--line)}
+.mini-stats strong{font-family:var(--serif);font-weight:600;font-size:2rem;color:var(--ink)}
+
+/* Novedades: papel, tarjetas sin sombra, separadas por filetes */
+#novedades{background:var(--paper)!important}
+.nv-card{background:transparent;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0}
+.nv-card .ph{margin-top:1rem}
+.nv-body{padding:1.25rem 0 0}
+.nv-grid:not(.filtrado) .nv-item:first-child .nv-body,.nv-grid.filtrado .nv-body{padding-left:clamp(1.6rem,3vw,2.6rem)}
+@media (hover:hover) and (pointer:fine){.nv-card:hover{box-shadow:none!important;transform:none}}
+.nv-body h3{font-size:1.35rem;color:var(--ink)}
+.cat{background:none;padding:0;color:var(--red)}
+.nv-tag{border-radius:0;background:var(--ink)}
+.nv-filtros button{border-radius:0;border:0;border-bottom:2px solid transparent;background:none;padding:.5rem .1rem;margin-right:1rem;color:var(--muted)}
+.nv-filtros button:hover{border-color:var(--line)}
+.nv-filtros button[aria-pressed="true"]{background:none;color:var(--ink);border-color:var(--red);box-shadow:none}
+.nv-demo b{border-radius:0}
+.read{color:var(--ink)}
+
+/* Contacto: tres columnas rectas */
+.cta-card{border-radius:0!important}
+.cta-text{background:linear-gradient(to bottom,rgba(11,14,21,0),rgba(11,14,21,.55) 35%,rgba(11,14,21,.94) 78%)}
+.cta-text strong{font-family:var(--serif);font-size:1.7rem}
+.cta-go{border-radius:0}
+
+/* Pie */
+.footer{background:var(--blue-deep)!important}
+.foot-cta{border-radius:0;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);padding-inline:0}
+.foot-cta h2{font-family:var(--serif);font-weight:500}
+.social a,.to-top span{border-radius:0}
+
+:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+<!--HTML-->
+<!--JS-->

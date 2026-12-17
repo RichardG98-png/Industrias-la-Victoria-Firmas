@@ -1,0 +1,114 @@
+<!--CSS-->
+/* =====================================================================
+   DISEÑO 1 · BLOQUES VIBRANTES  (skill UI/UX Pro Max → estilo «Vibrant & Block-based»)
+   Bloques de color planos que cambian de sección en sección, tipografía geométrica
+   grande (Outfit) y sombras duras desplazadas en lugar de sombras difusas.
+   Paleta: cobalto, amarillo sol, rojo de marca y crema. Contraste de texto ≥ 4,5:1.
+   ===================================================================== */
+@font-face{font-family:"Outfit";font-style:normal;font-display:swap;font-weight:100 900;
+  src:url(data:font/woff2;base64,%%outfit-latin-wght.woff2%%) format("woff2")}
+:root{
+  --blue:#1336C9;          /* cobalto: color principal */
+  --blue-deep:#0A1B6B;     /* cobalto profundo */
+  --blue-glow:#4D6BFF;
+  --sun:#FFC83D;           /* amarillo sol: bloque de Marcas y botones claros */
+  --red:#FF1135;
+  --red-deep:#D90429;      /* rojo para fondo con texto blanco (5,2:1) */
+  --cream:#FFF5E1;
+  --tint:var(--cream);
+  --ink:#0B1033;
+  --muted:#3E4566;
+  --line:#0B1033;
+  --ph-dark:#0F2AA8;
+  --r-lg:28px;
+  --r-md:18px;
+  --hard:6px 6px 0 var(--ink);
+  --shadow-soft:var(--hard);
+  --shadow-lift:9px 9px 0 var(--ink);
+}
+body{font-family:"Outfit",system-ui,sans-serif;font-size:1.08rem}
+h1,h2,h3,.h2{font-family:"Outfit",system-ui,sans-serif;font-weight:800}
+.h2{letter-spacing:-.045em}
+.hero h1{font-weight:900;letter-spacing:-.05em;text-transform:none}
+
+/* Inicio: velo cobalto y una franja amarilla geométrica */
+.hero{background:var(--blue)}
+.hero-veil{background:linear-gradient(90deg,rgba(19,54,201,.97) 0%,rgba(19,54,201,.9) 30%,rgba(19,54,201,.5) 50%,rgba(19,54,201,0) 74%),linear-gradient(0deg,rgba(10,27,107,.6),transparent 40%)}
+.hero h1{text-shadow:none}
+.hero-copy::before{content:"";position:absolute;left:0;top:-2.2rem;width:4.5rem;height:.9rem;border-radius:99px;background:var(--sun)}
+.btn{border-radius:14px;font-weight:700;border:2px solid var(--ink)}
+.btn-white{background:var(--sun);color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.btn-white:hover{background:#FFD566}
+.btn-line{border-color:#fff}
+.btn-red{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.hero .btn-red,.site-header .btn-red{box-shadow:none;border-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .btn-white:hover,.btn-red:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .site-header .btn-red:hover{transform:none;box-shadow:none}
+}
+.btn:active,.btn-white:active,.btn-red:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.hero-dots i::after{background:var(--sun)}
+
+/* Encabezados de sección: una pastilla de color con el número de bloque */
+.h2{color:var(--ink)}
+.dark .h2{color:#fff}
+
+/* Marcas: bloque amarillo sol */
+#marcas{background:var(--sun)!important}
+#marcas .mb-bg{display:none}
+#marcas .h2,#marcas .head p{color:var(--ink)}
+.disc{border:2.5px solid var(--ink);box-shadow:var(--hard)}
+.brand-name{color:var(--ink);font-weight:800}
+
+/* Maquila: bloque rojo */
+.maquila{background:var(--red-deep)!important}
+.maquila-top .lead{color:#fff}
+.maquila .btn-red{background:#fff;color:var(--red-deep)}
+.maquila .btn-red:hover{background:var(--cream)}
+.mq-photo{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.mq-chip{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.mq-chip i{background:var(--sun);color:var(--ink)}
+.mq-chip:hover{background:#FFF5E1;border-color:var(--ink)}
+.mq-chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.mq-chip[aria-pressed="true"] i{color:var(--ink)}
+.mq-tint{background:linear-gradient(160deg,rgba(19,54,201,.9),rgba(10,27,107,.95))}
+.confian h3{color:#fff}
+.logo-tile{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:16px}
+
+/* La empresa: foto y tarjeta como bloques con sombra dura */
+.story-photo{border:3px solid var(--ink)}
+.story-card{background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.story-card .h2{color:#fff}
+.story-card > p:not(.eyebrow){color:#E4E9FF}
+.mini-stats{border-color:rgba(255,255,255,.3)}
+.mini-stats strong{color:var(--sun)}
+.mini-stats span{color:#D6DDFF}
+.story-card .link{color:#fff}
+.story-card .link:hover{color:var(--sun)}
+
+/* Novedades: crema con tarjetas de borde grueso */
+#novedades{background:var(--cream)!important}
+.nv-card{border:2.5px solid var(--ink)!important;box-shadow:var(--hard)!important;border-radius:22px}
+@media (hover:hover) and (pointer:fine){.nv-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)!important}}
+.nv-body h3,.read{color:var(--ink)}
+.cat{background:var(--sun);color:var(--ink)}
+.nv-filtros button{border:2px solid var(--ink);color:var(--ink)}
+.nv-filtros button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);box-shadow:none}
+.nv-tag{background:var(--ink)}
+.nv-demo b{border-color:var(--ink);color:var(--ink)}
+
+/* Contacto */
+.cta-card{border:3px solid var(--ink);border-radius:var(--r-lg)!important;box-shadow:var(--hard)}
+.cta-text{background:linear-gradient(to bottom,rgba(10,27,107,0),rgba(10,27,107,.6) 35%,rgba(10,27,107,.96) 78%)}
+
+/* Pie */
+.footer{background:var(--blue-deep)!important}
+.foot-cta{background:var(--sun);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 #000}
+.foot-cta p{color:var(--ink)}
+.foot-cta .btn-line{border-color:var(--ink);color:var(--ink)}
+.foot-cta .btn-line:hover{background:var(--ink);color:#fff}
+
+:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible,.dark a:focus-visible,.dark button:focus-visible{outline-color:var(--sun)}
+<!--HTML-->
+<!--JS-->
