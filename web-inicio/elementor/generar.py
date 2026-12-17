@@ -17,7 +17,7 @@ import sys
 aqui = pathlib.Path(__file__).parent
 web = aqui.parent
 BASE = sys.argv[1] if len(sys.argv) > 1 else \
-    "https://industriaslavictoria.com/prueba_claude_co/wp-content/uploads/2026/12/"
+    "https://industriaslavictoria.com/prueba_claude_wo/wp-content/uploads/2026/12/"
 salida = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else aqui / "salida"
 
 # --- 1. Armar la página original con los mismos fragmentos que build.py, sin incrustar archivos ---
