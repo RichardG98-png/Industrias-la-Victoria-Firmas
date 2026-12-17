@@ -267,53 +267,7 @@ PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro"),  # co
            ("diseno-1-bloques.html", MARCAS_ELEGIDA, "q2", ("scroll-pro", "rediseno", "ds-bloques")),
            ("diseno-2-fresco.html", MARCAS_ELEGIDA, "q5", ("scroll-pro", "rediseno", "ds-fresco")),
            ("diseno-3-editorial.html", MARCAS_ELEGIDA, "q9", ("scroll-pro", "rediseno", "ds-editorial"))]
-# ---------------------------------------------------------------------
-# Versión «Movimiento»: plantilla propia (src/movimiento.html), mismo contenido y colores
-# ---------------------------------------------------------------------
-def movimiento():
-    t = (base / "src" / "movimiento.html").read_text(encoding="utf-8")
-    pie = src[src.index("<footer"):src.index("</footer>") + 9].replace("%%ARROW%%", ARROW)
-    icos = re.findall(r'<i aria-hidden="true">(.*?)</i>', src[src.index('class="mq-chips"'):src.index("</ul>", src.index('class="mq-chips"'))])
-    icos = [FRAG[i[2:-2]] if i.startswith("%%") else i for i in icos]
-    hz = []
-    for k, (foto, alt, pos, _t, titulo, texto, _e) in enumerate(SERVICIOS):
-        hz.append(f'      <a class="hz-card" href="#"><span class="hz-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" '
-                  f'width="1074" height="934" alt="{alt}" style="object-position:{pos}"></span>'
-                  f'<span class="hz-txt"><span class="hz-num" aria-hidden="true">0{k + 1}</span><span><h3>{titulo}</h3><p>{texto}</p>'
-                  f'<span class="hz-go">Ver productos<i aria-hidden="true">{ARROW}</i></span></span></span></a>')
-    mk = [f'      <li style="--i:{k}"><a href="#" style="--accent:{ac}" aria-label="Marca {n}"><span class="mk-logo">'
-          f'<img src="data:image/png;base64,%%{f}%%" alt="" width="{w}" height="{h}"></span>'
-          f'<span class="mk-name">{n}{ARROW}</span></a></li>' for k, (n, f, w, h, ac) in enumerate(MARCAS)]
-    # Novedades: mismas publicaciones de ejemplo que la página principal
-    nv = []
-    for m in re.finditer(r'<li class="nv-item" data-cat="(\w+)".*?%%fotos/([\w.-]+)%%" width="(\d+)" height="(\d+)".*?<span class="cat">(.*?)</span><time datetime="(.*?)">(.*?)</time>.*?'
-                         r'<span class="news-title">(.*?)</span>.*?</h3>\s*<p>(.*?)</p>', src, re.S):
-        cat, foto, fw, fh, catn, dt, fecha, titulo, texto = m.groups()
-        nv.append(f'      <li class="nv-row" data-cat="{cat}" data-rise style="--i:{len(nv)}"><a href="#">'
-                  f'<span class="r-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="{fw}" height="{fh}" alt="" loading="lazy"><span class="nv-tag">Ejemplo</span></span>'
-                  f'<span class="r-meta"><span class="cat">{catn}</span><time datetime="{dt}">{fecha}</time></span>'
-                  f'<span class="r-main"><h3>{titulo}</h3><p>{texto}</p></span><span class="r-go" aria-hidden="true">{ARROW}</span></a></li>')
-    assert len(nv) == 5, len(nv)
-    ct = []
-    for k, (cl, foto, alt, titulo, texto) in enumerate([
-            (" contact", "cta-comercial.webp", "Apretón de manos en una reunión", "Contacto comercial", "Cotiza un producto o consulta por maquila."),
-            ("", "cta-empleo.webp", "Colaboradora celebrando con su equipo", "Trabaja con nosotros", "Conoce las vacantes y súmate al equipo."),
-            ("", "cta-usuario.webp", "Persona sonriendo, atención al usuario", "Queremos escucharte", "Envíanos tus preguntas, sugerencias o reclamos.")]):
-        ct.append(f'      <a class="ct-row{cl}" href="#" data-rise style="--i:{k}"><span class="ct-num">0{k + 1}</span><strong>{titulo}</strong><small>{texto}</small>'
-                  f'<span class="ct-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="760" height="950" alt="{alt}" loading="lazy"></span>'
-                  f'<span class="ct-go" aria-hidden="true">{ARROW}</span></a>')
-    band = "".join(f"<span>{n}<b></b></span>" for n, *_ in MARCAS)
-    frag = dict(FRAG, FOOTER=pie, HZ_CARDS="\n".join(hz), MK_WALL="\n".join(mk), NV_ROWS="\n".join(nv), CT_ROWS="\n".join(ct),
-                BAND=band, MQ_ICO_1=icos[0], MQ_ICO_2=icos[1], MQ_ICO_3=icos[2])
-    t = re.sub(r"%%([A-Z][A-Z0-9_]*)%%", lambda m: frag[m.group(1)], t)
-    t = re.sub(r"%%([\w./\-]+\.\w+)%%", lambda m: base64.b64encode((base / "assets" / m.group(1)).read_bytes()).decode(), t)
-    assert "%%" not in t, t[t.find("%%") - 80:t.find("%%") + 40]
-    (base / "inicio-movimiento.html").write_text(t, encoding="utf-8")
-    print(f"inicio-movimiento.html: {len(t) / 1024:.0f} KB")
-
-
 for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")
     print(f"{nombre}: {len(out) / 1024:.0f} KB")
-movimiento()
