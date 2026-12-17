@@ -1,0 +1,31 @@
+<!--CSS-->
+/* Qué hacemos · Mosaico: la ropa, línea principal, ocupa el lugar grande */
+.qm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:1.25rem;height:clamp(520px,46vw,660px)}
+.qm-item:first-child{grid-row:1/span 2}
+.qm-item a{position:relative;display:block;height:100%;border-radius:var(--r-lg,24px);overflow:hidden;text-decoration:none;color:var(--blue);background:var(--tint)}
+.qm-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-out,ease)}
+.qm-card{position:absolute;left:clamp(.9rem,1.6vw,1.5rem);bottom:clamp(.9rem,1.6vw,1.5rem);right:auto;max-width:min(380px,calc(100% - 2rem));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem 1.25rem;padding:1.1rem 1.25rem 1.15rem 1.4rem;border-radius:16px;background:#fff;box-shadow:0 12px 30px -16px rgba(7,28,69,.45)}
+.qm-card h3{font-size:1.3rem;line-height:1.1}
+.qm-item:first-child .qm-card h3{font-size:clamp(1.5rem,2.2vw,2rem)}
+.qm-card p{grid-column:1;color:var(--muted);font-size:.94rem;line-height:1.5}
+.qm-card i{grid-column:2;grid-row:1/span 2;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;transition:transform .2s var(--ease-out,ease),background-color .2s ease}
+.qm-card svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){
+  .qm-item a:hover img{transform:scale(1.05)}
+  .qm-item a:hover .qm-card i{transform:translateX(3px);background:var(--red-hover)}
+}
+.qm-item a:active .qm-card i{transform:scale(.94)}
+.qm-item a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media (max-width:760px){
+  .qm{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+  .qm-item:first-child{grid-row:auto}
+  .qm-item a{height:auto;aspect-ratio:4/4.2}
+  .qm-item:first-child a{aspect-ratio:4/4.6}
+}
+<!--HTML-->
+    <ul class="qm">
+      <li class="qm-item" data-reveal style="--i:0"><a href="#"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"><div class="qm-card"><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><i aria-hidden="true">%%ARROW%%</i></div></a></li>
+      <li class="qm-item" data-reveal style="--i:1"><a href="#"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"><div class="qm-card"><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><i aria-hidden="true">%%ARROW%%</i></div></a></li>
+      <li class="qm-item" data-reveal style="--i:2"><a href="#"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"><div class="qm-card"><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><i aria-hidden="true">%%ARROW%%</i></div></a></li>
+    </ul>
+<!--JS-->

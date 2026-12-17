@@ -252,7 +252,11 @@ def armar(marcas, hacemos, extra=None):
 MARCAS_ELEGIDA = "v0"      # la original: círculos que flotan
 HACEMOS_ELEGIDA = "h1"     # fichas con esquinas rectas
 PAGINAS = [("inicio.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, "scroll-pro"),  # con animaciones de scroll
-           ("inicio-rediseno.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, ("scroll-pro", "rediseno"))]  # propuesta para comparar
+           ("inicio-rediseno.html", MARCAS_ELEGIDA, HACEMOS_ELEGIDA, ("scroll-pro", "rediseno")),  # propuesta para comparar
+           # tres versiones de «Qué hacemos» dentro del rediseño, para elegir
+           ("inicio-rediseno-paneles.html", MARCAS_ELEGIDA, "q1", ("scroll-pro", "rediseno")),
+           ("inicio-rediseno-color.html", MARCAS_ELEGIDA, "q2", ("scroll-pro", "rediseno")),
+           ("inicio-rediseno-mosaico.html", MARCAS_ELEGIDA, "q3", ("scroll-pro", "rediseno"))]
 for nombre, marcas, hacemos, extra in PAGINAS:
     out = armar(marcas, hacemos, extra)
     (base / nombre).write_text(out, encoding="utf-8")

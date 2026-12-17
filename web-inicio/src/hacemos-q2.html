@@ -1,0 +1,33 @@
+<!--CSS-->
+/* Qué hacemos · Color: cada categoría con su propio azul; la foto sale del bloque */
+.qc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.qc-item a{display:flex;flex-direction:column;height:100%;border-radius:var(--r-lg,24px);overflow:hidden;text-decoration:none;color:#fff;background:var(--c);transition:transform .3s var(--ease-out,ease)}
+.qc-item:nth-child(1){--c:#0B2A63;--sub:#C9D6EE}
+.qc-item:nth-child(2){--c:#1F55C4;--sub:#DCE6FA}
+.qc-item:nth-child(3){--c:#DDE8F8;--sub:#3F4D69}
+.qc-item:nth-child(3) a{color:var(--blue)}
+.qc-txt{padding:clamp(1.6rem,2.6vw,2.4rem) clamp(1.5rem,2.4vw,2.25rem) 1.6rem}
+.qc-txt h3{font-size:clamp(1.6rem,2.3vw,2.25rem);line-height:1.04;max-width:11ch}
+.qc-txt p{color:var(--sub);margin-top:.9rem;max-width:30ch}
+.qc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.5rem;font-weight:700;font-size:.9rem}
+.qc-foot i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);transition:transform .2s var(--ease-out,ease)}
+.qc-item:nth-child(3) .qc-foot i{background:var(--blue);color:#fff}
+.qc-foot svg{width:16px;height:16px}
+.qc-ph{margin:auto 12px 12px;aspect-ratio:16/11;border-radius:16px;overflow:hidden}
+.qc-ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-out,ease)}
+.qc-item a:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){
+  .qc-item a:hover{transform:translateY(-4px)}
+  .qc-item a:hover .qc-ph img{transform:scale(1.05)}
+  .qc-item a:hover .qc-foot i{transform:translateX(4px)}
+}
+.qc-item a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media (max-width:1024px){.qc{grid-template-columns:1fr 1fr}.qc-item:nth-child(3){grid-column:1/-1}.qc-item:nth-child(3) .qc-ph{aspect-ratio:21/9}}
+@media (max-width:640px){.qc{grid-template-columns:1fr}.qc-item:nth-child(3) .qc-ph{aspect-ratio:16/11}}
+<!--HTML-->
+    <ul class="qc">
+      <li class="qc-item" data-reveal style="--i:0"><a href="#"><div class="qc-txt"><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><div class="qc-foot"><span>Ver productos</span><i aria-hidden="true">%%ARROW%%</i></div></div><div class="qc-ph"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"></div></a></li>
+      <li class="qc-item" data-reveal style="--i:1"><a href="#"><div class="qc-txt"><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><div class="qc-foot"><span>Ver productos</span><i aria-hidden="true">%%ARROW%%</i></div></div><div class="qc-ph"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"></div></a></li>
+      <li class="qc-item" data-reveal style="--i:2"><a href="#"><div class="qc-txt"><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><div class="qc-foot"><span>Ver productos</span><i aria-hidden="true">%%ARROW%%</i></div></div><div class="qc-ph"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"></div></a></li>
+    </ul>
+<!--JS-->
