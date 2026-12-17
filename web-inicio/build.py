@@ -285,10 +285,10 @@ ICO = {
 
 
 def g_card(i, foto, alt, pos, tag, titulo, texto, enlace):
-    return (f'      <div data-reveal style="--i:{i + 1}"><a class="card" href="#">'
-            f'<img src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" alt="{alt}" style="object-position:{pos}" loading="lazy">'
-            f'<span class="num" aria-hidden="true">0{i + 1}</span>'
-            f'<span class="card-b"><span><h3>{titulo}</h3><p>{texto}</p></span><span class="go" aria-hidden="true">{ARROW}</span></span></a></div>')
+    return (f'      <li data-reveal style="--i:{i + 1}"><a class="card" href="#">'
+            f'<span class="card-ph"><img src="data:image/webp;base64,%%fotos/{foto}%%" width="1074" height="934" alt="{alt}" style="object-position:{pos}"></span>'
+            f'<span class="card-b"><span class="card-n" aria-hidden="true">0{i + 1}</span><h3>{titulo}</h3><p>{texto}</p>'
+            f'<span class="go" aria-hidden="true">{ARROW}</span></span></a></li>')
 
 
 def g_tile(i, nombre, archivo, w, h, accent):
