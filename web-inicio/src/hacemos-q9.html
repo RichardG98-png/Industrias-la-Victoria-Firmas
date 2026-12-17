@@ -1,0 +1,66 @@
+<!--CSS-->
+/* Qué hacemos · Cursor: lista grande; al pasar por una categoría, su foto aparece y sigue
+   al puntero con un resorte suave (decorativo, solo con mouse). En táctil, la foto va en la fila. */
+.qf{position:relative;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.qf li{border-bottom:1px solid var(--line)}
+.qf a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px;align-items:center;gap:clamp(1rem,3vw,3rem);padding:clamp(1.5rem,2.6vw,2.4rem) 0;text-decoration:none;color:var(--blue)}
+.qf h3{font-size:clamp(2rem,4.2vw,3.7rem);line-height:1;letter-spacing:-.035em;transition:transform .25s var(--ease-out,cubic-bezier(.23,1,.32,1)),color .2s ease}
+.qf p{color:var(--muted);max-width:30ch}
+.qf .th{width:150px;aspect-ratio:4/3;border-radius:14px;overflow:hidden;transition:opacity .2s ease,transform .25s var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.qf .th img{width:100%;height:100%;object-fit:cover}
+.qf a:active h3{transform:translateX(10px) scale(.99)}
+.qf a:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.qf-float{position:fixed;left:0;top:0;z-index:30;width:340px;aspect-ratio:4/3;border-radius:20px;overflow:hidden;pointer-events:none;opacity:0;box-shadow:0 30px 60px -28px rgba(7,28,69,.55);transition:opacity .2s ease;will-change:transform}
+.qf-float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s ease}
+.qf-float img.on{opacity:1}
+.qf-float.on{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .qf a:hover h3{transform:translateX(14px);color:var(--red)}
+  .qf.has-float .th{opacity:.0;transform:scale(.95)}
+}
+@media (max-width:760px){
+  .qf a{grid-template-columns:minmax(0,1fr) 96px;gap:.4rem 1rem}
+  .qf h3{font-size:1.75rem}
+  .qf p{grid-column:1;grid-row:2;font-size:.95rem}
+  .qf .th{grid-column:2;grid-row:1/span 2;width:96px}
+}
+<!--HTML-->
+    <ul class="qf" data-reveal>
+      <li><a href="#" data-i="0"><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><span class="th"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"></span></a></li>
+      <li><a href="#" data-i="1"><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><span class="th"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"></span></a></li>
+      <li><a href="#" data-i="2"><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><span class="th"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"></span></a></li>
+    </ul>
+    <div class="qf-float" aria-hidden="true"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="" style="object-position:50% 60%"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="" style="object-position:55% 55%"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="" style="object-position:50% 55%"></div>
+<!--JS-->
+  /* Qué hacemos · Cursor: la foto flotante sigue al puntero (a su derecha, sin tapar el título) con un resorte (masa-resorte-amortiguación),
+     se inclina levemente con la velocidad y se apaga al salir. Solo con mouse y sin movimiento reducido. */
+  (function () {
+    var list = document.querySelector('.qf');
+    var fl = document.querySelector('.qf-float');
+    if (!list || !fl || !fine || reduce) return;
+    list.classList.add('has-float');
+    var imgs = [].slice.call(fl.querySelectorAll('img'));
+    var tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, run = false, first = true;
+    var K = 0.09, D = 0.72;           /* rigidez y amortiguación por cuadro */
+    var W = 340, H = 255;
+    function loop() {
+      vx = (vx + (tx - x) * K) * D; vy = (vy + (ty - y) * K) * D;
+      x += vx; y += vy;
+      var rot = Math.max(-6, Math.min(6, vx * 0.35));
+      fl.style.transform = 'translate3d(' + (x + 28).toFixed(1) + 'px,' + (y - H / 2).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+      if (Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(vx) + Math.abs(vy) > 0.2 || fl.classList.contains('on')) requestAnimationFrame(loop);
+      else run = false;
+    }
+    function go() { if (!run) { run = true; requestAnimationFrame(loop); } }
+    list.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('mouseenter', function (e) {
+        var i = +a.dataset.i;
+        imgs.forEach(function (m, j) { m.classList.toggle('on', j === i); });
+        if (first) { x = tx = e.clientX; y = ty = e.clientY; first = false; }
+        fl.classList.add('on'); go();
+      });
+    });
+    list.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; go(); });
+    list.addEventListener('mouseleave', function () { fl.classList.remove('on'); first = true; });
+    window.addEventListener('scroll', function () { if (fl.classList.contains('on')) fl.classList.remove('on'); first = true; }, {passive: true});
+  })();

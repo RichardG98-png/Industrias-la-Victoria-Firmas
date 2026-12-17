@@ -1,0 +1,86 @@
+<!--CSS-->
+/* Qué hacemos · Carrusel: se desliza con el dedo, arrastrando o con los botones;
+   la diapositiva central está al frente y las vecinas se apagan un poco */
+.qs{position:relative}
+.qs-track{display:flex;gap:clamp(1rem,2vw,1.75rem);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 .5rem;margin:0;list-style:none;cursor:grab;overscroll-behavior-x:contain}
+.qs-track::-webkit-scrollbar{display:none}
+.qs-track.drag{cursor:grabbing;scroll-snap-type:none}
+.qs-track.drag a{pointer-events:none}
+.qs-slide{flex:none;width:min(82%,860px);scroll-snap-align:start}
+.qs-slide:last-child{margin-right:calc(100% - min(82%,860px))}
+.qs-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);height:clamp(360px,32vw,440px);border-radius:var(--r-lg,24px);overflow:hidden;background:var(--blue);color:#fff;text-decoration:none;will-change:transform}
+.qs-card img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.qs-txt{display:flex;flex-direction:column;justify-content:flex-end;gap:.8rem;padding:clamp(1.6rem,3vw,2.6rem)}
+.qs-n{font-size:.9rem;font-weight:600;color:#9FB4DC}
+.qs-txt h3{font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:1.04}
+.qs-txt p{color:#D6DFF0;max-width:28ch}
+.qs-txt .qs-go{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;margin-top:.5rem;padding:.65rem 1.15rem;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;font-size:.9rem}
+.qs-txt .qs-go svg{width:15px;height:15px}
+.qs-bar{display:flex;align-items:center;gap:1.25rem;margin-top:1.5rem}
+.qs-prog{position:relative;flex:1;height:2px;background:var(--line);overflow:hidden}
+.qs-prog i{position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(.34)}
+.qs-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.qs-btn svg{width:18px;height:18px}
+.qs-btn.prev svg{transform:rotate(180deg)}
+.qs-btn:active{transform:scale(.95)}
+.qs-btn:disabled{opacity:.35;cursor:default}
+@media (hover:hover) and (pointer:fine){.qs-btn:not(:disabled):hover{background:var(--blue);border-color:var(--blue);color:#fff}}
+@media (max-width:760px){
+  .qs-slide{width:86%}
+  .qs-slide:last-child{margin-right:14%}
+  .qs-card{grid-template-columns:1fr;grid-template-rows:200px auto;height:auto}
+  .qs-txt{justify-content:flex-start}
+}
+<!--HTML-->
+    <div class="qs" data-reveal>
+      <ul class="qs-track" aria-label="Categorías de productos"><li class="qs-slide"><a class="qs-card" href="#"><img src="data:image/webp;base64,%%fotos/prod-ropa.webp%%" width="1000" height="560" alt="Detergentes, suavizantes y desmanchador Victory" style="object-position:50% 60%" loading="lazy"><div class="qs-txt"><span class="qs-n">1 de 3</span><h3>Cuidado de tu ropa</h3><p>Detergentes y jabones para lavar la ropa.</p><span class="qs-go">Ver productos %%ARROW%%</span></div></a></li><li class="qs-slide"><a class="qs-card" href="#"><img src="data:image/webp;base64,%%fotos/prod-hogar.webp%%" width="1000" height="560" alt="Desengrasante, limpiapisos, jabón líquido y limpiavidrios Victory y Arras" style="object-position:55% 55%" loading="lazy"><div class="qs-txt"><span class="qs-n">2 de 3</span><h3>Cuidado de tu hogar</h3><p>Productos para limpiar cada espacio de la casa.</p><span class="qs-go">Ver productos %%ARROW%%</span></div></a></li><li class="qs-slide"><a class="qs-card" href="#"><img src="data:image/webp;base64,%%fotos/prod-personal.webp%%" width="1000" height="560" alt="Jabones de tocador Eco Victory" style="object-position:50% 55%" loading="lazy"><div class="qs-txt"><span class="qs-n">3 de 3</span><h3>Cuidado personal</h3><p>Jabones y productos para el cuidado diario de toda la familia.</p><span class="qs-go">Ver productos %%ARROW%%</span></div></a></li></ul>
+      <div class="qs-bar"><div class="qs-prog" aria-hidden="true"><i></i></div><button class="qs-btn prev" type="button" aria-label="Categoría anterior">%%ARROW%%</button><button class="qs-btn next" type="button" aria-label="Categoría siguiente">%%ARROW%%</button></div>
+    </div>
+<!--JS-->
+  /* Qué hacemos · Carrusel: arrastre con el mouse, desplazamiento nativo en táctil,
+     barra de avance y vecinas atenuadas (transform/opacity directo sobre cada tarjeta) */
+  (function () {
+    var track = document.querySelector('.qs-track');
+    if (!track) return;
+    var cards = [].slice.call(track.querySelectorAll('.qs-card'));
+    var bar = document.querySelector('.qs-prog i');
+    var prev = document.querySelector('.qs-btn.prev'), next = document.querySelector('.qs-btn.next');
+    function step() { return cards[1].parentNode.offsetLeft - cards[0].parentNode.offsetLeft; }
+    function paint() {
+      var max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+      bar.style.transform = 'scaleX(' + (0.34 + 0.66 * (max > 0 ? x / max : 0)).toFixed(4) + ')';
+      prev.disabled = x < 4; next.disabled = x > max - 4;
+      if (reduce) return;
+      cards.forEach(function (c) {
+        var d = Math.min(1, Math.abs(c.parentNode.offsetLeft - cards[0].parentNode.offsetLeft - x) / step());
+        c.style.transform = 'scale(' + (1 - d * 0.05).toFixed(4) + ')';
+        c.style.opacity = (1 - d * 0.35).toFixed(3);
+      });
+    }
+    var raf = 0;
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); }, {passive: true});
+    window.addEventListener('resize', paint);
+    prev.addEventListener('click', function () { track.scrollBy({left: -step(), behavior: reduce ? 'auto' : 'smooth'}); });
+    next.addEventListener('click', function () { track.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'}); });
+    /* Arrastre con mouse: el contenido sigue al puntero 1:1 y, al soltar, encaja en la tarjeta más cercana */
+    var down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('drag'); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      var i = Math.round(track.scrollLeft / step());
+      track.classList.remove('drag');
+      track.scrollTo({left: i * step(), behavior: reduce ? 'auto' : 'smooth'});
+    });
+    paint();
+  })();
