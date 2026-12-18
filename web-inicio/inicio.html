@@ -86,8 +86,9 @@ section{scroll-margin-top:80px}
 
 /* ---------- Inicio (hero) ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 40px;background:#fff;overflow:hidden}
-#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 72%)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;z-index:0;pointer-events:none}
+/* velo claro arriba para que el texto se lea sobre las burbujas */
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(0deg,#fff 0,rgba(255,255,255,0) 12%),linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 34%,rgba(237,241,249,.25) 62%,rgba(237,241,249,0) 80%)}
 .hero .wrap{position:relative;z-index:1;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(11,42,99,.18);background:rgba(237,241,249,.85);font-size:.74rem;font-weight:600;color:var(--navy)}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--navy)}
@@ -97,7 +98,22 @@ section{scroll-margin-top:80px}
 .hero p.sub{max-width:560px;margin:22px auto 0;color:var(--muted);font-size:1.02rem}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
 
-.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;max-width:980px;margin:56px auto 0;text-align:left}
+.bento{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:repeat(2,minmax(200px,auto));gap:18px;max-width:1240px;margin:56px auto 0;text-align:left}
+.bcard{position:relative;display:flex;align-items:center;overflow:hidden;border-radius:26px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -22px rgba(7,28,69,.35),inset 0 1px 0 rgba(255,255,255,.9);color:var(--deep)}
+.bcard img{position:absolute;top:0;right:0;height:100%;width:58%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.bcard .txt{position:relative;z-index:1;padding:24px 22px 24px 26px;max-width:62%}
+.bcard h3{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-wrap:wrap}
+.bcard p{font-size:.95rem;color:#33415f;margin-top:10px;line-height:1.35}
+.bcard.big{grid-row:span 2;align-items:flex-end}
+.bcard.big img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 40%}
+.bcard.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(11,42,99,.94) 0%,rgba(11,42,99,.7) 26%,rgba(11,42,99,0) 55%)}
+.bcard.big .txt{z-index:2;max-width:none;padding:30px 32px;color:#fff}
+.bcard.big h3{font-size:clamp(1.25rem,1.9vw,1.65rem)}
+.bcard.big .more{display:inline-flex;gap:6px;margin-top:8px;font-size:.95rem;color:#cfdcf7}
+.bcard.big .more .arr{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.bcard.big:hover .more .arr{transform:translateX(3px)}}
+.lift img{transition:transform 500ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.lift:hover img{transform:scale(1.04)}}
 .glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px -14px rgba(7,28,69,.18);border-radius:var(--r);padding:18px}
 .bento .big{grid-row:span 2;padding:10px}
 .bento .big .ph{height:100%;min-height:200px;background-color:rgba(255,255,255,.4)}
@@ -258,9 +274,10 @@ section{scroll-margin-top:80px}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .bento{grid-template-columns:1fr 1fr}
-  .bento .big{grid-column:span 2;grid-row:auto}
-  .bento .big .ph{min-height:150px}
+  .bento{grid-template-columns:1fr;grid-template-rows:none;gap:14px}
+  .bcard{min-height:170px}
+  .bcard.big{grid-row:auto;min-height:280px}
+  .bcard .txt{padding:22px}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
@@ -319,7 +336,7 @@ section{scroll-margin-top:80px}
 <main>
 <!-- INICIO -->
 <section class="hero" id="inicio">
-  <canvas id="dots" aria-hidden="true"></canvas>
+  <video class="hero-video" id="heroVideo" src="media/burbujas-hero.mp4" poster="media/burbujas-hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div class="hero-inner" id="heroCopy">
     <span class="badge in-hero" style="--d:0ms"><i></i>Desde 2002 · Chinchiná, Caldas, Colombia</span>
@@ -331,24 +348,28 @@ section{scroll-margin-top:80px}
     </div>
     </div>
 
+    <!-- Fotos provisionales recortadas del diseño de referencia: reemplazar por las fotos reales en media/ -->
     <div class="bento in-hero" style="--d:420ms;--y:32px">
-      <div class="glass big lift tilt"><div class="ph">[Foto de planta]</div></div>
-      <div class="glass lift tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
-        <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones</p>
-      </div>
-      <div class="glass lift tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-        <h3>Cuidado de tu hogar</h3><p>Limpieza de la casa</p>
-      </div>
-      <div class="glass lift tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
-        <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
-      </div>
-      <div class="glass lift tilt">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
-        <h3>Maquila</h3><p>Fabricamos para tu marca</p>
-      </div>
+      <a href="#empresa" class="bcard big lift tilt">
+        <img src="media/planta.jpg" alt="Línea de producción en la planta de Industrias La Victoria" loading="eager">
+        <div class="txt"><h3>Nuestra capacidad industrial</h3><span class="more">Conoce más sobre nosotros <span class="arr">→</span></span></div>
+      </a>
+      <a href="#que-hacemos" class="bcard lift tilt">
+        <div class="txt"><h3>Cuidado de<br>tu ropa</h3><p>Detergentes y suavizantes</p></div>
+        <img src="media/ropa.jpg" alt="Detergente en polvo Victory junto a toallas" loading="eager">
+      </a>
+      <a href="#que-hacemos" class="bcard lift tilt">
+        <div class="txt"><h3>Cuidado de<br>tu hogar</h3><p>Limpieza y desinfección</p></div>
+        <img src="media/hogar.jpg" alt="Desengrasante Victory en atomizador sobre un mesón de cocina" loading="eager">
+      </a>
+      <a href="#que-hacemos" class="bcard lift tilt">
+        <div class="txt"><h3>Cuidado personal</h3><p>Jabones y cuidado diario</p></div>
+        <img src="media/personal.jpg" alt="Jabón de tocador Victory de aloe vera y manzana" loading="eager">
+      </a>
+      <a href="#maquila" class="bcard lift tilt">
+        <div class="txt"><h3>Maquila &amp;<br>Marcas Propias</h3><p>Fabricación para tu marca</p></div>
+        <img src="media/maquila.jpg" alt="Envases en la línea de llenado" loading="eager">
+      </a>
     </div>
   </div>
 </section>
@@ -652,75 +673,18 @@ section{scroll-margin-top:80px}
   });
   window.addEventListener('scroll', function(){ gen++; }, {passive:true});
 
-  /* Fondo del inicio: ola de puntos (semitono) en movimiento */
-  var cv = document.getElementById('dots'), ctx = cv.getContext('2d');
-  var W, H, dpr, cols, rows, running = false, visible = true, t0 = performance.now();
-  var mouse = {x:-9999, y:-9999, tx:-9999, ty:-9999, k:0, tk:0};   // posición suavizada del cursor
-  var hero = cv.parentNode;
-  hero.addEventListener('pointermove', function(e){
-    if (e.pointerType !== 'mouse') return;
-    var r = cv.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top; mouse.tk = 1;
-    if (mouse.x < -999){ mouse.x = mouse.tx; mouse.y = mouse.ty; }
-  });
-  hero.addEventListener('pointerleave', function(){ mouse.tk = 0; });
-  function size(){
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var small = W < 700;
-    cols = small ? 26 : 46; rows = small ? 24 : 30;
+  /* Fondo del inicio: video de burbujas. Solo se reproduce cuando se ve; quieto si se piden menos animaciones */
+  var vid = document.getElementById('heroVideo'), vidVisible = true;
+  function syncVideo(){
+    if (reduce.matches || !vidVisible || document.hidden){ vid.pause(); }
+    else { var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){}); }
   }
-  function draw(t){
-    ctx.clearRect(0,0,W,H);
-    // Seguimiento con inercia: el efecto alcanza al cursor en vez de saltar
-    mouse.x += (mouse.tx - mouse.x) * .12; mouse.y += (mouse.ty - mouse.y) * .12; mouse.k += (mouse.tk - mouse.k) * .08;
-    var R2 = 170 * 170, mk = mouse.k;
-    var f = H * .55, horizon = H * .02;
-    for (var pass = 0; pass < 2; pass++){
-      ctx.beginPath();
-      ctx.fillStyle = pass ? 'rgba(11,42,99,.26)' : 'rgba(11,42,99,.15)';
-      for (var j = 0; j < rows; j++){
-        var v = j / (rows - 1);               // 0 lejos, 1 cerca
-        if ((v > .5) !== !!pass) continue;   // capa lejana más tenue
-        var d = 2.4 - v * 1.85;               // profundidad
-        for (var i = 0; i < cols; i++){
-          var u = i / (cols - 1) * 2 - 1;
-          var h = .42 * Math.sin(u * 2.6 + t * .55 + v * 2.2) + .3 * Math.cos(v * 4.2 - t * .45 + u * 1.3);
-          var x = W / 2 + u * W * 1.05 / d;
-          var y = horizon + (1.15 - h * .9) * f / d;
-          if (x < -20 || x > W + 20 || y > H + 20) continue;
-          var rad = Math.max(.5, (1.6 + h * 1.9) * (W < 700 ? 2.6 : 4.2) / d);
-          if (mk > .01){
-            var dx = x - mouse.x, dy = y - mouse.y, q = dx * dx + dy * dy;
-            if (q < R2){
-              var fall = 1 - Math.sqrt(q / R2); fall *= fall * mk;
-              var len = Math.sqrt(q) || 1;
-              x += dx / len * 22 * fall; y += dy / len * 22 * fall;   // los puntos se apartan
-              rad *= 1 + fall * 1.1;                                  // y crecen un poco
-            }
-          }
-          ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, 6.2832);
-        }
-      }
-      ctx.fill();
-    }
-  }
-  function loop(now){
-    if (!running) return;
-    draw((now - t0) / 1000);
-    requestAnimationFrame(loop);
-  }
-  function start(){ if (running || reduce.matches || !visible || document.hidden) return; running = true; requestAnimationFrame(loop); }
-  function stop(){ running = false; }
-  size(); draw(0);
-  window.addEventListener('resize', function(){ size(); draw((performance.now() - t0) / 1000); });
   if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(cv);
+    new IntersectionObserver(function(es){ vidVisible = es[0].isIntersecting; syncVideo(); }).observe(vid);
   }
-  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-  reduce.addEventListener && reduce.addEventListener('change', function(){ reduce.matches ? stop() : start(); });
-  start();
+  document.addEventListener('visibilitychange', syncVideo);
+  reduce.addEventListener && reduce.addEventListener('change', syncVideo);
+  syncVideo();
 })();
 </script>
 </body>
