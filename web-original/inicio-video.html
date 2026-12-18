@@ -249,9 +249,9 @@ section{scroll-margin-top:80px}
 .mq-sub{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;margin-top:24px;color:#fff}
 .mq-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .mq-media{position:relative;padding-right:150px}
-.mq-photo{width:min(100%,400px);aspect-ratio:400/430;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mq-photo{width:min(100%,380px);aspect-ratio:400/430;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .mq-photo img{width:100%;height:100%;object-fit:cover}
-.mq-pills{list-style:none;position:absolute;left:min(calc(100% - 190px),370px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px}
+.mq-pills{list-style:none;position:absolute;left:min(calc(100% - 300px),330px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px}
 .mq-pills li{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;padding:9px 24px 9px 9px;border-radius:999px;font-weight:700;font-size:.92rem;
   background:rgba(18,44,104,.72);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}
 .mq-pills li:nth-child(2){margin-left:24px}
@@ -495,6 +495,68 @@ section{scroll-margin-top:80px}
   .tilt:hover .ico{transform:translate3d(0,-3px,0) rotate(-8deg) scale(1.08)}
 }
 
+/* ================= Rediseño premium (v15) ================= */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--navy);color:#fff}
+:focus-visible{outline:2px solid #4f86f0;outline-offset:3px}
+/* Textura fina de grano sobre toda la página (da acabado de impresión) */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Barra de progreso de lectura bajo el encabezado */
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#2f6fd6,#7aa7ff);pointer-events:none}
+/* Encabezado: se esconde al bajar y vuelve al subir */
+.hdr{transition:background-color .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease,transform .45s var(--ease-out)}
+.hdr.hide{transform:translate3d(0,-100%,0)}
+/* Botones: brillo que cruza al pasar el mouse y respuesta al presionar */
+.btn-red,.btn-out{position:relative;overflow:hidden;isolation:isolate}
+.btn-red::before,.btn-out::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-120%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);transition:transform .8s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btn-red:hover::before,.btn-out:hover::before{transform:translateX(120%) skewX(-18deg)}}
+.btn:active{transform:scale(.97);transition-duration:.12s}
+/* Puntos de sección a la derecha */
+.sdots{position:fixed;right:14px;top:50%;z-index:45;transform:translate3d(0,-50%,0);display:flex;flex-direction:column;gap:6px;padding:12px 9px;border-radius:999px;
+  background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px -14px rgba(7,28,69,.45),0 0 0 1px rgba(11,42,99,.06)}
+.sdots a{position:relative;display:grid;place-items:center;width:18px;height:18px}
+.sdots a span{width:6px;height:6px;border-radius:999px;background:rgba(11,42,99,.3);transition:height .4s var(--ease-out),background-color .3s}
+.sdots a.on span{height:20px;background:var(--navy)}
+.sdots a.on{height:28px}
+.sdots a b{position:absolute;right:calc(100% + 14px);top:50%;white-space:nowrap;font-size:.72rem;font-weight:700;color:#fff;background:var(--navy);padding:5px 10px;border-radius:999px;
+  opacity:0;transform:translate3d(6px,-50%,0);pointer-events:none;transition:opacity .2s ease,transform .25s var(--ease-out)}
+@media (hover:hover){.sdots a:hover b{opacity:1;transform:translate3d(0,-50%,0)}}
+@media (max-width:1180px){.sdots{display:none}}
+/* La empresa: frase grande que se ilumina palabra por palabra al bajar */
+.empresa .eb{color:#cfdcf7;margin-bottom:18px}
+.empresa .lead{font-size:clamp(1.25rem,2.3vw,1.85rem);line-height:1.45;font-weight:600;color:#fff;letter-spacing:-.01em;max-width:900px}
+.empresa .intro{max-width:920px}
+.wd{opacity:.22;transition:opacity .45s ease}
+.wd.on{opacity:1}
+/* Imágenes que se descubren al aparecer */
+.js .rv .mq-photo{clip-path:inset(10% 14% 10% 14% round 24px);transition:clip-path 1.3s var(--ease-out) .1s}
+.js .rv.in .mq-photo{clip-path:inset(0 0 0 0 round 24px)}
+.js .rv .mq-photo img{scale:1.2;transition:scale 1.6s var(--ease-out) .1s}
+.js .rv.in .mq-photo img{scale:1}
+.np-img img{transition:transform .8s var(--ease),scale 1.5s var(--ease-out)}
+.js .np.rv .np-img img{scale:1.18}
+.js .np.rv.in .np-img img{scale:1}
+.ccard img{transition:transform .9s var(--ease),scale 1.6s var(--ease-out)}
+.js .ccard.rv img{scale:1.2}
+.js .ccard.rv.in img{scale:1}
+/* Tarjetas: elevación suave al pasar el mouse */
+.np,.ccard{transition:translate .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+.js .rv.np,.js .rv.ccard{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),translate .45s var(--ease-out),box-shadow .45s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .np:hover{translate:0 -6px;box-shadow:0 34px 50px -34px rgba(11,42,99,.55)}
+  .ccard:hover{translate:0 -6px;box-shadow:0 40px 60px -34px rgba(7,28,69,.7)}
+}
+/* Subtítulo de Contacto */
+.ct-sub{color:var(--muted);font-size:1.02rem;margin-top:14px;max-width:520px}
+/* Cifras que cuentan */
+.fact-n{font-variant-numeric:tabular-nums}
+/* Palabra grande del pie: sube un poco al llegar */
+.ft-word{transform:translate3d(0,var(--fw,0px),0)}
+
 /* ---------- Celular ---------- */
 @media (max-width:860px){
   .cats{padding-top:48px}
@@ -559,6 +621,11 @@ section{scroll-margin-top:80px}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
   .car-track{scroll-behavior:auto}
+  .wd{opacity:1}
+  .hdr.hide{transform:none}
+  .js .rv .mq-photo{clip-path:none}
+  .js .rv .mq-photo img,.js .np.rv .np-img img,.js .ccard.rv img{scale:1}
+  .ft-word{transform:none}
   .fab{opacity:1;transform:none}
   .mq-track{width:auto;flex-wrap:wrap;justify-content:center}
   .mq-set{flex-wrap:wrap;justify-content:center;padding-right:0}
@@ -586,6 +653,7 @@ section{scroll-margin-top:80px}
       <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
     </div>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 <div class="blur-bottom" aria-hidden="true"></div>
 
@@ -651,7 +719,7 @@ section{scroll-margin-top:80px}
 <section class="empresa" id="empresa">
   <div class="wrap">
     <div class="intro rv">
-      <p class="eyebrow">La empresa</p>
+      <p class="eb eb-center">La empresa</p>
       <h2 class="h2 split">Somos Industrias la Victoria</h2>
       <p class="lead">Ofrecemos servicios de maquila y marcas propias en Colombia, la región Andina y Centroamérica, con un amplio portafolio de productos para el aseo del hogar y el cuidado de la ropa.</p>
     </div>
@@ -802,7 +870,7 @@ section{scroll-margin-top:80px}
 <!-- CONTACTO -->
 <section class="contacto" id="contacto">
   <div class="wrap">
-    <div class="rv"><p class="eb eb-line">Contacto</p><h2 class="h2b split">Trabajemos juntos</h2></div>
+    <div class="rv"><p class="eb eb-line">Contacto</p><h2 class="h2b split">Trabajemos juntos</h2><p class="ct-sub">Elige cómo quieres hablar con nosotros y te respondemos lo antes posible.</p></div>
     <div class="ccards">
       <a class="ccard rv rv-pop" href="#contacto" data-form="comercial" style="--d:0.00s">
         <img src="media/ilv-cta-comercial.webp" alt="Dos personas dándose la mano" loading="lazy" decoding="async">
@@ -863,6 +931,7 @@ section{scroll-margin-top:80px}
   </div>
 </footer>
 
+<nav class="sdots" id="sdots" aria-label="Secciones"><a href="#inicio" aria-label="Inicio"><span></span><b aria-hidden="true">Inicio</b></a><a href="#empresa" aria-label="La empresa"><span></span><b aria-hidden="true">La empresa</b></a><a href="#que-hacemos" aria-label="¿Quiénes somos?"><span></span><b aria-hidden="true">¿Quiénes somos?</b></a><a href="#maquila" aria-label="Maquila"><span></span><b aria-hidden="true">Maquila</b></a><a href="#marcas" aria-label="Marcas"><span></span><b aria-hidden="true">Marcas</b></a><a href="#novedades" aria-label="Novedades"><span></span><b aria-hidden="true">Novedades</b></a><a href="#contacto" aria-label="Contacto"><span></span><b aria-hidden="true">Contacto</b></a></nav>
 <!-- BOTONES FLOTANTES -->
 <div class="fab" id="fab">
   <a href="#novedades" class="fab-jobs" data-news="oportunidades"><span class="fj-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><span class="dot"></span></span><span class="fj-txt">Nuevas ofertas laborales</span></a>
@@ -1138,6 +1207,81 @@ section{scroll-margin-top:80px}
       a.addEventListener('click', function(e){ e.preventDefault(); a.classList.add('note'); setTimeout(function(){ a.classList.remove('note'); }, 1600); });
     });
   })();
+
+  /* Barra de progreso, encabezado que se esconde al bajar y palabra grande del pie */
+  (function(){
+    var bar = document.getElementById('progress'), nav = document.getElementById('nav'), word = document.querySelector('.ft-word');
+    var last = window.scrollY, tk = 0;
+    function run(){
+      tk = 0;
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+      if (!reduce.matches){
+        if (y > 640 && y > last + 6 && !nav.classList.contains('open')) hdr.classList.add('hide');
+        else if (y < last - 6 || y < 640) hdr.classList.remove('hide');
+        if (word){
+          var r = word.getBoundingClientRect(), k = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight * .6)));
+          word.style.setProperty('--fw', ((1 - k) * 60).toFixed(1) + 'px');
+        }
+      }
+      last = y;
+    }
+    window.addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(run); }, {passive:true});
+    /* Si el teclado llega al encabezado, se muestra */
+    hdr.addEventListener('focusin', function(){ hdr.classList.remove('hide'); });
+    run();
+  })();
+
+  /* Puntos de sección: marcan dónde estás */
+  (function(){
+    var box = document.getElementById('sdots'); if (!box || !('IntersectionObserver' in window)) return;
+    var links = [].slice.call(box.querySelectorAll('a'));
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){ var t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+  })();
+
+  /* La empresa: la frase se ilumina palabra por palabra al bajar */
+  (function(){
+    var lead = document.querySelector('.empresa .lead'); if (!lead) return;
+    var words = lead.textContent.trim().split(/\s+/);
+    lead.innerHTML = words.map(function(w){ return '<span class="wd">' + w + '</span>'; }).join(' ');
+    var ws = [].slice.call(lead.querySelectorAll('.wd')), tk = 0;
+    function run(){
+      tk = 0;
+      var r = lead.getBoundingClientRect(), vh = window.innerHeight;
+      var k = reduce.matches ? 1 : Math.min(1, Math.max(0, (vh * .88 - r.top) / (vh * .5)));
+      var n = Math.round(k * ws.length);
+      ws.forEach(function(w, i){ w.classList.toggle('on', i < n); });
+    }
+    window.addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(run); }, {passive:true});
+    window.addEventListener('resize', run); run();
+  })();
+
+  /* ¿Quiénes somos?: las cifras cuentan al aparecer */
+  document.querySelectorAll('.fact-n').forEach(function(b){
+    var m = b.textContent.match(/^(\D*)(\d+)(\D*)$/), host = b.closest('.rv'); if (!m || !host || reduce.matches) return;
+    var pre = m[1], end = +m[2], post = m[3], done = false;
+    function go(){
+      if (done) return; done = true;
+      var t0 = performance.now(), dur = 1300;
+      (function step(now){
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = pre + Math.round(end * e) + post;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    if (host.classList.contains('in')) go();
+    else new MutationObserver(function(_, mo){ if (host.classList.contains('in')){ mo.disconnect(); go(); } }).observe(host, {attributes:true, attributeFilter:['class']});
+  });
+
 
   /* Burbujas que suben detrás de «Todo lo que necesitas» */
   (function(){
