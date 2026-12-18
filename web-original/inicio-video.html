@@ -557,6 +557,38 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 /* Palabra grande del pie: sube un poco al llegar */
 .ft-word{transform:translate3d(0,var(--fw,0px),0)}
 
+/* ================= Segunda ronda (v16) ================= */
+/* Inicio: segundo botón y nueva señal para bajar */
+.hero .ctas{gap:14px}
+.hero .btn-out{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.scroll-cue{left:0;right:0;width:max-content;height:auto;border:0;border-radius:0;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:.66rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.scroll-cue::before{content:"Desliza";padding-left:.3em}
+.scroll-cue::after{position:relative;left:auto;top:auto;margin:0;width:1px;height:42px;border-radius:0;
+  background:linear-gradient(180deg,rgba(255,255,255,0),#fff);transform-origin:50% 0;animation:cueLine 2.2s var(--ease-io) infinite}
+@keyframes cueLine{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
+/* El video sigue al mouse muy suavemente */
+.hero-stage{will-change:translate}
+/* Encabezado: entrada escalonada al cargar */
+@keyframes hin{from{opacity:0;transform:translate3d(0,-10px,0)}}
+.js .hdr .logo{animation:hin .8s var(--ease-out) .1s backwards}
+.js .hdr .nav a{animation:hin .8s var(--ease-out) backwards}
+.js .hdr .nav a:nth-child(1){animation-delay:.18s}.js .hdr .nav a:nth-child(2){animation-delay:.23s}
+.js .hdr .nav a:nth-child(3){animation-delay:.27s}.js .hdr .nav a:nth-child(4){animation-delay:.3s}
+.js .hdr .btn-red{animation:hin .8s var(--ease-out) .36s backwards}
+/* Maquila: luz que sigue al cursor sobre el fondo oscuro */
+.curtain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(520px circle at var(--sx,50%) var(--sy,30%),rgba(96,145,255,.16),transparent 65%)}
+.curtain.lit::after{opacity:1}
+.curtain>*{position:relative;z-index:1}
+/* Botones magnéticos (solo con mouse) */
+.mag{transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,translate .5s var(--ease-out)}
+/* Novedades: subtítulo */
+.nv-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
+.nv-head .sec-sub{padding-bottom:10px}
+@media (max-width:860px){.nv-head{grid-template-columns:1fr;gap:10px}.nv-head .sec-sub{justify-self:start}}
+@media (max-width:860px){.scroll-cue{display:none}.hero .ctas .btn{width:100%;max-width:320px;justify-content:center}}
+
 /* ---------- Celular ---------- */
 @media (max-width:860px){
   .cats{padding-top:48px}
@@ -617,7 +649,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
   .rv-step .n{clip-path:none;transform:none}
   .js .rv.rv-fan{transform:none}
   .split .w>span{transform:none}
-  .scroll-cue::after{opacity:1}
+  .scroll-cue::after{opacity:1;transform:none}
+  .hero-stage{translate:none!important}
+  .mag{translate:none!important}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
   .car-track{scroll-behavior:auto}
@@ -671,7 +705,8 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
     <h1 class="in-1">Llegamos a cada hogar con productos de <span class="hl">calidad</span>.</h1>
     <p class="sub in-2">Creamos soluciones que acompañan tu día a día, brindándote bienestar, confianza y calidad en cada momento.</p>
     <div class="ctas in-3">
-      <a href="#contacto" class="btn btn-red">Contáctanos <span class="arr">→</span></a>
+      <a href="#contacto" class="btn btn-red btn-lg">Contáctanos <span class="arr">→</span></a>
+      <a href="#marcas" class="btn btn-out btn-lg">Conoce nuestras marcas</a>
     </div>
     <span class="scroll-cue in-3" aria-hidden="true"></span>
     </div>
@@ -836,8 +871,9 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 <!-- NOVEDADES -->
 <section class="novedades" id="novedades">
   <div class="wrap">
-    <div class="rv">
-      <p class="eb eb-line">Comunicación</p><h2 class="h2b split">Novedades</h2>
+    <div class="nv-head rv">
+      <div><p class="eb eb-line">Comunicación</p><h2 class="h2b split">Novedades</h2></div>
+      <p class="sec-sub">Noticias, consejos y lanzamientos de Industrias La Victoria y sus marcas.</p>
     </div>
     <div class="nf rv" role="group" aria-label="Filtrar novedades">
       <button type="button" class="is-on" aria-pressed="true" data-f="todas">Todas</button><button type="button" aria-pressed="false" data-f="actualidad">Actualidad</button><button type="button" aria-pressed="false" data-f="tips">Tips</button><button type="button" aria-pressed="false" data-f="oportunidades">Oportunidades</button><button type="button" aria-pressed="false" data-f="marcas">Nuestras marcas</button><button type="button" aria-pressed="false" data-f="innovacion">Innovación</button>
@@ -1281,6 +1317,50 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
     if (host.classList.contains('in')) go();
     else new MutationObserver(function(_, mo){ if (host.classList.contains('in')){ mo.disconnect(); go(); } }).observe(host, {attributes:true, attributeFilter:['class']});
   });
+
+
+  /* Inicio: el video se mueve un poco hacia el mouse (con inercia) */
+  (function(){
+    var st = document.querySelector('.hero-stage'), hero = document.getElementById('inicio');
+    if (!st || reduce.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    function loop(){
+      x += (tx - x) * .06; y += (ty - y) * .06;
+      st.style.translate = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+      raf = (Math.abs(tx - x) > .05 || Math.abs(ty - y) > .05) ? requestAnimationFrame(loop) : 0;
+    }
+    hero.addEventListener('pointermove', function(e){
+      tx = (e.clientX / window.innerWidth - .5) * -22; ty = (e.clientY / window.innerHeight - .5) * -14;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+    hero.addEventListener('pointerleave', function(){ tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(loop); });
+  })();
+
+  /* Maquila: luz que sigue al cursor */
+  (function(){
+    var c = document.querySelector('.curtain');
+    if (!c || reduce.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var tk = 0, ex = 0, ey = 0;
+    c.addEventListener('pointermove', function(e){
+      ex = e.clientX; ey = e.clientY; c.classList.add('lit');
+      if (tk) return;
+      tk = requestAnimationFrame(function(){ tk = 0; var r = c.getBoundingClientRect(); c.style.setProperty('--sx', (ex - r.left) + 'px'); c.style.setProperty('--sy', (ey - r.top) + 'px'); });
+    });
+    c.addEventListener('pointerleave', function(){ c.classList.remove('lit'); });
+  })();
+
+  /* Botones principales: se acercan un poco al mouse */
+  (function(){
+    if (reduce.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.hero .btn, .mq-btns .btn, .ft-head .btn').forEach(function(b){
+      b.classList.add('mag');
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.style.translate = (dx * .18).toFixed(1) + 'px ' + (dy * .3).toFixed(1) + 'px';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.translate = ''; });
+    });
+  })();
 
 
   /* Burbujas que suben detrás de «Todo lo que necesitas» */
