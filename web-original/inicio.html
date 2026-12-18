@@ -92,40 +92,45 @@ section{scroll-margin-top:80px}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
 /* ---------- La empresa (cifras) ---------- */
-.empresa{position:relative;z-index:2;background:#fff;padding:96px 0 120px;margin-top:-32px;border-radius:32px 32px 0 0}
+.empresa{position:relative;background:var(--deep);color:#fff;padding:40px 0 140px}
+.empresa .eyebrow{color:#9fb6e6}
+.empresa .lead{color:#a8b5d1}
 .empresa .intro{text-align:center;max-width:720px;margin:0 auto}
 .empresa .intro .lead{margin:14px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
-.stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--deep);letter-spacing:-.02em}
-.stats span{font-size:.78rem;color:var(--muted)}
+.stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:#fff;letter-spacing:-.02em}
+.stats span{font-size:.78rem;color:#a8b5d1}
 
 /* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
-.qh{position:relative;color:#fff;padding:120px 0 200px;--s:.965;--rad:28px}
-.qh-bg{position:absolute;inset:0;background:linear-gradient(180deg,#17366f 0,var(--deep) 90px,#051534 100%);border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
+.qh{position:relative;color:var(--ink);background:var(--deep);padding:120px 0 200px;--s:.965;--rad:28px}
+.qh-bg{position:absolute;inset:0;background:#fff;border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
 .qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .qh .sticky{position:sticky;top:130px}
-.qh .eyebrow{color:#9fb6e6}
-.qh .lead{color:#a8b5d1}
+.qh .eyebrow{color:var(--navy)}
+.qh .lead{color:var(--muted)}
 .cards{display:flex;flex-direction:column;gap:14px}
-.dcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:26px}
-.dcard .ico{background:rgba(255,255,255,.08);color:#cfdcf7}
+.dcard{background:var(--light);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.dcard .ico{background:#fff;color:var(--navy)}
 .dcard h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
-.dcard p{font-size:.86rem;color:#a8b5d1;margin-top:6px}
+.dcard p{font-size:.86rem;color:var(--muted);margin-top:6px}
 
 /* ---------- Telón: sección clara con esquinas redondas que sube sobre la oscura ---------- */
-.curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;background:#fff}
+.curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;background:#D3DDEE}
 
 /* ---------- Maquila (pasos 01-02-03) ---------- */
 .maquila{padding:110px 0 120px}
+.maquila .lead{color:#3f4d6b}
 .steps{margin-top:56px;display:flex;flex-direction:column;gap:18px;max-width:760px}
 .step{display:grid;grid-template-columns:90px 52px 1fr;align-items:center;gap:18px;padding:18px 0}
-.step .n{font-size:2.8rem;font-weight:800;color:rgba(11,42,99,.18);letter-spacing:-.03em}
-.step .ico{margin:0;width:44px;height:44px;border-radius:12px;background:var(--light)}
+.step .n{font-size:2.8rem;font-weight:800;color:rgba(11,42,99,.28);letter-spacing:-.03em}
+.step .ico{margin:0;width:44px;height:44px;border-radius:12px;background:#fff}
 .step h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
-.step p{font-size:.88rem;color:var(--muted)}
+.step p{font-size:.88rem;color:#3f4d6b}
 
 /* ---------- Clientes (fondo gris azulado) ---------- */
-.clientes{background:var(--light);padding:110px 0}
+.clientes{background:var(--deep);color:#fff;padding:110px 0}
+.clientes .eyebrow{color:#9fb6e6}
+.clientes .wcard{color:var(--ink)}
 .cl-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:48px}
 .wcard{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 8px 24px -16px rgba(7,28,69,.25)}
 .cl-feature{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
@@ -137,7 +142,7 @@ section{scroll-margin-top:80px}
 .cl-logos b{font-size:.85rem}
 
 /* ---------- Marcas (tarjeta destacada oscura + tarjetas) ---------- */
-.marcas{padding:120px 0;text-align:center}
+.marcas{background:#fff;padding:120px 0;text-align:center}
 .marcas .lead{margin:14px auto 0}
 .feat{position:relative;margin:56px auto 0;max-width:980px;background:var(--deep);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;text-align:left}
 .feat .tag{position:absolute;top:-12px;left:28px;background:var(--navy);color:#fff;font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
@@ -152,7 +157,7 @@ section{scroll-margin-top:80px}
 .brand b{font-size:.95rem}
 
 /* ---------- Novedades ---------- */
-.novedades{padding:20px 0 120px}
+.novedades{background:var(--light);padding:110px 0 120px}
 .news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
 .post{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .post .ph{height:170px;border-radius:0;border:0;border-bottom:1px dashed rgba(11,42,99,.22)}
@@ -162,7 +167,7 @@ section{scroll-margin-top:80px}
 .post p{font-size:.84rem;color:var(--muted);margin-top:6px}
 
 /* ---------- Trabaja con nosotros (acordeón) ---------- */
-.trabaja{padding:110px 0;background:#fff;border-top:1px solid var(--line)}
+.trabaja{padding:110px 0;background:#fff}
 .trabaja .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
 .acc-item{border-bottom:1px solid var(--line)}
 .acc-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 0;font-weight:600;font-size:.95rem}
@@ -174,7 +179,7 @@ section{scroll-margin-top:80px}
 .acc-panel p{padding:0 0 18px;color:var(--muted);font-size:.9rem}
 
 /* ---------- Contacto (tarjeta oscura con brillo) ---------- */
-.contacto{padding:60px 0 100px}
+.contacto{background:var(--light);padding:100px 0 110px}
 .cta{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 .cta::before{content:"";position:absolute;width:640px;height:640px;right:-160px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(64,112,204,.55),rgba(64,112,204,0) 65%);pointer-events:none}
 .cta h2{font-size:clamp(1.8rem,3.4vw,2.6rem);position:relative}
@@ -522,8 +527,8 @@ section{scroll-margin-top:80px}
       qh.style.setProperty('--s', (0.965 + 0.035 * p).toFixed(4));
       qh.style.setProperty('--rad', (28 * (1 - p)).toFixed(1) + 'px');
     }
-    var hb = document.getElementById('inicio').getBoundingClientRect();
-    hdr.classList.toggle('on-dark', (r.top < 64 && r.bottom - 64 > 64) || hb.bottom > 64);
+    var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('clientes').getBoundingClientRect();
+    hdr.classList.toggle('on-dark', em.bottom > 64 || (cl.top < 64 && cl.bottom > 64));
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   window.addEventListener('resize', onScroll);
