@@ -118,7 +118,7 @@ section{scroll-margin-top:80px}
 /* el bloque del título ocupa la primera pantalla: las fichas aparecen al bajar */
 .hero-inner{min-height:calc(100vh - clamp(150px,27vh,260px) - 30px);min-height:calc(100svh - clamp(150px,27vh,260px) - 30px)}
 /* espacio vacío bajo las fichas: aquí ocurre la inmersión */
-.hero-dive-space{height:clamp(320px,70vh,760px)}
+.hero-dive-space{height:clamp(90px,16vh,170px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,28,69,.55) 0%,rgba(7,28,69,0) 14%)}
 .hero-inner{position:relative}
 .hero-inner::before{content:"";position:absolute;inset:-60px -12% -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(6,36,73,.55),rgba(6,36,73,0))}
@@ -663,7 +663,7 @@ section{scroll-margin-top:80px}
 
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos'), hdr = document.getElementById('hdr');
-  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio'), diveSpace = document.querySelector('.hero-dive-space');
+  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio');
   var ticking = false;
   function onScroll(){
     ticking = false;
@@ -678,7 +678,8 @@ section{scroll-margin-top:80px}
     }
     // Inmersión: de 0 a 1 mientras el espacio bajo las fichas cruza la pantalla
     var hb = hero.getBoundingClientRect();
-    var S = diveSpace.offsetHeight, dv = Math.min(1, Math.max(0, (vh * .85 + S - hb.bottom) / Math.max(1, S - vh * .15)));
+    // empieza cuando el final del inicio ya pasó las fichas y termina cuando asoma la sección blanca
+    var st = Math.min(vh * 1.5, hero.offsetHeight - vh * .25), dv = Math.min(1, Math.max(0, (st - hb.bottom) / Math.max(1, st - vh)));
     dv = dv * dv * (3 - 2 * dv);
     hero.style.setProperty('--dive', dv.toFixed(3));
     // El video sube al bajar, un poco más lento que la página
