@@ -176,6 +176,7 @@ section{scroll-margin-top:80px}
 .qh-bg{position:absolute;inset:0;background:#fff;border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
 .qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .qh .sticky{position:sticky;top:120px}
+.qh .sticky .h2{margin-top:-9px}  /* el borde superior de las letras queda a la altura de la tarjeta */
 /* Fondo que cambia según la tarjeta seleccionada (queda quieto mientras se baja) */
 .qh-stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;pointer-events:none;
   clip-path:inset(0 calc((1 - var(--s)) * 50%) 0 round var(--rad) var(--rad) 0 0)}
@@ -368,6 +369,7 @@ section{scroll-margin-top:80px}
 
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
   .qh .sticky{position:static}
+  .qh .sticky .h2{margin-top:0}
   .qh-scene.is-on{opacity:.3}
   .qh-scene.qs-mapa.is-on{opacity:.55}
   .qh-scene.qs-mapa{background-position:52% 45%}
@@ -506,9 +508,8 @@ section{scroll-margin-top:80px}
   </div>
   <div class="wrap">
     <div class="sticky">
-      <p class="pill">Qué hacemos</p>
-      <h2 class="h2">Todo para el cuidado de tu ropa, tu hogar y tu persona</h2>
-      <p class="lead">Fabricamos y desarrollamos productos de aseo en tres líneas, y también producimos para otras marcas.</p>
+      <h2 class="h2">¿Quiénes somos?</h2>
+      <p class="lead">Llevamos higiene, bienestar y salud a miles de hogares a través de productos honestos y de alta calidad que están al alcance de todos.</p>
     </div>
     <div class="facts" id="facts">
       <article class="fact rv is-on" style="--d:0.00s" tabindex="0" role="button" aria-pressed="true" data-i="0">
