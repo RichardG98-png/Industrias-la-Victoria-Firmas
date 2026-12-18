@@ -44,9 +44,9 @@ section{scroll-margin-top:80px}
 
 /* ---------- Encabezado (vidrio esmerilado) ---------- */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(11,42,99,.06);transition:background-color .4s var(--ease)}
-.hdr.on-dark{background:rgba(205,213,228,.78)}
 .hdr{transition:background-color .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
 .hdr.top{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1)}
+.hdr.top.solid{background:rgba(7,28,69,.5);border-bottom-color:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
 .hdr .logo{display:grid}
 .hdr .logo{justify-items:start}
 .logo img{grid-area:1/1;max-width:none;transition:opacity .35s ease}
@@ -86,16 +86,26 @@ section{scroll-margin-top:80px}
 @media (max-width:760px){.blur-bottom{display:none}}
 
 /* ---------- Inicio (hero) ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:clamp(150px,22vh,210px) 0 72px;background:linear-gradient(180deg,#0B2A63 0%,#071C45 100%);overflow:hidden;color:#fff}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:0;transform-origin:50% 40%;will-change:transform}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(ellipse 48% 30% at 50% 56%,rgba(7,28,69,.62),rgba(7,28,69,0) 80%),
-  radial-gradient(ellipse 55% 40% at 50% 34%,rgba(7,28,69,.5),rgba(7,28,69,0) 75%),
-  linear-gradient(180deg,rgba(7,28,69,.6) 0%,rgba(7,28,69,.1) 26%,rgba(7,28,69,.2) 55%,rgba(7,28,69,.82) 86%,#071C45 100%)}
+.hero{position:relative;padding:0 0 90px;background:var(--deep);overflow:hidden;color:#fff}
+/* Video en su tamaño justo (sin estirarse), centrado y fundido con el azul alrededor */
+.hero-stage{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:0;pointer-events:none;overflow:hidden}
+.hero-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 48% at 50% 46%,rgba(52,110,214,.38),rgba(52,110,214,.12) 55%,transparent 78%)}
+.hero-video{position:absolute;left:50%;top:46%;width:min(92%,1680px);height:auto;aspect-ratio:2560/1426;object-fit:cover;translate:-50% -50%;transform-origin:50% 50%;will-change:transform;
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 58%,rgba(0,0,0,.6) 78%,transparent 100%)}
+.hero-stage::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 70% 60% at 50% 46%,rgba(7,28,69,0) 42%,rgba(7,28,69,.5) 76%,#071C45 100%),
+  linear-gradient(180deg,rgba(7,28,69,.45) 0%,rgba(7,28,69,0) 20%,rgba(7,28,69,0) 46%,rgba(7,28,69,.55) 72%,rgba(7,28,69,.92) 92%,#071C45 100%)}
+@media (max-aspect-ratio:1/1){
+  .hero-video{width:auto;height:min(66svh,600px);top:42%}
+}
+.hero-copy{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 clamp(70px,13vh,140px);position:relative}
+.scroll-cue{position:absolute;left:50%;bottom:clamp(18px,4vh,34px);width:22px;height:34px;margin-left:-11px;border:1.5px solid rgba(255,255,255,.45);border-radius:12px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(11px)}}
 .hero .wrap{position:relative;z-index:1;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:.74rem;font-weight:600;color:#EDF1F9}
 .badge i{width:6px;height:6px;border-radius:50%;background:#9fb6e6}
-.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);margin:22px auto 0;max-width:900px;color:#fff}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);margin:0 auto;max-width:900px;color:#fff}
 .hero h1 .hl{color:#cfdcf7;white-space:nowrap;text-decoration:none}
 .hero p.sub{text-shadow:0 1px 14px rgba(7,28,69,.7);max-width:660px;margin:24px auto 0;color:#c3cfe6;font-size:clamp(1.12rem,1.55vw,1.32rem);line-height:1.55}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
@@ -263,12 +273,10 @@ section{scroll-margin-top:80px}
 
 /* ---------- Entrada del inicio (una vez, al cargar) ---------- */
 @keyframes rise{from{opacity:0;transform:translate3d(0,26px,0)}}
-@keyframes riseCard{from{opacity:0;transform:translate3d(0,36px,0) scale(.96)}}
-.js .in-1{animation:rise .9s var(--ease) .05s backwards}
-.js .in-2{animation:rise .9s var(--ease) .17s backwards}
-.js .in-3{animation:rise .9s var(--ease) .27s backwards}
-.js .in-4{animation:rise .9s var(--ease) .38s backwards}
-.js .in-c{animation:riseCard .9s var(--ease) calc(.42s + var(--i) * .08s) backwards}
+@keyframes dissolve{from{opacity:0;filter:blur(14px)}to{opacity:1;filter:blur(0)}}
+.js .in-1{animation:dissolve 1.5s cubic-bezier(.33,0,.2,1) .25s backwards}
+.js .in-2{animation:dissolve 1.5s cubic-bezier(.33,0,.2,1) .65s backwards}
+.js .in-3{animation:rise .9s var(--ease) 1.35s backwards}
 .hero-copy,.cats{will-change:transform,opacity}
 
 /* ---------- Variantes del revelado al bajar ---------- */
@@ -279,8 +287,21 @@ section{scroll-margin-top:80px}
 .rv-step .ico{transform:scale(.8) rotate(-12deg);opacity:0;transition:transform .7s var(--ease) calc(var(--d,0s) + .3s),opacity .4s ease calc(var(--d,0s) + .3s)}
 .rv-step.in .n{clip-path:inset(0 0 0 0)}
 .rv-step.in .ico{transform:none;opacity:1}
-.h2-wipe{clip-path:inset(0 0 100% 0);transform:translate3d(0,.35em,0);transition:clip-path .9s var(--ease) .08s,transform .9s var(--ease) .08s}
-.in .h2-wipe,.in.h2-wipe{clip-path:inset(0 0 -10% 0);transform:none}
+
+
+/* ---------- Animaciones al bajar más dinámicas ---------- */
+/* Tarjetas de categorías: se abren como un abanico desde el centro */
+.js .rv.rv-fan{transition:opacity .9s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
+.js .rv.rv-fan[style*="--i:1"]{transform:translate3d(42%,40px,0) rotate(-7deg) scale(.9)}
+.js .rv.rv-fan[style*="--i:2"]{transform:translate3d(0,70px,0) scale(.92)}
+.js .rv.rv-fan[style*="--i:3"]{transform:translate3d(-42%,40px,0) rotate(7deg) scale(.9)}
+.js .rv.rv-fan.in{transform:none}
+/* Títulos de sección: las palabras suben una por una */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;transform:translate3d(0,110%,0);transition:transform .95s var(--ease);transition-delay:calc(var(--wi) * 70ms + .05s)}
+.in .split .w>span,.in.split .w>span{transform:none}
+/* Cifras: suben y cuentan */
+.stats b{font-variant-numeric:tabular-nums}
 
 /* ---------- Tarjetas: se inclinan hacia el cursor y brillan donde está ---------- */
 .cards,.cl-grid,.cl-logos,.brand-grid,.news{perspective:900px}
@@ -299,11 +320,11 @@ section{scroll-margin-top:80px}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .cats{margin-top:56px}
+  .cats{margin-top:96px}
   .car-track{grid-auto-columns:82%;gap:12px;margin:-30px -24px;padding:30px 24px;scroll-padding:0 24px}
   .car-arrow{display:none}
   .cat{height:340px}
-  .hero{padding-top:132px}
+  .hero-copy{padding-bottom:12vh}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
@@ -328,7 +349,10 @@ section{scroll-margin-top:80px}
   .js .rv{opacity:1;transform:none}
   .qh{--s:1!important;--rad:0px!important}
   .js .rv.rv-side,.js .rv.rv-pop{transform:none}
-  .rv-step .n,.h2-wipe{clip-path:none;transform:none}
+  .rv-step .n{clip-path:none;transform:none}
+  .js .rv.rv-fan{transform:none}
+  .split .w>span{transform:none}
+  .scroll-cue::after{opacity:1}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
   .car-track{scroll-behavior:auto}
@@ -359,10 +383,12 @@ section{scroll-margin-top:80px}
 <main>
 <!-- INICIO -->
 <section class="hero" id="inicio">
+  <div class="hero-stage" aria-hidden="true">
   <video class="hero-video" id="heroVideo" poster="../web-inicio/media/ola-espuma-hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true">
     <source src="../web-inicio/media/ola-espuma-hero-movil.mp4" type="video/mp4" media="(max-width: 760px)">
     <source src="../web-inicio/media/ola-espuma-hero-2k.mp4" type="video/mp4">
   </video>
+  </div>
   <div class="wrap">
     <div class="hero-copy" id="heroCopy">
     <h1 class="in-1">Llegamos a cada hogar con productos de <span class="hl">calidad</span>.</h1>
@@ -370,18 +396,19 @@ section{scroll-margin-top:80px}
     <div class="ctas in-3">
       <a href="#contacto" class="btn btn-red">Contáctanos <span class="arr">→</span></a>
     </div>
+    <span class="scroll-cue in-3" aria-hidden="true"></span>
     </div>
 
     <div class="cats" id="heroCats">
-      <div class="cats-head in-4">
+      <div class="cats-head rv">
         <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.6 3.6l2 2M10.4 10.4l2 2M3.6 12.4l2-2M10.4 5.6l2-2"/></svg>Explora categorías</span>
-        <h2 class="cats-t">Todo lo que necesitas</h2>
+        <h2 class="cats-t split">Todo lo que necesitas</h2>
         <p class="cats-sub">Soluciones de cuidado esenciales para tu hogar y bienestar.</p>
       </div>
       <div class="car" role="region" aria-roledescription="carrusel" aria-label="Categorías">
         <button class="car-arrow prev" type="button" aria-label="Categoría anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
         <div class="car-track" id="catTrack">
-        <article class="cat tilt in-c" style="--i:1" data-i="0" aria-roledescription="tarjeta" aria-label="1 de 3: Cuidado de tu ropa">
+        <article class="cat tilt rv rv-fan" style="--i:1;--d:0.00s" data-i="0" aria-roledescription="tarjeta" aria-label="1 de 3: Cuidado de tu ropa">
           <img src="media/cat-ropa.webp" alt="Toallas dobladas, camisas colgadas y un canasto de ropa" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
             <p class="cat-eb">01 / Textiles</p>
@@ -390,7 +417,7 @@ section{scroll-margin-top:80px}
             <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
           </div>
         </article>
-        <article class="cat tilt in-c is-on" style="--i:2" data-i="1" aria-roledescription="tarjeta" aria-label="2 de 3: Limpieza de tus espacios">
+        <article class="cat tilt rv rv-fan is-on" style="--i:2;--d:0.09s" data-i="1" aria-roledescription="tarjeta" aria-label="2 de 3: Limpieza de tus espacios">
           <img src="media/cat-espacios.webp" alt="Cocina limpia con lavaplatos blanco y toallas azules" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
             <p class="cat-eb">02 / Hogar y espacios</p>
@@ -399,7 +426,7 @@ section{scroll-margin-top:80px}
             <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
           </div>
         </article>
-        <article class="cat tilt in-c" style="--i:3" data-i="2" aria-roledescription="tarjeta" aria-label="3 de 3: Cuidado personal">
+        <article class="cat tilt rv rv-fan" style="--i:3;--d:0.18s" data-i="2" aria-roledescription="tarjeta" aria-label="3 de 3: Cuidado personal">
           <img src="media/cat-personal.webp" alt="Lavamanos de mármol con toallas blancas y azules" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
             <p class="cat-eb">03 / Bienestar</p>
@@ -425,7 +452,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="intro rv">
       <p class="eyebrow">La empresa</p>
-      <h2 class="h2 h2-wipe">Industria colombiana desde 2002</h2>
+      <h2 class="h2 split">Industria colombiana desde 2002</h2>
       <p class="lead">Desde Chinchiná, Caldas, fabricamos y desarrollamos productos de aseo para el hogar y cuidado personal, con nuestras marcas propias y para otras marcas.</p>
     </div>
     <div class="stats">
@@ -477,7 +504,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Maquila</p>
-      <h2 class="h2 h2-wipe">Fabricamos para tu marca</h2>
+      <h2 class="h2 split">Fabricamos para tu marca</h2>
       <p class="lead">Ponemos nuestras plantas al servicio de otras marcas.</p>
     </div>
     <div class="steps">
@@ -499,7 +526,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Clientes</p>
-      <h2 class="h2 h2-wipe">Confían en nosotros</h2>
+      <h2 class="h2 split">Confían en nosotros</h2>
     </div>
     <div class="cl-grid">
       <div class="wcard cl-feature rv rv-pop tilt">
@@ -524,7 +551,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Marcas</p>
-      <h2 class="h2 h2-wipe">Nuestras marcas propias</h2>
+      <h2 class="h2 split">Nuestras marcas propias</h2>
       <p class="lead">Productos de aseo para el hogar y cuidado personal, hechos por Industrias La Victoria.</p>
     </div>
     <div class="feat rv">
@@ -551,7 +578,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Novedades</p>
-      <h2 class="h2 h2-wipe">Lo último de ILV</h2>
+      <h2 class="h2 split">Lo último de ILV</h2>
     </div>
     <div class="news">
       <article class="post rv rv-pop tilt" style="--d:.04s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
@@ -566,7 +593,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="rv">
       <p class="eyebrow">Trabaja con nosotros</p>
-      <h2 class="h2 h2-wipe">Haz parte de Industrias La Victoria</h2>
+      <h2 class="h2 split">Haz parte de Industrias La Victoria</h2>
       <p class="lead">Resolvemos aquí lo que más nos preguntan.</p>
     </div>
     <div class="acc rv">
@@ -622,7 +649,12 @@ section{scroll-margin-top:80px}
 
   /* Menú del celular */
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
-  function setTop(){ hdr.classList.toggle('top', window.scrollY < 8 && !nav.classList.contains('open')); }
+  var overDark = true;
+  function setTop(){
+    var open = nav.classList.contains('open');
+    hdr.classList.toggle('top', overDark && !open);
+    hdr.classList.toggle('solid', overDark && !open && window.scrollY > 8);
+  }
   burger.addEventListener('click', function(){
     var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); setTop();
   });
@@ -633,6 +665,29 @@ section{scroll-margin-top:80px}
     b.addEventListener('click', function(){
       var it = b.parentNode, o = it.classList.toggle('open'); b.setAttribute('aria-expanded', o);
     });
+  });
+
+  /* Títulos: dividir en palabras para que suban una por una */
+  document.querySelectorAll('.split').forEach(function(h){
+    var words = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', words.join(' '));
+    h.innerHTML = words.map(function(w, i){ return '<span class="w" aria-hidden="true"><span style="--wi:' + i + '">' + w + '</span></span>'; }).join(' ');
+  });
+
+  /* Cifras de La empresa: cuentan al aparecer */
+  document.querySelectorAll('.stats b').forEach(function(b){
+    var txt = b.textContent, m = txt.match(/^(\D*)(\d+)(\D*)$/); if (!m || reduce.matches) return;
+    var pre = m[1], end = +m[2], post = m[3], from = end > 1000 ? end - 22 : 0, done = false;
+    var host = b.parentNode;
+    new MutationObserver(function(){
+      if (done || !host.classList.contains('in')) return; done = true;
+      var t0 = performance.now(), dur = 1400;
+      (function step(now){
+        var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = pre + Math.round(from + (end - from) * e) + post;
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }).observe(host, {attributes:true, attributeFilter:['class']});
   });
 
   /* Revelado al bajar */
@@ -647,7 +702,7 @@ section{scroll-margin-top:80px}
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos');
   var hero = document.getElementById('inicio'), heroCopy = document.getElementById('heroCopy'), heroCats = document.getElementById('heroCats');
-  var ticking = false;
+  var ticking = false, feat = document.querySelector('.feat');
   function onScroll(){
     ticking = false;
     var r = qh.getBoundingClientRect(), vh = window.innerHeight;
@@ -657,19 +712,24 @@ section{scroll-margin-top:80px}
       qh.style.setProperty('--s', (0.965 + 0.035 * p).toFixed(4));
       qh.style.setProperty('--rad', (28 * (1 - p)).toFixed(1) + 'px');
     }
-    setTop();
     /* El inicio se despide: el texto sube y se desvanece antes que las tarjetas */
     if (!reduce.matches){
       var y = Math.max(0, window.scrollY), hh = hero.offsetHeight;
       if (y < hh){
-        var k = y / hh;
+        var k = y / vh;
         heroCopy.style.transform = 'translate3d(0,' + (-y * .35).toFixed(1) + 'px,0)';
         heroCopy.style.opacity = Math.max(0, 1 - k * 1.6).toFixed(3);
         heroCats.style.transform = 'translate3d(0,' + (-y * .12).toFixed(1) + 'px,0)';
       }
     }
     var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('clientes').getBoundingClientRect();
-    hdr.classList.toggle('on-dark', em.bottom > 64 || (cl.top < 64 && cl.bottom > 64));
+    overDark = em.bottom > 64 || (cl.top < 64 && cl.bottom > 64);
+    setTop();
+    /* Marcas: la tarjeta oscura crece mientras entra */
+    if (!reduce.matches && feat){
+      var fr = feat.getBoundingClientRect(), fp = Math.min(1, Math.max(0, (vh - fr.top) / (vh * .7)));
+      feat.style.scale = (0.93 + 0.07 * (1 - Math.pow(1 - fp, 3))).toFixed(4);
+    }
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   window.addEventListener('resize', onScroll);
@@ -758,7 +818,7 @@ section{scroll-margin-top:80px}
       requestAnimationFrame(function(){
         vt = false;
         var k = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
-        hv.style.transform = 'scale(' + (1 + k * .12).toFixed(4) + ')';
+        hv.style.transform = 'scale(' + (1 + k * .06).toFixed(4) + ')';
       });
     }, {passive:true});
     return;
