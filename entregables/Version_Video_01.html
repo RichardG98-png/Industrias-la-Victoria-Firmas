@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Industrias La Victoria S.A.S. | Productos de aseo para el hogar y cuidado personal</title>
+<meta name="description" content="Industria colombiana que fabrica y desarrolla productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2A63; --deep:#071C45; --white:#fff; --light:#EDF1F9; --red:#FF1135;
+  --ink:#071C45; --muted:#55627d; --line:rgba(11,42,99,.10);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r:20px; --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{scroll-margin-top:80px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.lead{color:var(--muted);font-size:1.02rem;max-width:520px;margin-top:14px}
+.ph{display:grid;place-items:center;text-align:center;font-size:.78rem;font-weight:600;color:#7d8aa6;background:repeating-linear-gradient(45deg,rgba(11,42,99,.04) 0 10px,rgba(11,42,99,.07) 10px 20px);border:1px dashed rgba(11,42,99,.22);border-radius:14px}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 6px 18px -6px rgba(255,17,53,.55)}
+.btn-ghost{color:var(--navy)}
+.btn-line{border:1px solid var(--line);background:#fff;color:var(--navy);justify-content:center;width:100%}
+.btn .arr{transition:transform .25s var(--ease)}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-1px)}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn-red:hover{box-shadow:0 10px 24px -8px rgba(255,17,53,.65)}
+}
+.btn:active{transform:scale(.97)}
+
+/* ---------- Encabezado (vidrio esmerilado) ---------- */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(11,42,99,.06);transition:background-color .4s var(--ease)}
+.hdr.on-dark{background:rgba(205,213,228,.78)}
+.hdr{transition:background-color .35s ease,border-color .35s ease,-webkit-backdrop-filter .35s ease,backdrop-filter .35s ease}
+.hdr.top{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1)}
+.hdr .logo{display:grid}
+.hdr .logo{justify-items:start}
+.logo img{grid-area:1/1;max-width:none;transition:opacity .35s ease}
+.lg-white{opacity:0}
+.hdr.top .lg-white{opacity:1}
+.hdr.top .lg-color{opacity:0}
+.nav a{transition:color .35s ease}
+.hdr.top .nav a{color:#fff}
+.burger span,.burger span::before,.burger span::after{transition:background-color .35s ease}
+.hdr.top .burger span,.hdr.top .burger span::before,.hdr.top .burger span::after{background:#fff}
+.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1280px}
+.logo{white-space:nowrap;font-weight:800;color:var(--navy);font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo img{display:block;height:46px;width:auto}
+.logo-foot img{height:46px}
+.nav{display:flex;gap:30px;font-size:.84rem;font-weight:500;color:#33415f}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .25s var(--ease)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--navy)}.hdr.top .nav a:hover{color:#fff}.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
+.burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+@media (max-width:980px){
+  .nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(255,255,255,.97);padding:8px 24px 20px;border-bottom:1px solid var(--line);display:none}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav a::after{display:none}
+  .hdr.top .nav.open a{color:#33415f}
+  .burger{display:flex}
+  .hdr .btn-red{padding:10px 16px;font-size:.8rem}
+  .logo{font-size:.9rem}
+  .logo img{height:34px}
+}
+
+/* ---------- Desenfoque inferior de la pantalla ---------- */
+.blur-bottom{position:fixed;left:0;right:0;bottom:0;height:72px;z-index:40;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent)}
+@media (max-width:760px){.blur-bottom{display:none}}
+
+/* ---------- Inicio (hero) ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:clamp(150px,22vh,210px) 0 72px;background:linear-gradient(180deg,#0B2A63 0%,#071C45 100%);overflow:hidden;color:#fff}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(7,28,69,.85),rgba(7,28,69,0) 72%)}
+.hero .wrap{position:relative;z-index:1;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:.74rem;font-weight:600;color:#EDF1F9}
+.badge i{width:6px;height:6px;border-radius:50%;background:#9fb6e6}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);margin:22px auto 0;max-width:900px;color:#fff}
+.hero h1 .hl{color:#cfdcf7;white-space:nowrap;text-decoration:none}
+.hero p.sub{max-width:660px;margin:24px auto 0;color:#c3cfe6;font-size:clamp(1.12rem,1.55vw,1.32rem);line-height:1.55}
+.hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff}
+
+.cats{margin:52px auto 0;max-width:920px}
+.cats-t{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:800;color:#fff;letter-spacing:-.01em}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;text-align:left}
+.bento .glass{padding:22px}
+.glass{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -14px rgba(0,8,30,.55);border-radius:var(--r);padding:18px;color:var(--ink)}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(11,42,99,.08);color:var(--navy);margin-bottom:12px}
+.ico svg{width:18px;height:18px}
+.glass h3{font-size:.92rem;font-weight:700;letter-spacing:0}
+.glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
+
+/* ---------- La empresa (cifras) ---------- */
+.empresa{position:relative;background:var(--deep);color:#fff;padding:40px 0 140px}
+.empresa .eyebrow{color:#9fb6e6}
+.empresa .lead{color:#a8b5d1}
+.empresa .intro{text-align:center;max-width:720px;margin:0 auto}
+.empresa .intro .lead{margin:14px auto 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
+.stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:#fff;letter-spacing:-.02em}
+.stats span{font-size:.78rem;color:#a8b5d1}
+
+/* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
+.qh{position:relative;color:var(--ink);background:var(--deep);padding:120px 0 200px;--s:.965;--rad:28px}
+.qh-bg{position:absolute;inset:0;background:#fff;border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
+.qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.qh .sticky{position:sticky;top:130px}
+.qh .eyebrow{color:var(--navy)}
+.qh .lead{color:var(--muted)}
+.cards{display:flex;flex-direction:column;gap:14px}
+.dcard{background:var(--light);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.dcard .ico{background:#fff;color:var(--navy)}
+.dcard h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
+.dcard p{font-size:.86rem;color:var(--muted);margin-top:6px}
+
+/* ---------- Telón: sección clara con esquinas redondas que sube sobre la oscura ---------- */
+.curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;background:#D3DDEE}
+
+/* ---------- Maquila (pasos 01-02-03) ---------- */
+.maquila{padding:110px 0 120px}
+.maquila .lead{color:#3f4d6b}
+.steps{margin-top:56px;display:flex;flex-direction:column;gap:18px;max-width:760px}
+.step{display:grid;grid-template-columns:90px 52px 1fr;align-items:center;gap:18px;padding:18px 0}
+.step .n{font-size:2.8rem;font-weight:800;color:rgba(11,42,99,.28);letter-spacing:-.03em}
+.step .ico{margin:0;width:44px;height:44px;border-radius:12px;background:#fff}
+.step h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
+.step p{font-size:.88rem;color:#3f4d6b}
+
+/* ---------- Clientes (fondo gris azulado) ---------- */
+.clientes{background:var(--deep);color:#fff;padding:110px 0}
+.clientes .eyebrow{color:#9fb6e6}
+.clientes .wcard{color:var(--ink)}
+.cl-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:48px}
+.wcard{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 8px 24px -16px rgba(7,28,69,.25)}
+.cl-feature{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.cl-feature p{font-size:1.25rem;font-weight:600;color:var(--deep);line-height:1.4}
+.cl-feature small{color:var(--muted);font-size:.8rem}
+.cl-logos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cl-logos .wcard{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cl-logos .ph{height:64px;border-radius:10px}
+.cl-logos b{font-size:.85rem}
+
+/* ---------- Marcas (tarjeta destacada oscura + tarjetas) ---------- */
+.marcas{background:#fff;padding:120px 0;text-align:center}
+.marcas .lead{margin:14px auto 0}
+.feat{position:relative;margin:56px auto 0;max-width:980px;background:var(--deep);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;text-align:left}
+.feat .tag{position:absolute;top:-12px;left:28px;background:var(--navy);color:#fff;font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.feat h3{font-size:1.9rem}
+.feat p{color:#a8b5d1;font-size:.9rem;margin-top:8px}
+.feat ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;align-content:center;font-size:.92rem}
+.feat li{display:flex;gap:10px;align-items:center}
+.feat li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23cfdcf7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.brand-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:980px;margin:16px auto 0}
+.brand{border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;background:#fff}
+.brand .ph{height:86px;margin-bottom:12px}
+.brand b{font-size:.95rem}
+
+/* ---------- Novedades ---------- */
+.novedades{background:var(--light);padding:110px 0 120px}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.post{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.post .ph{height:170px;border-radius:0;border:0;border-bottom:1px dashed rgba(11,42,99,.22)}
+.post .body{padding:18px}
+.ej{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--light);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.post h3{font-size:1rem;font-weight:700;letter-spacing:0}
+.post p{font-size:.84rem;color:var(--muted);margin-top:6px}
+
+/* ---------- Trabaja con nosotros (acordeón) ---------- */
+.trabaja{padding:110px 0;background:#fff}
+.trabaja .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 0;font-weight:600;font-size:.95rem}
+.acc-item button svg{width:16px;height:16px;flex:none;transition:transform .35s var(--ease)}
+.acc-item.open button svg{transform:rotate(180deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-panel p{padding:0 0 18px;color:var(--muted);font-size:.9rem}
+
+/* ---------- Contacto (tarjeta oscura con brillo) ---------- */
+.contacto{background:var(--light);padding:100px 0 110px}
+.cta{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.cta::before{content:"";position:absolute;width:640px;height:640px;right:-160px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(64,112,204,.55),rgba(64,112,204,0) 65%);pointer-events:none}
+.cta h2{font-size:clamp(1.8rem,3.4vw,2.6rem);position:relative}
+.cta p{color:#a8b5d1;margin-top:12px;position:relative}
+.cta form{position:relative;display:flex;flex-direction:column;gap:10px}
+.cta .row{display:flex;gap:10px}
+.cta input,.cta textarea{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;outline:none;transition:border-color .2s}
+.cta textarea{resize:vertical;min-height:84px}
+.cta input::placeholder,.cta textarea::placeholder{color:#8797b8}
+.cta input:focus,.cta textarea:focus{border-color:rgba(255,255,255,.45)}
+.cta small{color:#8797b8;font-size:.74rem}
+.cta .info{font-size:.84rem;color:#cfdcf7;margin-top:18px;position:relative;display:grid;gap:4px}
+
+/* ---------- Pie de página ---------- */
+.foot{padding:40px 0 30px;border-top:1px solid var(--line)}
+.foot .top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.foot p{font-size:.84rem;color:var(--muted);margin-top:12px;max-width:340px}
+.foot h4{font-size:.82rem;font-weight:700;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
+.foot .bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+
+/* ---------- Revelado al bajar (sube + aparece) ---------- */
+.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+
+/* ---------- Entrada del inicio (una vez, al cargar) ---------- */
+@keyframes rise{from{opacity:0;transform:translate3d(0,26px,0)}}
+@keyframes riseCard{from{opacity:0;transform:translate3d(0,36px,0) scale(.96)}}
+.js .in-1{animation:rise .9s var(--ease) .05s backwards}
+.js .in-2{animation:rise .9s var(--ease) .17s backwards}
+.js .in-3{animation:rise .9s var(--ease) .27s backwards}
+.js .in-4{animation:rise .9s var(--ease) .38s backwards}
+.js .in-c{animation:riseCard .9s var(--ease) calc(.42s + var(--i) * .08s) backwards}
+.hero-copy,.cats{will-change:transform,opacity}
+
+/* ---------- Variantes del revelado al bajar ---------- */
+.js .rv.rv-side{transform:translate3d(48px,0,0)}
+.js .rv.rv-pop{transform:translate3d(0,34px,0) scale(.96)}
+.js .rv.rv-side.in,.js .rv.rv-pop.in{transform:none}
+.rv-step .n{display:inline-block;clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease) calc(var(--d,0s) + .15s)}
+.rv-step .ico{transform:scale(.8) rotate(-12deg);opacity:0;transition:transform .7s var(--ease) calc(var(--d,0s) + .3s),opacity .4s ease calc(var(--d,0s) + .3s)}
+.rv-step.in .n{clip-path:inset(0 0 0 0)}
+.rv-step.in .ico{transform:none;opacity:1}
+.h2-wipe{clip-path:inset(0 0 100% 0);transform:translate3d(0,.35em,0);transition:clip-path .9s var(--ease) .08s,transform .9s var(--ease) .08s}
+.in .h2-wipe,.in.h2-wipe{clip-path:inset(0 0 -10% 0);transform:none}
+
+/* ---------- Tarjetas: se inclinan hacia el cursor y brillan donde está ---------- */
+.bento,.cards,.cl-grid,.cl-logos,.brand-grid,.news{perspective:900px}
+.tilt{position:relative;isolation:isolate;transition:rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
+.js .rv.tilt{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(64,112,204,.14),transparent 70%);
+  box-shadow:inset 0 0 0 1px rgba(64,112,204,.22)}
+.tilt .ico{transition:transform .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .tilt:hover{translate:0 -5px;box-shadow:0 22px 40px -22px rgba(7,28,69,.45)}
+  .glass.tilt:hover{box-shadow:0 26px 46px -20px rgba(0,8,30,.7)}
+  .tilt:hover::after{opacity:1}
+  .tilt:hover .ico{transform:translate3d(0,-3px,0) rotate(-8deg) scale(1.08)}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:860px){
+  .bento{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;gap:12px}
+  .bento .glass{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px 18px}
+  .bento .ico{margin-bottom:0;grid-row:span 2}
+  .cats{margin-top:40px}
+  .hero{padding-top:132px}
+  .stats{grid-template-columns:1fr 1fr;gap:28px}
+  .qh{padding:90px 0 150px}
+  .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
+  .qh .sticky{position:static}
+  .qh .wrap{gap:32px}
+  .cl-grid{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  .news{grid-template-columns:1fr}
+  .cta{padding:32px 22px}
+  .cta .row{flex-direction:column}
+  .foot .top{grid-template-columns:1fr 1fr}
+  .feat{padding:30px 22px}
+  .feat ul{grid-template-columns:1fr}
+  .step{grid-template-columns:56px 44px 1fr;gap:12px}
+  .step .n{font-size:2rem}
+}
+
+/* ---------- Animaciones reducidas: página quieta y completa ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+  .qh{--s:1!important;--rad:0px!important}
+  .js .rv.rv-side,.js .rv.rv-pop{transform:none}
+  .rv-step .n,.h2-wipe{clip-path:none;transform:none}
+  .rv-step .ico{transform:none;opacity:1}
+  .hero-copy,.cats{transform:none!important;opacity:1!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- ENCABEZADO -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Industrias La Victoria, ir al inicio"><img class="lg-color" src="data:image/png;base64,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" alt="Industrias La Victoria S.A.S." width="250" height="76"><img class="lg-white" src="data:image/png;base64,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" alt="" aria-hidden="true" width="250" height="76"></a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#empresa">Nosotros</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#maquila">Materias Primas</a>
+      <a href="#trabaja">Trabaja con nosotros</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:6px">
+      <a href="#contacto" class="btn btn-red">Contacto</a>
+      <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="blur-bottom" aria-hidden="true"></div>
+
+<main>
+<!-- INICIO -->
+<section class="hero" id="inicio">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy" id="heroCopy">
+    <h1 class="in-1">Llegamos a cada hogar con productos de <span class="hl">calidad</span>.</h1>
+    <p class="sub in-2">Creamos soluciones que acompañan tu día a día, brindándote bienestar, confianza y calidad en cada momento.</p>
+    <div class="ctas in-3">
+      <a href="#contacto" class="btn btn-red">Contáctanos <span class="arr">→</span></a>
+    </div>
+    </div>
+
+    <div class="cats" id="heroCats">
+      <h2 class="cats-t in-4">Todo lo que necesitas</h2>
+      <div class="bento">
+        <div class="glass tilt in-c" style="--i:1">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
+          <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones</p>
+        </div>
+        <div class="glass tilt in-c" style="--i:2">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+          <h3>Limpieza de tus espacios</h3><p>Limpieza de la casa</p>
+        </div>
+        <div class="glass tilt in-c" style="--i:3">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
+          <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LA EMPRESA -->
+<section class="empresa" id="empresa">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="eyebrow">La empresa</p>
+      <h2 class="h2 h2-wipe">Industria colombiana desde 2002</h2>
+      <p class="lead">Desde Chinchiná, Caldas, fabricamos y desarrollamos productos de aseo para el hogar y cuidado personal, con nuestras marcas propias y para otras marcas.</p>
+    </div>
+    <div class="stats">
+      <div class="rv" style="--d:.05s"><b>2002</b><span>Año en que empezamos</span></div>
+      <div class="rv" style="--d:.12s"><b>+5</b><span>Plantas</span></div>
+      <div class="rv" style="--d:.19s"><b>5</b><span>Marcas propias</span></div>
+      <div class="rv" style="--d:.26s"><b>3</b><span>Líneas de producto</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ HACEMOS -->
+<section class="qh" id="que-hacemos">
+  <div class="qh-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sticky">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2 class="h2">Todo para el cuidado de tu ropa, tu hogar y tu persona</h2>
+      <p class="lead">Fabricamos y desarrollamos productos de aseo en tres líneas, y también producimos para otras marcas.</p>
+    </div>
+    <div class="cards">
+      <article class="dcard rv rv-side tilt" style="--d:0.00s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
+        <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones.</p>
+      </article>
+      <article class="dcard rv rv-side tilt" style="--d:0.07s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+        <h3>Cuidado de tu hogar</h3><p>Productos para la limpieza de la casa.</p>
+      </article>
+      <article class="dcard rv rv-side tilt" style="--d:0.14s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
+        <h3>Cuidado personal</h3><p>Jabones y cuidado diario.</p>
+      </article>
+      <article class="dcard rv rv-side tilt" style="--d:0.21s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z"/></svg></div>
+        <h3>Marcas propias</h3><p>Victory, Arras, Bow, Rio Ka y SuperMatic.</p>
+      </article>
+      <article class="dcard rv rv-side tilt" style="--d:0.28s">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
+        <h3>Maquila</h3><p>Fabricamos para otras marcas en nuestras plantas de Chinchiná, Caldas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="curtain">
+<!-- MAQUILA -->
+<section class="maquila" id="maquila">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Maquila</p>
+      <h2 class="h2 h2-wipe">Fabricamos para tu marca</h2>
+      <p class="lead">Ponemos nuestras plantas al servicio de otras marcas.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv rv-step" style="--d:0.00s"><span class="n">01</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span>
+        <div><h3>Fórmulas a la medida</h3><p>Desarrollamos la fórmula que tu producto necesita.</p></div></div>
+      <div class="step rv rv-step" style="--d:0.09s"><span class="n">02</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <div><h3>Portafolio listo para tu marca</h3><p>Elige productos de nuestro portafolio para tu marca.</p></div></div>
+      <div class="step rv rv-step" style="--d:0.18s"><span class="n">03</span>
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+        <div><h3>Materias primas a tu necesidad</h3><p>Materias primas según lo que necesites.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="clientes" id="clientes">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Clientes</p>
+      <h2 class="h2 h2-wipe">Confían en nosotros</h2>
+    </div>
+    <div class="cl-grid">
+      <div class="wcard cl-feature rv rv-pop tilt">
+        <div class="ph" style="height:150px">[Foto de productos en tienda]</div>
+        <p>Fabricamos para grandes cadenas de comercio.</p>
+        <small>Tiendas D1 · Éxito · Corporación Favorita · AJE · 3A Hard Discount · Makro</small>
+      </div>
+      <div class="cl-logos">
+        <div class="wcard rv rv-pop tilt" style="--d:.04s"><div class="ph">[Logo Tiendas D1]</div><b>Tiendas D1</b></div>
+        <div class="wcard rv rv-pop tilt" style="--d:.10s"><div class="ph">[Logo Éxito]</div><b>Éxito</b></div>
+        <div class="wcard rv rv-pop tilt" style="--d:.16s"><div class="ph">[Logo Corporación Favorita]</div><b>Corporación Favorita</b></div>
+        <div class="wcard rv rv-pop tilt" style="--d:.22s"><div class="ph">[Logo AJE]</div><b>AJE</b></div>
+        <div class="wcard rv rv-pop tilt" style="--d:.28s"><div class="ph">[Logo 3A Hard Discount]</div><b>3A Hard Discount</b></div>
+        <div class="wcard rv rv-pop tilt" style="--d:.34s"><div class="ph">[Logo Makro]</div><b>Makro</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<section class="marcas" id="marcas">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Marcas</p>
+      <h2 class="h2 h2-wipe">Nuestras marcas propias</h2>
+      <p class="lead">Productos de aseo para el hogar y cuidado personal, hechos por Industrias La Victoria.</p>
+    </div>
+    <div class="feat rv">
+      <span class="tag">Hechas en Chinchiná, Caldas</span>
+      <div>
+        <h3>5 marcas propias</h3>
+        <p>Para el cuidado de tu ropa, tu hogar y tu cuidado personal.</p>
+        <a href="#contacto" class="btn btn-red" style="margin-top:22px">Contáctanos <span class="arr">→</span></a>
+      </div>
+      <ul><li>Victory</li><li>Arras</li><li>Bow</li><li>Rio Ka</li><li>SuperMatic</li></ul>
+    </div>
+    <div class="brand-grid">
+      <div class="brand rv rv-pop tilt" style="--d:.03s"><div class="ph">[Logo Victory]</div><b>Victory</b></div>
+      <div class="brand rv rv-pop tilt" style="--d:.08s"><div class="ph">[Logo Arras]</div><b>Arras</b></div>
+      <div class="brand rv rv-pop tilt" style="--d:.13s"><div class="ph">[Logo Bow]</div><b>Bow</b></div>
+      <div class="brand rv rv-pop tilt" style="--d:.18s"><div class="ph">[Logo Rio Ka]</div><b>Rio Ka</b></div>
+      <div class="brand rv rv-pop tilt" style="--d:.23s"><div class="ph">[Logo SuperMatic]</div><b>SuperMatic</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOVEDADES -->
+<section class="novedades" id="novedades">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Novedades</p>
+      <h2 class="h2 h2-wipe">Lo último de ILV</h2>
+    </div>
+    <div class="news">
+      <article class="post rv rv-pop tilt" style="--d:.04s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+      <article class="post rv rv-pop tilt" style="--d:.12s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+      <article class="post rv rv-pop tilt" style="--d:.20s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- TRABAJA CON NOSOTROS -->
+<section class="trabaja" id="trabaja">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Trabaja con nosotros</p>
+      <h2 class="h2 h2-wipe">Haz parte de Industrias La Victoria</h2>
+      <p class="lead">Resolvemos aquí lo que más nos preguntan.</p>
+    </div>
+    <div class="acc rv">
+      <div class="acc-item"><button aria-expanded="false">¿Cómo envío mi hoja de vida?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>Escríbenos a [correo de talento humano] con tu hoja de vida.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">¿Dónde están las plantas?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>En Chinchiná, Caldas, Colombia. Tenemos más de 5 plantas.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">¿Fabrican para mi marca?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>Sí. Con nuestra maquila ofrecemos fórmulas a la medida, un portafolio listo para tu marca y materias primas a tu necesidad.</p></div></div></div>
+      <div class="acc-item"><button aria-expanded="false">¿Puedo comprar en esta página?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>No. Esta página es un catálogo. Para más información, escríbenos en Contacto.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2>Hablemos de tu próximo producto</h2>
+        <p>Escríbenos para conocer nuestras marcas o fabricar para la tuya.</p>
+        <div class="info"><span>Chinchiná, Caldas, Colombia</span><span>[Teléfono]</span><span>[Correo]</span></div>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('small').textContent='[Pendiente: conectar el envío del formulario]'">
+        <div class="row"><input type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required><input type="email" name="correo" placeholder="Tu correo" aria-label="Tu correo" required></div>
+        <textarea name="mensaje" placeholder="Cuéntanos qué necesitas" aria-label="Mensaje"></textarea>
+        <div><button type="submit" class="btn btn-red">Contáctanos <span class="arr">→</span></button></div>
+        <small aria-live="polite">Te responderemos lo antes posible.</small>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a href="#inicio" class="logo logo-foot" aria-label="Industrias La Victoria, ir al inicio"><img src="data:image/png;base64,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" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
+        <p>Productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas, Colombia.</p>
+      </div>
+      <div><h4>Empresa</h4><ul><li><a href="#empresa">Nosotros</a></li><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#trabaja">Trabaja con nosotros</a></li></ul></div>
+      <div><h4>Productos</h4><ul><li><a href="#marcas">Marcas</a></li><li><a href="#maquila">Materias Primas</a></li><li><a href="#clientes">Clientes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="#contacto">Escríbenos</a></li><li>[Teléfono]</li><li>[Redes sociales]</li></ul></div>
+    </div>
+    <div class="bottom">© <span id="yr"></span> Industrias La Victoria S.A.S. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hdr = document.getElementById('hdr');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Menú del celular */
+  var burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  function setTop(){ hdr.classList.toggle('top', window.scrollY < 8 && !nav.classList.contains('open')); }
+  burger.addEventListener('click', function(){
+    var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); setTop();
+  });
+  nav.addEventListener('click', function(e){ if(e.target.tagName==='A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); setTop(); } });
+
+  /* Acordeón */
+  document.querySelectorAll('.acc-item button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var it = b.parentNode, o = it.classList.toggle('open'); b.setAttribute('aria-expanded', o);
+    });
+  });
+
+  /* Revelado al bajar */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce.matches){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('in'); });
+
+  /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
+  var qh = document.getElementById('que-hacemos');
+  var hero = document.getElementById('inicio'), heroCopy = document.getElementById('heroCopy'), heroCats = document.getElementById('heroCats');
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var r = qh.getBoundingClientRect(), vh = window.innerHeight;
+    if (!reduce.matches){
+      var p = Math.min(1, Math.max(0, 1 - (r.top - 64) / (vh * .75)));
+      p = 1 - Math.pow(1 - p, 2);
+      qh.style.setProperty('--s', (0.965 + 0.035 * p).toFixed(4));
+      qh.style.setProperty('--rad', (28 * (1 - p)).toFixed(1) + 'px');
+    }
+    setTop();
+    /* El inicio se despide: el texto sube y se desvanece antes que las tarjetas */
+    if (!reduce.matches){
+      var y = Math.max(0, window.scrollY), hh = hero.offsetHeight;
+      if (y < hh){
+        var k = y / hh;
+        heroCopy.style.transform = 'translate3d(0,' + (-y * .35).toFixed(1) + 'px,0)';
+        heroCopy.style.opacity = Math.max(0, 1 - k * 1.6).toFixed(3);
+        heroCats.style.transform = 'translate3d(0,' + (-y * .12).toFixed(1) + 'px,0)';
+      }
+    }
+    var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('clientes').getBoundingClientRect();
+    hdr.classList.toggle('on-dark', em.bottom > 64 || (cl.top < 64 && cl.bottom > 64));
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Tarjetas: inclinación hacia el cursor y brillo (solo con mouse) */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll('.tilt').forEach(function(el){
+    var raf = 0, px = 0, py = 0;
+    function apply(){
+      raf = 0;
+      var r = el.getBoundingClientRect(); if (!r.width) return;
+      var x = (px - r.left) / r.width, yy = (py - r.top) / r.height;
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (yy * 100).toFixed(1) + '%');
+      if (!reduce.matches){
+        var dx = x - .5, dy = yy - .5, ang = Math.min(1, Math.hypot(dx, dy) * 2) * 6;
+        el.style.rotate = ang < .05 ? '' : (-dy).toFixed(3) + ' ' + dx.toFixed(3) + ' 0 ' + ang.toFixed(2) + 'deg';
+      }
+    }
+    el.addEventListener('pointermove', function(e){
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(apply);
+    });
+    el.addEventListener('pointerleave', function(){
+      if (raf){ cancelAnimationFrame(raf); raf = 0; }
+      el.style.rotate = '';
+    });
+  });
+
+  /* Fondo del inicio: ola de puntos (semitono) en movimiento */
+  var cv = document.getElementById('dots'), ctx = cv.getContext('2d');
+  var W, H, dpr, cols, rows, running = false, visible = true, t0 = performance.now();
+  function size(){
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var small = W < 700;
+    cols = small ? 26 : 46; rows = small ? 24 : 30;
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var f = H * .55, horizon = H * .02;
+    for (var pass = 0; pass < 2; pass++){
+      ctx.beginPath();
+      ctx.fillStyle = pass ? 'rgba(159,182,230,.42)' : 'rgba(159,182,230,.22)';
+      for (var j = 0; j < rows; j++){
+        var v = j / (rows - 1);               // 0 lejos, 1 cerca
+        if ((v > .5) !== !!pass) continue;   // capa lejana más tenue
+        var d = 2.4 - v * 1.85;               // profundidad
+        for (var i = 0; i < cols; i++){
+          var u = i / (cols - 1) * 2 - 1;
+          var h = .42 * Math.sin(u * 2.6 + t * .55 + v * 2.2) + .3 * Math.cos(v * 4.2 - t * .45 + u * 1.3);
+          var x = W / 2 + u * W * 1.05 / d;
+          var y = horizon + (1.15 - h * .9) * f / d;
+          if (x < -20 || x > W + 20 || y > H + 20) continue;
+          var rad = Math.max(.5, (1.6 + h * 1.9) * (W < 700 ? 2.6 : 4.2) / d);
+          ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, 6.2832);
+        }
+      }
+      ctx.fill();
+    }
+  }
+  function loop(now){
+    if (!running) return;
+    draw((now - t0) / 1000);
+    requestAnimationFrame(loop);
+  }
+  function start(){ if (running || reduce.matches || !visible || document.hidden) return; running = true; requestAnimationFrame(loop); }
+  function stop(){ running = false; }
+  size(); draw(0);
+  window.addEventListener('resize', function(){ size(); draw((performance.now() - t0) / 1000); });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(cv);
+  }
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  reduce.addEventListener && reduce.addEventListener('change', function(){ reduce.matches ? stop() : start(); });
+  start();
+})();
+</script>
+</body>
+</html>
