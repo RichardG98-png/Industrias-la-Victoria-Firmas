@@ -86,7 +86,7 @@ section{scroll-margin-top:80px}
 @media (max-width:760px){.blur-bottom{display:none}}
 
 /* ---------- Inicio (hero) ---------- */
-.hero{position:relative;padding:0 0 90px;background:var(--deep);overflow:hidden;color:#fff}
+.hero{position:relative;padding:0 0 30px;background:var(--deep);overflow:hidden;color:#fff}
 /* Video en su tamaño justo (sin estirarse), centrado y fundido con el azul alrededor */
 .hero-stage{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:0;pointer-events:none;overflow:hidden}
 .hero-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 48% at 50% 46%,rgba(52,110,214,.38),rgba(52,110,214,.12) 55%,transparent 78%)}
@@ -111,11 +111,13 @@ section{scroll-margin-top:80px}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
 .hero .btn-ghost{color:#fff}
 
-.cats{margin:72px auto 0;max-width:1160px}
+.cats{position:relative;isolation:isolate;margin:0 auto;padding-top:8px;max-width:1160px}
+.cats>*:not(.bubbles){position:relative;z-index:1}
+.bubbles{position:absolute;left:50%;top:-140px;bottom:-110px;width:100vw;translate:-50% 0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 .cats-head{display:flex;flex-direction:column;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(159,182,230,.35);background:rgba(11,42,99,.55);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfdcf7}
 .chip svg{width:13px;height:13px}
-.cats-t{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin-top:14px}
+.cats-t{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.02em}
 .cats-sub{color:#a8b5d1;font-size:.95rem;margin-top:8px}
 
 /* Carrusel de categorías */
@@ -125,9 +127,9 @@ section{scroll-margin-top:80px}
 .cat{position:relative;height:clamp(300px,25vw,340px);border-radius:18px;overflow:hidden;scroll-snap-align:center;text-align:left;color:#fff;background:#0d2554;
   box-shadow:0 0 0 1px rgba(159,182,230,.16),0 18px 40px -22px rgba(0,8,30,.8)}
 .cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.cat-body{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;background:linear-gradient(180deg,rgba(9,26,62,.42),rgba(9,26,62,.72));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.08)}
+.cat-body{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 18px;background:linear-gradient(180deg,rgba(9,26,62,.42),rgba(9,26,62,.72));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.08)}
 .cat-eb{font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b9c7e3}
-.cat h3{font-size:1.18rem;font-weight:700;letter-spacing:-.01em;margin-top:3px}
+.cat h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em}
 .cat-sub{font-size:.8rem;color:#c3cfe6;margin-top:2px}
 .cat-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);transition:background-color .3s ease,color .3s ease,border-color .3s ease}
 .cat-btn .arr{transition:transform .25s var(--ease)}
@@ -138,17 +140,16 @@ section{scroll-margin-top:80px}
 .car-arrow{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#cfdcf7;border:1px solid rgba(159,182,230,.3);background:rgba(11,42,99,.6);transition:background-color .25s ease,border-color .25s ease,opacity .25s ease}
 .car-arrow svg{width:16px;height:16px}
 .car-arrow:disabled{opacity:.35;cursor:default}
-.car-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}
-.car-dots button{font-size:.78rem;font-weight:600;color:#8797b8;padding:3px 7px;border-radius:6px;border:1px solid transparent;transition:color .3s ease,border-color .3s ease}
-.car-dots button[aria-current="true"]{color:#fff;border-color:rgba(160,206,255,.8)}
-.car-dots i{display:block;height:1px;width:38px;background:rgba(159,182,230,.3);transition:width .4s var(--ease),background-color .4s ease}
-.car-dots i.on{width:56px;background:rgba(160,206,255,.75)}
+.car-dots{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:20px}
+.car-dots button{width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.car-dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(159,182,230,.38);transition:background-color .3s ease,transform .35s var(--ease),box-shadow .3s ease}
+.car-dots button[aria-current="true"]::before{background:#fff;transform:scale(1.35);box-shadow:0 0 10px rgba(160,206,255,.8)}
 @media (hover:hover) and (pointer:fine){
   .car-arrow:not(:disabled):hover{background:rgba(64,112,204,.45);border-color:rgba(160,206,255,.6)}
   .cat:hover img{transform:scale(1.05)}
   .cat-btn:hover .arr{transform:translateX(3px)}
   .cat:not(.is-on) .cat-btn:hover{background:rgba(255,255,255,.16)}
-  .car-dots button:hover{color:#fff}
+  .car-dots button:not([aria-current="true"]):hover::before{background:rgba(207,220,247,.8)}
 }
 .glass{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -14px rgba(0,8,30,.55);border-radius:var(--r);padding:18px;color:var(--ink)}
 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(11,42,99,.08);color:var(--navy);margin-bottom:12px}
@@ -157,11 +158,14 @@ section{scroll-margin-top:80px}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
 /* ---------- La empresa (cifras) ---------- */
-.empresa{position:relative;background:var(--deep);color:#fff;padding:40px 0 140px}
-.empresa .eyebrow{color:#9fb6e6}
-.empresa .lead{color:#a8b5d1}
-.empresa .intro{text-align:center;max-width:720px;margin:0 auto}
-.empresa .intro .lead{margin:14px auto 0}
+.empresa{position:relative;background:var(--deep);color:#fff;padding:clamp(140px,20vh,200px) 0 clamp(170px,24vh,240px);overflow:hidden}
+.empresa::before{content:"";position:absolute;left:50%;top:44%;width:min(1200px,130vw);height:620px;translate:-50% -50%;pointer-events:none;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(31,72,160,.55),rgba(17,45,110,.25) 50%,transparent 75%)}
+.empresa .wrap{position:relative}
+.empresa .eyebrow{color:#9fb6e6;letter-spacing:.14em}
+.empresa .h2{font-size:clamp(2rem,4vw,3.1rem)}
+.empresa .lead{color:#c3cfe6;font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;max-width:720px}
+.empresa .intro{text-align:center;max-width:780px;margin:0 auto}
+.empresa .intro .lead{margin:20px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
 .stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:#fff;letter-spacing:-.02em}
 .stats span{font-size:.78rem;color:#a8b5d1}
@@ -320,10 +324,10 @@ section{scroll-margin-top:80px}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .cats{margin-top:96px}
+  .cats{padding-top:48px}
   .car-track{grid-auto-columns:82%;gap:12px;margin:-30px -24px;padding:30px 24px;scroll-padding:0 24px}
   .car-arrow{display:none}
-  .cat{height:340px}
+  .cat{height:300px}
   .hero-copy{padding-bottom:12vh}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
@@ -400,10 +404,10 @@ section{scroll-margin-top:80px}
     </div>
 
     <div class="cats" id="heroCats">
+      <canvas class="bubbles" id="bubbles" aria-hidden="true"></canvas>
       <div class="cats-head rv">
-        <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.6 3.6l2 2M10.4 10.4l2 2M3.6 12.4l2-2M10.4 5.6l2-2"/></svg>Explora categorías</span>
         <h2 class="cats-t split">Todo lo que necesitas</h2>
-        <p class="cats-sub">Soluciones de cuidado esenciales para tu hogar y bienestar.</p>
+        <p class="cats-sub">Soluciones de cuidado esenciales para tu hogar y bienestar</p>
       </div>
       <div class="car" role="region" aria-roledescription="carrusel" aria-label="Categorías">
         <button class="car-arrow prev" type="button" aria-label="Categoría anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
@@ -411,37 +415,28 @@ section{scroll-margin-top:80px}
         <article class="cat tilt rv rv-fan" style="--i:1;--d:0.00s" data-i="0" aria-roledescription="tarjeta" aria-label="1 de 3: Cuidado de tu ropa">
           <img src="media/cat-ropa.webp" alt="Toallas dobladas, camisas colgadas y un canasto de ropa" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
-            <p class="cat-eb">01 / Textiles</p>
             <h3>Cuidado de tu ropa</h3>
-            <p class="cat-sub">Detergentes y jabones</p>
-            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
           </div>
         </article>
         <article class="cat tilt rv rv-fan is-on" style="--i:2;--d:0.09s" data-i="1" aria-roledescription="tarjeta" aria-label="2 de 3: Limpieza de tus espacios">
           <img src="media/cat-espacios.webp" alt="Cocina limpia con lavaplatos blanco y toallas azules" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
-            <p class="cat-eb">02 / Hogar y espacios</p>
             <h3>Limpieza de tus espacios</h3>
-            <p class="cat-sub">Limpieza de la casa</p>
-            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
           </div>
         </article>
         <article class="cat tilt rv rv-fan" style="--i:3;--d:0.18s" data-i="2" aria-roledescription="tarjeta" aria-label="3 de 3: Cuidado personal">
           <img src="media/cat-personal.webp" alt="Lavamanos de mármol con toallas blancas y azules" width="1152" height="864" loading="lazy" decoding="async">
           <div class="cat-body">
-            <p class="cat-eb">03 / Bienestar</p>
             <h3>Cuidado personal</h3>
-            <p class="cat-sub">Jabones y cuidado diario</p>
-            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
           </div>
         </article>
         </div>
         <button class="car-arrow next" type="button" aria-label="Categoría siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
       </div>
       <div class="car-dots" id="catDots">
-        <button type="button" aria-label="Ir a la categoría 1">01</button><i></i>
-        <button type="button" aria-label="Ir a la categoría 2" aria-current="true">02</button><i></i>
-        <button type="button" aria-label="Ir a la categoría 3">03</button>
+        <button type="button" aria-label="Ir a la categoría 1"></button>
+        <button type="button" aria-label="Ir a la categoría 2" aria-current="true"></button>
+        <button type="button" aria-label="Ir a la categoría 3"></button>
       </div>
     </div>
   </div>
@@ -452,14 +447,8 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="intro rv">
       <p class="eyebrow">La empresa</p>
-      <h2 class="h2 split">Industria colombiana desde 2002</h2>
-      <p class="lead">Desde Chinchiná, Caldas, fabricamos y desarrollamos productos de aseo para el hogar y cuidado personal, con nuestras marcas propias y para otras marcas.</p>
-    </div>
-    <div class="stats">
-      <div class="rv" style="--d:.05s"><b>2002</b><span>Año en que empezamos</span></div>
-      <div class="rv" style="--d:.12s"><b>+5</b><span>Plantas</span></div>
-      <div class="rv" style="--d:.19s"><b>5</b><span>Marcas propias</span></div>
-      <div class="rv" style="--d:.26s"><b>3</b><span>Líneas de producto</span></div>
+      <h2 class="h2 split">Somos Industrias la Victoria</h2>
+      <p class="lead">Ofrecemos servicios de maquila y marcas propias en Colombia, la región Andina y Centroamérica, con un amplio portafolio de productos para el aseo del hogar y el cuidado de la ropa.</p>
     </div>
   </div>
 </section>
@@ -739,14 +728,13 @@ section{scroll-margin-top:80px}
   (function(){
     var track = document.getElementById('catTrack'); if (!track) return;
     var cards = [].slice.call(track.querySelectorAll('.cat')), dots = [].slice.call(document.querySelectorAll('#catDots button')),
-        lines = [].slice.call(document.querySelectorAll('#catDots i')), prev = document.querySelector('.car-arrow.prev'), next = document.querySelector('.car-arrow.next');
+        prev = document.querySelector('.car-arrow.prev'), next = document.querySelector('.car-arrow.next');
     var cur = 1;
     function scrolls(){ return track.scrollWidth > track.clientWidth + 2; }
     function show(i){
       cur = Math.max(0, Math.min(cards.length - 1, i));
       cards.forEach(function(c, k){ c.classList.toggle('is-on', k === cur); });
       dots.forEach(function(d, k){ if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-      lines.forEach(function(l, k){ l.classList.toggle('on', k === cur - 1); });
       prev.disabled = cur === 0; next.disabled = cur === cards.length - 1;
     }
     function go(i){
@@ -772,6 +760,52 @@ section{scroll-margin-top:80px}
     }, {passive:true});
     show(1);
     if (scrolls()) track.scrollLeft = cards[1].offsetLeft - (track.clientWidth - cards[1].offsetWidth) / 2;
+  })();
+
+  /* Burbujas que suben detrás de «Todo lo que necesitas» */
+  (function(){
+    var c = document.getElementById('bubbles'); if (!c) return;
+    var g = c.getContext('2d'), W = 0, H = 0, dpr = 1, list = [], on = false, vis = false, last = 0;
+    function mk(randY){
+      var r = 2.5 + Math.pow(Math.random(), 1.8) * 26;
+      return {x: Math.random() * W, y: randY ? Math.random() * H : H + r + Math.random() * 60, r: r,
+              v: 12 + Math.random() * 26 + r * .6, a: Math.random() * 6.28, w: .4 + Math.random() * .9, o: .45 + Math.random() * .5};
+    }
+    function size(){
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = c.clientWidth; H = c.clientHeight; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(60, W / 24)); list = []; for (var i = 0; i < n; i++) list.push(mk(true));
+    }
+    function bubble(b){
+      var x = b.x + Math.sin(b.a) * 8 * b.w, y = b.y, r = b.r;
+      var grd = g.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r);
+      grd.addColorStop(0, 'rgba(255,255,255,' + (b.o * .5) + ')');
+      grd.addColorStop(.55, 'rgba(160,206,255,' + (b.o * .12) + ')');
+      grd.addColorStop(1, 'rgba(160,206,255,' + (b.o * .32) + ')');
+      g.fillStyle = grd; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      g.strokeStyle = 'rgba(200,225,255,' + (b.o * .55) + ')'; g.lineWidth = Math.max(.6, r * .06); g.stroke();
+      if (r > 6){ g.fillStyle = 'rgba(255,255,255,' + (b.o * .9) + ')'; g.beginPath(); g.arc(x - r * .38, y - r * .4, r * .16, 0, 6.2832); g.fill(); }
+    }
+    function frame(t){
+      if (!on) return;
+      var dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      g.clearRect(0, 0, W, H);
+      for (var i = 0; i < list.length; i++){
+        var b = list[i]; b.y -= b.v * dt; b.a += b.w * dt * 1.6;
+        if (b.y < -b.r - 10) list[i] = b = mk(false);
+        bubble(b);
+      }
+      requestAnimationFrame(frame);
+    }
+    function start(){ if (on || !vis || document.hidden || reduce.matches) return; on = true; last = 0; requestAnimationFrame(frame); }
+    function stop(){ on = false; }
+    function still(){ g.clearRect(0, 0, W, H); list.forEach(bubble); }
+    size(); still();
+    window.addEventListener('resize', function(){ size(); if (!on) still(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; vis ? start() : stop(); }).observe(c);
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    reduce.addEventListener && reduce.addEventListener('change', function(){ reduce.matches ? (stop(), still()) : start(); });
   })();
 
   /* Tarjetas: inclinación hacia el cursor y brillo (solo con mouse) */
