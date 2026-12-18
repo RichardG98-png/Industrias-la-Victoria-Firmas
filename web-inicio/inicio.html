@@ -27,7 +27,7 @@ h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance
 p{text-wrap:pretty}
 ::selection{background:var(--navy);color:#fff}
 :focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:8px}
-.qh :focus-visible,.cta :focus-visible{outline-color:#cfdcf7}
+.cta :focus-visible,.hero :focus-visible{outline-color:#cfdcf7}
 a,button{touch-action:manipulation}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 section{scroll-margin-top:80px}
@@ -200,28 +200,53 @@ section{scroll-margin-top:80px}
 .stat p{margin-top:14px;font-size:.98rem;font-weight:600;color:#fff}
 
 /* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
-.qh{position:relative;color:#fff;padding:120px 0 200px;--s:.965;--rad:28px;background:var(--deep)}
-.qh-bg{position:absolute;inset:0;background:linear-gradient(180deg,#17366f 0,var(--deep) 90px,#051534 100%);border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
-.qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.qh .sticky{position:sticky;top:130px}
-.qh .eyebrow{color:#9fb6e6}
-.qh .lead{color:#a8b5d1}
-.cards{display:flex;flex-direction:column;gap:14px}
-.pcard{display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);min-height:190px}
-.pcard figure{margin:0;position:relative;overflow:hidden}
-.pcard figure img,.pcard figure .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qh{position:relative;z-index:3;background:#fff;color:var(--ink);padding:120px 0 150px;margin-top:-140px;
+  /* sube sobre el azul con borde ovalado que se va aplanando */
+  border-radius:50% 50% 0 0 / var(--er,min(150px,22vw)) var(--er,min(150px,22vw)) 0 0;
+  transform:translate3d(0,var(--ey,0px),0);will-change:transform}
+.qh-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:34px}
+.qh-head .lead{max-width:520px}
+.pcard{display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 40px -28px rgba(7,28,69,.35);color:var(--deep)}
+.pcard figure{margin:0;position:relative;overflow:hidden;aspect-ratio:16/10}
+.pcard figure img,.pcard figure .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;border:0}
+.pcard .pbody{padding:24px 26px 28px}
+.pcard .pn{font-size:.75rem;font-weight:700;letter-spacing:.16em;color:var(--navy);opacity:.6}
+.pcard h3{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin-top:8px}
+.pcard p{font-size:.95rem;color:var(--muted);margin-top:8px}
+.pcard.lift::after{background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(11,42,99,.06),transparent 70%)}
+@media (hover:hover) and (pointer:fine){.pcard.lift{transition:border-color 250ms ease,box-shadow 300ms ease}.pcard.lift:hover{border-color:rgba(11,42,99,.18);box-shadow:0 24px 46px -26px rgba(7,28,69,.45)}}
 .ph-dark{border-radius:0;border:0;border-right:1px dashed rgba(255,255,255,.2);color:#9fb0d0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,rgba(255,255,255,.06) 10px 20px);padding:16px}
-.pcard .pbody{padding:26px;display:flex;flex-direction:column;justify-content:center}
-.pcard .pn{font-size:.75rem;font-weight:700;letter-spacing:.16em;color:#9fb6e6}
-.pcard h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-top:8px}
-.pcard p{font-size:.9rem;color:#a8b5d1;margin-top:8px}
-.pcard.lift::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(159,182,230,.14),transparent 70%)}
-@media (hover:hover) and (pointer:fine){.pcard.lift{transition:border-color 250ms ease}.pcard.lift:hover{border-color:rgba(255,255,255,.18)}}
-@media (max-width:560px){.pcard{grid-template-columns:1fr}.pcard figure{aspect-ratio:16/9}.ph-dark{border-right:0;border-bottom:1px dashed rgba(255,255,255,.2)}}
 .dcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:26px}
 .dcard .ico{background:rgba(255,255,255,.08);color:#cfdcf7}
 .dcard h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
 .dcard p{font-size:.86rem;color:#a8b5d1;margin-top:6px}
+
+/* ---------- Carrusel: se desliza con el dedo, la rueda, arrastrando con el mouse o con las flechas ---------- */
+.carousel{position:relative}
+.car-track{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:10px 4px 30px;margin-inline:-4px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.car-track::-webkit-scrollbar{display:none}
+.car-track > *{flex:0 0 var(--cw,320px);scroll-snap-align:start;scroll-margin-left:4px}
+@media (hover:hover) and (pointer:fine){.car-track{cursor:grab}}
+.car-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.car-track.dragging > *{pointer-events:none}
+.car-nav{display:flex;align-items:center;gap:14px}
+.car-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(11,42,99,.2);background:#fff;color:var(--navy);font-size:1.05rem;cursor:pointer;transition:opacity 200ms ease,transform 160ms var(--ease-out),background-color 200ms ease}
+.car-btn:active{transform:scale(.94)}
+.car-btn:disabled{opacity:.35;cursor:default}
+@media (hover:hover) and (pointer:fine){.car-btn:not(:disabled):hover{background:var(--navy);color:#fff}}
+.car-bar{position:relative;width:110px;height:3px;border-radius:3px;background:rgba(11,42,99,.14);overflow:hidden}
+.car-bar i{position:absolute;left:0;top:0;height:100%;width:var(--tw,50%);border-radius:3px;background:var(--navy);transform:translateX(var(--tx,0%));transition:transform 120ms linear}
+.carousel.no-scroll .car-nav{visibility:hidden}
+/* sobre el video (inicio) */
+.car-nav.on-dark-bg{justify-content:center;margin-top:2px}
+.on-dark-bg .car-btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (hover:hover) and (pointer:fine){.on-dark-bg .car-btn:not(:disabled):hover{background:#fff;color:var(--navy)}}
+.on-dark-bg .car-bar{background:rgba(255,255,255,.22)}
+.on-dark-bg .car-bar i{background:#fff}
+.bento.car-track{display:flex;max-width:none;margin:14px 0 0;--cw:calc((100% - 36px) / 3.25)}
+.qh .car-track{--cw:calc((100% - 36px) / 2.3)}
 
 /* ---------- Telón: sección clara con esquinas redondas que sube sobre la oscura ---------- */
 .curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;background:#fff}
@@ -362,7 +387,7 @@ section{scroll-margin-top:80px}
   .bcard.big{grid-row:auto;min-height:280px}
   .bcard .txt{padding:22px}
   /* en celular, dos fichas por fila con la foto arriba */
-  .bento-6{grid-template-columns:1fr 1fr;gap:12px}
+  .bento.car-track{--cw:58%;gap:12px}
   .bento-6 .bcard{flex-direction:column;align-items:stretch;min-height:0}
   .bento-6 .bcard img,.bento-6 .bcard .ph-img{position:relative;width:100%;height:110px;-webkit-mask-image:none;mask-image:none;border-left:0;border-bottom:1px dashed rgba(11,42,99,.22);order:-1}
   .bento-6 .bcard .txt{max-width:none;padding:14px 16px 16px}
@@ -374,10 +399,10 @@ section{scroll-margin-top:80px}
   .stat + .stat::before{left:15%;right:15%;top:0;bottom:auto;width:auto;height:1.5px;background:linear-gradient(90deg,rgba(90,150,255,0),#5a96ff 30%,#8db8ff 50%,#5a96ff 70%,rgba(90,150,255,0))}
   .js .stat + .stat::before{transform:scaleX(0)}
   .js .stat.in + .stat::before,.js .stat + .stat.in::before{transform:scaleX(1)}
-  .qh{padding:90px 0 150px}
-  .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
-  .qh .sticky{position:static}
-  .qh .wrap{gap:32px}
+  .qh{padding:90px 0 110px;margin-top:-110px}
+  .trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
+  .qh-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:18px}
+  .qh .car-track{--cw:84%}
   .cl-grid{grid-template-columns:1fr}
   .brand-grid{grid-template-columns:repeat(2,1fr)}
   .news{grid-template-columns:1fr}
@@ -400,7 +425,7 @@ section{scroll-margin-top:80px}
   .js .in-hero{animation:fadeIn 400ms ease both!important}
   .js .hero h1 .hl::after,.nav.open{animation:none!important}
   .tilt,.lift .ico,.lift .ph{transform:none!important}
-  .qh{--s:1!important;--rad:0px!important}
+  .qh{transform:none!important}
   .hero-inner{transform:none!important;opacity:1!important}
 }
 </style>
@@ -448,7 +473,8 @@ section{scroll-margin-top:80px}
 
     <!-- Fotos provisionales: reemplazar por fotos reales en media/ -->
     <p class="hero-kicker rv" style="--y:16px">Somos expertos en</p>
-    <div class="bento bento-6">
+    <div class="carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Somos expertos en">
+    <div class="bento bento-6 car-track">
       <a href="#marcas" class="bcard lift tilt rv" style="--d:60ms;--y:48px">
         <div class="txt"><h3>Detergentes</h3><span class="go" aria-hidden="true">→</span></div>
         <img src="media/ropa.jpg" alt="Detergente en polvo Victory" loading="eager">
@@ -473,6 +499,12 @@ section{scroll-margin-top:80px}
         <div class="txt"><h3>Conoce más</h3><p>Mira todas nuestras marcas</p><span class="go" aria-hidden="true">→</span></div>
       </a>
     </div>
+      <div class="car-nav on-dark-bg">
+        <button type="button" class="car-btn" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="car-bar" aria-hidden="true"><i></i></div>
+        <button type="button" class="car-btn" data-dir="1" aria-label="Siguiente">→</button>
+      </div>
+    </div>
   </div>
   <div class="hero-dive-space" aria-hidden="true"></div>
 </section>
@@ -494,24 +526,30 @@ section{scroll-margin-top:80px}
 
 <!-- QUÉ HACEMOS -->
 <section class="qh" id="que-hacemos">
-  <div class="qh-bg" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="sticky">
-      <p class="eyebrow">¿Qué hacemos?</p>
-      <h2 class="h2">Tres pilares sostienen nuestro trabajo</h2>
-      <p class="lead">Fabricamos, desarrollamos para otras marcas y cuidamos la calidad en cada proceso.</p>
+  <div class="wrap carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Tres pilares">
+    <div class="qh-head">
+      <div class="rv">
+        <p class="eyebrow">¿Qué hacemos?</p>
+        <h2 class="h2">Tres pilares sostienen nuestro trabajo</h2>
+        <p class="lead">Fabricamos, desarrollamos para otras marcas y cuidamos la calidad en cada proceso.</p>
+      </div>
+      <div class="car-nav rv">
+        <button type="button" class="car-btn" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="car-bar" aria-hidden="true"><i></i></div>
+        <button type="button" class="car-btn" data-dir="1" aria-label="Siguiente">→</button>
+      </div>
     </div>
-    <div class="cards">
-      <article class="pcard rv lift">
+    <div class="cards car-track">
+      <article class="pcard rv lift tilt">
         <figure><img src="media/planta.jpg" alt="Línea de producción de Industrias La Victoria" loading="lazy"></figure>
         <div class="pbody"><span class="pn">01</span><h3>Fabricación de productos</h3><p>Desarrollo y fabricación de productos de aseo y cuidado personal.</p></div>
       </article>
-      <article class="pcard rv lift">
+      <article class="pcard rv lift tilt">
         <figure><img src="media/maquila.jpg" alt="Envases en la línea de llenado" loading="lazy"></figure>
         <div class="pbody"><span class="pn">02</span><h3>Maquila y marcas propias</h3><p>Desarrollo y fabricación de productos para otras marcas.</p></div>
       </article>
-      <article class="pcard rv lift">
-        <figure><div class="ph ph-dark">[Foto real: laboratorio o control de calidad]</div></figure>
+      <article class="pcard rv lift tilt">
+        <figure><div class="ph">[Foto real: laboratorio o control de calidad]</div></figure>
         <div class="pbody"><span class="pn">03</span><h3>Calidad e innovación</h3><p>Procesos, tecnología y experiencia al servicio de nuestros clientes.</p></div>
       </article>
     </div>
@@ -735,7 +773,7 @@ section{scroll-margin-top:80px}
   var ticking = false;
   function onScroll(){
     ticking = false;
-    var r = qh.getBoundingClientRect(), vh = window.innerHeight, y = window.scrollY;
+    var vh = window.innerHeight, y = window.scrollY;
     var max = document.documentElement.scrollHeight - vh;
     bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
     hdr.classList.toggle('scrolled', y > 8);
@@ -752,13 +790,11 @@ section{scroll-margin-top:80px}
     hero.style.setProperty('--dive', dv.toFixed(3));
     // El video sube al bajar, un poco más lento que la página
     hero.style.setProperty('--up', reduce.matches ? '0px' : (Math.min(y, vh) * .45).toFixed(1) + 'px');
-    if (!reduce.matches){
-      var p = Math.min(1, Math.max(0, 1 - (r.top - 64) / (vh * .75)));
-      p = 1 - Math.pow(1 - p, 2);
-      qh.style.setProperty('--s', (0.965 + 0.035 * p).toFixed(4));
-      qh.style.setProperty('--rad', (28 * (1 - p)).toFixed(1) + 'px');
-    }
-    hdr.classList.toggle('on-dark', r.top < 64 && r.bottom - 64 > 64);
+    // Sección blanca de los pilares: empieza más abajo y ovalada; al subir alcanza la página y se aplana
+    var qTop = qh.offsetTop - y, pe = Math.min(1, Math.max(0, (vh - qTop) / (vh * .7)));
+    pe = 1 - Math.pow(1 - pe, 3);
+    qh.style.setProperty('--ey', reduce.matches ? '0px' : ((1 - pe) * 130).toFixed(1) + 'px');
+    qh.style.setProperty('--er', (Math.min(150, window.innerWidth * .22) * (1 - pe * .6)).toFixed(1) + 'px');
   }
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   window.addEventListener('resize', onScroll);
@@ -785,12 +821,58 @@ section{scroll-margin-top:80px}
     document.querySelectorAll('.step').forEach(function(el){ stepIo.observe(el); });
   }
 
+  /* Carruseles */
+  document.querySelectorAll('[data-carousel]').forEach(function(c){
+    var t = c.querySelector('.car-track'), btns = c.querySelectorAll('.car-btn'), bar = c.querySelector('.car-bar i');
+    function gap(){ return parseFloat(getComputedStyle(t).columnGap) || 0; }
+    function stepW(){ return t.children[0].getBoundingClientRect().width + gap(); }
+    function update(){
+      var max = t.scrollWidth - t.clientWidth;
+      c.classList.toggle('no-scroll', max < 4);
+      btns[0].disabled = t.scrollLeft < 4; btns[1].disabled = t.scrollLeft > max - 4;
+      bar.style.setProperty('--tw', (t.clientWidth / t.scrollWidth * 100).toFixed(2) + '%');
+      bar.style.setProperty('--tx', (t.scrollLeft / t.clientWidth * 100).toFixed(2) + '%');
+    }
+    function go(i){
+      var n = Math.round(t.scrollLeft / stepW()) + i;
+      t.scrollTo({left: Math.max(0, n) * stepW(), behavior: reduce.matches ? 'auto' : 'smooth'});
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ go(+b.dataset.dir); }); });
+    t.addEventListener('scroll', function(){ gen++; requestAnimationFrame(update); }, {passive:true});
+    window.addEventListener('resize', update);
+    // Arrastrar con el mouse
+    var down = false, moved = false, x0 = 0, s0 = 0;
+    t.addEventListener('pointerdown', function(e){
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft;
+    });
+    window.addEventListener('pointermove', function(e){
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5){ moved = true; t.classList.add('dragging'); }
+      if (moved) t.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function(){
+      if (!down) return; down = false;
+      if (moved){
+        var n = Math.round(t.scrollLeft / stepW());
+        t.classList.remove('dragging');
+        t.scrollTo({left: n * stepW(), behavior: reduce.matches ? 'auto' : 'smooth'});
+      }
+    });
+    // un arrastre no debe abrir el enlace
+    t.addEventListener('click', function(e){ if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    t.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    update();
+  });
+
   /* Tarjetas: luz que sigue al cursor e inclinación leve (solo con mouse) */
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)'), gen = 0;
   document.querySelectorAll('.lift').forEach(function(card){
     var rect = null, raf = 0, px = 0, py = 0, g = -1;
     function apply(){
       raf = 0;
+      if (!rect) return;
       var x = px - rect.left, y = py - rect.top;
       card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
       if (card.classList.contains('tilt') && !reduce.matches && (card.classList.contains('settled') || !card.classList.contains('rv'))){
@@ -804,7 +886,7 @@ section{scroll-margin-top:80px}
       px = e.clientX; py = e.clientY;
       if (!raf) raf = requestAnimationFrame(apply);
     });
-    card.addEventListener('pointerleave', function(){ rect = null; card.style.transform = ''; });
+    card.addEventListener('pointerleave', function(){ rect = null; if (raf){ cancelAnimationFrame(raf); raf = 0; } card.style.transform = ''; });
   });
   window.addEventListener('scroll', function(){ gen++; }, {passive:true});
 
