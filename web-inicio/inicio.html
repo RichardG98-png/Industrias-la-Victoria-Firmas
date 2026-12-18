@@ -102,12 +102,20 @@ section{scroll-margin-top:80px}
 @media (max-width:760px){.blur-bottom{display:none}}
 
 /* ---------- Inicio (hero) ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 40px;background:#fff;overflow:hidden}
-.hero-video{position:absolute;left:0;top:0;width:100%;height:min(112svh,1100px);object-fit:cover;object-position:50% 55%;z-index:0;pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 40px;background:#fff;overflow:hidden;overflow:clip}
+/* El video queda fijo mientras bajas por el inicio; al llegar al espacio final "te sumerges":
+   se acerca y se oscurece hasta el azul profundo, y entonces sube la sección blanca */
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;
+  transform:translate3d(0,calc(var(--dive,0) * -4%),0) scale(calc(1 + var(--dive,0) * .28));transform-origin:50% 60%;will-change:transform}
+.hero-deep{position:absolute;inset:0;opacity:var(--dive,0);
+  background:radial-gradient(120% 90% at 50% 35%,rgba(7,28,69,.55) 0%,rgba(7,28,69,.92) 60%,var(--deep) 100%)}
 /* velo azul oscuro arriba para que el texto blanco se lea; abajo se funde con la sección blanca */
 /* el azul de abajo es el mismo del borde del video: parece que el video continúa detrás de las tarjetas */
-.hero{background:linear-gradient(180deg,#062449 0%,#062449 60%,var(--deep) 100%);padding:clamp(300px,46vh,480px) 0 110px}
+.hero{background:linear-gradient(180deg,#062449 0%,#062449 60%,var(--deep) 100%);padding:clamp(300px,46vh,480px) 0 0}
+/* espacio vacío bajo las fichas: aquí ocurre la inmersión */
+.hero-dive-space{height:clamp(320px,70vh,760px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,28,69,.55) 0%,rgba(7,28,69,0) 14%)}
 .hero-inner{position:relative}
 .hero-inner::before{content:"";position:absolute;inset:-60px -12% -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(6,36,73,.55),rgba(6,36,73,0))}
@@ -344,6 +352,7 @@ section{scroll-margin-top:80px}
 
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
 @media (prefers-reduced-motion:reduce){
+  .hero-video{transform:none!important}
   html{scroll-behavior:auto}
   /* Sin desplazamientos: solo fundidos cortos que ayudan a entender */
   .js .rv,.js .rv .h2{transform:none!important;clip-path:none!important;transition:opacity 300ms ease!important}
@@ -380,7 +389,13 @@ section{scroll-margin-top:80px}
 <main>
 <!-- INICIO -->
 <section class="hero" id="inicio">
-  <video class="hero-video" id="heroVideo" src="media/ola-espuma-hero.mp4" poster="media/ola-espuma-hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-bg" aria-hidden="true"><div class="hero-stick">
+    <video class="hero-video" id="heroVideo" poster="media/ola-espuma-hero-poster.jpg" muted loop playsinline preload="auto">
+      <source src="media/ola-espuma-hero-movil.mp4" type="video/mp4" media="(max-width: 760px)">
+      <source src="media/ola-espuma-hero-2k.mp4" type="video/mp4">
+    </video>
+    <div class="hero-deep"></div>
+  </div></div>
   <div class="wrap">
     <div class="hero-inner" id="heroCopy">
     <h1 class="in-hero" style="--d:0ms;--y:28px">Productos de aseo para tu hogar y tu cuidado personal</h1>
@@ -407,6 +422,7 @@ section{scroll-margin-top:80px}
       </a>
     </div>
   </div>
+  <div class="hero-dive-space" aria-hidden="true"></div>
 </section>
 
 <!-- NOSOTROS -->
@@ -644,7 +660,7 @@ section{scroll-margin-top:80px}
 
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos'), hdr = document.getElementById('hdr');
-  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy');
+  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio'), diveSpace = document.querySelector('.hero-dive-space');
   var ticking = false;
   function onScroll(){
     ticking = false;
@@ -657,6 +673,11 @@ section{scroll-margin-top:80px}
       heroCopy.style.transform = 'translate3d(0,' + (y * .1).toFixed(1) + 'px,0)';
       heroCopy.style.opacity = Math.max(0, 1 - y / (vh * .6)).toFixed(3);
     }
+    // Inmersión: de 0 a 1 mientras el espacio bajo las fichas cruza la pantalla
+    var hb = hero.getBoundingClientRect();
+    var S = diveSpace.offsetHeight, dv = Math.min(1, Math.max(0, (vh * .85 + S - hb.bottom) / Math.max(1, S - vh * .15)));
+    dv = dv * dv * (3 - 2 * dv);
+    hero.style.setProperty('--dive', dv.toFixed(3));
     if (!reduce.matches){
       var p = Math.min(1, Math.max(0, 1 - (r.top - 64) / (vh * .75)));
       p = 1 - Math.pow(1 - p, 2);
