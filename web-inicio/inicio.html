@@ -7,7 +7,7 @@
 <meta name="description" content="Industria colombiana que fabrica y desarrolla productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0B2A63; --deep:#071C45; --white:#fff; --light:#EDF1F9; --red:#FF1135;
@@ -118,7 +118,7 @@ section{scroll-margin-top:80px}
 /* el bloque del título ocupa la primera pantalla: las fichas aparecen al bajar */
 .hero-inner{min-height:calc(100vh - clamp(150px,27vh,260px) - 30px);min-height:calc(100svh - clamp(150px,27vh,260px) - 30px)}
 /* espacio vacío bajo las fichas: aquí ocurre la inmersión */
-.hero-dive-space{height:clamp(220px,32vh,330px)}
+.hero-dive-space{height:clamp(140px,20vh,220px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,28,69,.55) 0%,rgba(7,28,69,0) 14%)}
 .hero-inner{position:relative}
 .hero-inner::before{content:"";position:absolute;inset:-60px -12% -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(6,36,73,.55),rgba(6,36,73,0))}
@@ -166,19 +166,33 @@ section{scroll-margin-top:80px}
 .glass h3{font-size:.92rem;font-weight:700;letter-spacing:0}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
-/* ---------- La empresa (cifras) ---------- */
-/* La sección blanca sube más rápido que la página y su borde de arriba es un óvalo que se va aplanando */
-.empresa{position:relative;z-index:2;background:#fff;padding:110px 0 120px;margin-top:-170px;
-  border-radius:50% 50% 0 0 / var(--er,min(150px,22vw)) var(--er,min(150px,22vw)) 0 0;
-  transform:translate3d(0,var(--ey,0px),0);will-change:transform}
-.empresa .intro{text-align:center;max-width:720px;margin:0 auto}
-.empresa .intro .lead{margin:14px auto 0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
-.stats b{font-variant-numeric:tabular-nums;display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--deep);letter-spacing:-.02em}
-.stats span{font-size:.78rem;color:var(--muted)}
+/* ---------- Sobre nosotros: continúa el azul del inicio ---------- */
+.empresa{position:relative;z-index:2;background:var(--deep);color:#fff;padding:40px 0 150px;overflow:hidden}
+/* textura suave, como el fondo de referencia */
+.empresa::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:soft-light;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 280px);mask-image:linear-gradient(180deg,transparent 0,#000 280px);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.empresa::after{content:"";position:absolute;left:50%;top:55%;width:min(1100px,120vw);height:520px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(40,90,190,.22),rgba(40,90,190,0))}
+.empresa .wrap{position:relative;z-index:1}
+.empresa .intro{text-align:center;max-width:760px;margin:0 auto}
+.empresa .h2{color:#fff;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(2rem,4.4vw,3.3rem)}
+.empresa .intro .lead{margin:20px auto 0;color:#d3dcef;font-size:clamp(1rem,1.4vw,1.15rem)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:1060px;margin:80px auto 0;text-align:center}
+.stat{position:relative;padding:22px 16px}
+/* líneas verticales con brillo azul entre cifras */
+.stat + .stat::before{content:"";position:absolute;left:0;top:-14px;bottom:-14px;width:1.5px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(90,150,255,0),#5a96ff 30%,#8db8ff 50%,#5a96ff 70%,rgba(90,150,255,0));
+  box-shadow:0 0 14px 1px rgba(70,130,255,.55);transform-origin:50% 50%}
+.js .stat + .stat::before{transform:scaleY(0);transition:transform 900ms var(--ease-out) 250ms}
+.js .stat.in + .stat::before,.js .stat + .stat.in::before{transform:scaleY(1)}
+.stat .num{display:flex;align-items:baseline;justify-content:center;gap:8px;white-space:nowrap}
+.stat b{font-variant-numeric:tabular-nums;font-size:clamp(3.4rem,7vw,6.2rem);font-weight:200;line-height:1;letter-spacing:-.03em;color:#fff}
+.stat .u{font-size:clamp(1.1rem,1.9vw,1.7rem);font-weight:300;color:#fff}
+.stat p{margin-top:14px;font-size:.98rem;font-weight:600;color:#fff}
 
 /* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
-.qh{position:relative;color:#fff;padding:120px 0 200px;--s:.965;--rad:28px}
+.qh{position:relative;color:#fff;padding:120px 0 200px;--s:.965;--rad:28px;background:var(--deep)}
 .qh-bg{position:absolute;inset:0;background:linear-gradient(180deg,#17366f 0,var(--deep) 90px,#051534 100%);border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
 .qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .qh .sticky{position:sticky;top:130px}
@@ -339,7 +353,10 @@ section{scroll-margin-top:80px}
   .bcard{min-height:170px}
   .bcard.big{grid-row:auto;min-height:280px}
   .bcard .txt{padding:22px}
-  .stats{grid-template-columns:1fr 1fr;gap:28px}
+  .stats{grid-template-columns:1fr;margin-top:48px;gap:8px}
+  .stat + .stat::before{left:15%;right:15%;top:0;bottom:auto;width:auto;height:1.5px;background:linear-gradient(90deg,rgba(90,150,255,0),#5a96ff 30%,#8db8ff 50%,#5a96ff 70%,rgba(90,150,255,0))}
+  .js .stat + .stat::before{transform:scaleX(0)}
+  .js .stat.in + .stat::before,.js .stat + .stat.in::before{transform:scaleX(1)}
   .qh{padding:90px 0 150px}
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
   .qh .sticky{position:static}
@@ -359,7 +376,7 @@ section{scroll-margin-top:80px}
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
 @media (prefers-reduced-motion:reduce){
   .hero-video{transform:none!important}
-  .empresa{transform:none!important}
+  .js .stat + .stat::before{transform:none!important}
   html{scroll-behavior:auto}
   /* Sin desplazamientos: solo fundidos cortos que ayudan a entender */
   .js .rv,.js .rv .h2{transform:none!important;clip-path:none!important;transition:opacity 300ms ease!important}
@@ -436,15 +453,13 @@ section{scroll-margin-top:80px}
 <section class="empresa" id="nosotros">
   <div class="wrap">
     <div class="intro rv">
-      <p class="eyebrow">Nosotros</p>
-      <h2 class="h2">Industria colombiana desde 2002</h2>
-      <p class="lead">Desde Chinchiná, Caldas, fabricamos y desarrollamos productos de aseo para el hogar y cuidado personal, con nuestras marcas propias y para otras marcas.</p>
+      <h2 class="h2">Sobre nosotros</h2>
+      <p class="lead">Desarrollamos soluciones para el hogar y el cuidado personal, con calidad, compromiso e innovación.</p>
     </div>
     <div class="stats">
-      <div class="rv" style="--d:0s"><b>2002</b><span>Año en que empezamos</span></div>
-      <div class="rv" style="--d:.08s"><b>+5</b><span>Plantas</span></div>
-      <div class="rv" style="--d:.14s"><b>5</b><span>Marcas propias</span></div>
-      <div class="rv" style="--d:.18s"><b>3</b><span>Líneas de producto</span></div>
+      <div class="stat rv" style="--d:0s"><div class="num"><b data-count="20">+20</b><span class="u">años</span></div><p>en el mercado.</p></div>
+      <div class="stat rv" style="--d:.12s"><div class="num"><b data-count="8">+8</b><span class="u">países</span></div><p>con presencia comercial.</p></div>
+      <div class="stat rv" style="--d:.24s"><div class="num"><b data-count="5">+5</b><span class="u">plantas</span></div><p>de producción.</p></div>
     </div>
   </div>
 </section>
@@ -650,6 +665,27 @@ section{scroll-margin-top:80px}
     });
   });
 
+  /* Cifras que cuentan desde 0 al aparecer */
+  var nums = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && !reduce.matches){
+    nums.forEach(function(b){ b.textContent = '+0'; });
+    var cio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; cio.unobserve(e.target);
+        var b = e.target, to = +b.dataset.count, t0 = null, dur = 1600 + to * 20;
+        var delay = parseFloat(getComputedStyle(b.closest('.rv')).transitionDelay) * 1000 || 0;
+        function tick(t){
+          if(t0 === null) t0 = t + delay;
+          var k = Math.min(1, Math.max(0, (t - t0) / dur));
+          b.textContent = '+' + Math.round(to * (1 - Math.pow(1 - k, 4)));
+          if(k < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, {threshold:.6});
+    nums.forEach(function(b){ cio.observe(b); });
+  }
+
   /* Revelado al bajar */
   var rv = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce.matches){
@@ -667,7 +703,7 @@ section{scroll-margin-top:80px}
 
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos'), hdr = document.getElementById('hdr');
-  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio'), empresa = document.getElementById('nosotros');
+  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio');
   var ticking = false;
   function onScroll(){
     ticking = false;
@@ -686,12 +722,6 @@ section{scroll-margin-top:80px}
     var st = Math.min(vh * 1.5, hero.offsetHeight - vh * .25), dv = Math.min(1, Math.max(0, (st - hb.bottom) / Math.max(1, st - vh)));
     dv = dv * dv * (3 - 2 * dv);
     hero.style.setProperty('--dive', dv.toFixed(3));
-    // Sección blanca: empieza más abajo y redonda; al subir alcanza a la página y se aplana un poco
-    var eTop = empresa.offsetTop - y, pe = Math.min(1, Math.max(0, (vh - eTop) / (vh * .7)));
-    pe = 1 - Math.pow(1 - pe, 3);
-    var ovalo = Math.min(150, window.innerWidth * .22);
-    empresa.style.setProperty('--ey', reduce.matches ? '0px' : ((1 - pe) * 130).toFixed(1) + 'px');
-    empresa.style.setProperty('--er', (ovalo * (1 - pe * .6)).toFixed(1) + 'px');
     // El video sube al bajar, un poco más lento que la página
     hero.style.setProperty('--up', reduce.matches ? '0px' : (Math.min(y, vh) * .45).toFixed(1) + 'px');
     if (!reduce.matches){
