@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optibiz — Consultoría Financiera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2a35;
+  --navy-2: #163844;
+  --navy-3: #1d4552;
+  --lime: #d4f07a;
+  --lime-2: #c3e45e;
+  --ink: #0f2a35;
+  --muted: #5d6b70;
+  --line: #e4e8e6;
+  --bg-soft: #f7f8f5;
+  --radius: 18px;
+  --font-head: "Lexend", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 500; letter-spacing: -0.01em; }
+
+.container { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+/* ---------- Shared ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 18px 14px 22px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; transition: transform .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.sm { padding: 11px 14px 11px 20px; font-size: 13px; }
+.btn-white { background: #fff; color: var(--navy); }
+.btn-lime { background: var(--lime); color: var(--navy); }
+.btn-lime:hover { background: var(--lime-2); }
+
+.dot-arrow {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--navy);
+  display: inline-grid; place-items: center; flex: none;
+}
+.dot-arrow::after {
+  content: ""; width: 5px; height: 5px;
+  border-top: 1.6px solid #fff; border-right: 1.6px solid #fff;
+  transform: translateX(-1px) rotate(45deg);
+}
+.dot-arrow.lime { background: var(--lime); }
+.dot-arrow.lime::after { border-color: var(--navy); }
+
+.tag {
+  display: inline-block; padding: 7px 16px; border-radius: 999px;
+  font-size: 13px; background: #f3f9df; border: 1px solid #e4f1b8; color: var(--navy);
+}
+.tag-dark { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); color: var(--lime); }
+
+.icon-circle {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--lime);
+  display: grid; place-items: center; flex: none;
+}
+.icon-circle.sm { width: 40px; height: 40px; }
+.icon-circle svg { width: 24px; height: 24px; fill: none; stroke: var(--navy); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.check {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--lime); flex: none;
+  display: grid; place-items: center;
+}
+.check::after {
+  content: ""; width: 7px; height: 4px; border-left: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff;
+  background: linear-gradient(180deg, #0d2531 0%, #133542 45%, #3e6a72 75%, #eef2f0 100%);
+  padding-bottom: 60px;
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 120px 120px;
+  mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+}
+
+.nav { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+.logo { display: flex; align-items: center; font-family: var(--font-head); font-size: 30px; font-weight: 500; color: #fff; }
+.logo svg { color: #fff; margin-right: -2px; }
+.nav-links {
+  display: flex; gap: 44px; list-style: none;
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06);
+  padding: 13px 50px; border-radius: 999px; font-size: 14px;
+}
+.nav-links a { opacity: .9; transition: color .2s; }
+.nav-links a:hover { color: var(--lime); }
+.caret { font-size: 10px; margin-left: 2px; }
+.menu-toggle { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+.menu-toggle span { width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+
+.hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-top: 60px; }
+.hero-text h1 { font-size: clamp(40px, 4.6vw, 60px); line-height: 1.12; margin: 22px 0 24px; max-width: 520px; }
+.hero-text > p { font-size: 15px; line-height: 1.65; opacity: .85; max-width: 470px; }
+.hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 34px; }
+.play { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--navy); display: grid; place-items: center; transition: transform .2s; }
+.play:hover { transform: scale(1.08); }
+
+.hero-meta { display: flex; gap: 36px; margin-top: 50px; align-items: flex-start; }
+.stars { color: #f6c544; font-size: 15px; letter-spacing: 2px; }
+.stars small { color: #fff; letter-spacing: 0; margin-left: 6px; font-size: 13px; }
+.rating-row { display: flex; align-items: center; gap: 30px; margin-top: 12px; }
+.rating-row strong { font-family: var(--font-head); font-size: 40px; font-weight: 500; }
+.rating-row span { font-size: 13px; opacity: .8; max-width: 140px; line-height: 1.5; }
+.team { border-left: 1px solid rgba(255,255,255,.15); padding-left: 36px; }
+.team-label { font-size: 13px; font-weight: 500; }
+.avatars { display: flex; margin-top: 12px; }
+.avatars img, .avatar-plus {
+  width: 50px; height: 50px; border-radius: 50%; border: 2px solid #1a3f4b; object-fit: cover; margin-left: -10px;
+}
+.avatars img:first-child { margin-left: 0; }
+.avatar-plus { display: grid; place-items: center; background: var(--lime); color: var(--navy); font-size: 28px; font-weight: 300; }
+
+/* Phones */
+.hero-visual { position: relative; height: 560px; }
+.float-note { position: absolute; top: 40px; left: 0; display: flex; gap: 10px; max-width: 200px; font-size: 13px; line-height: 1.5; z-index: 3; }
+.phone {
+  position: absolute; border-radius: 42px; padding: 10px;
+  background: linear-gradient(145deg, #3a3f44, #0b0d0f 40%, #2b3035);
+  box-shadow: 0 40px 70px rgba(0,0,0,.45), inset 0 0 0 2px #5c6268;
+}
+.phone .screen { width: 100%; height: 100%; border-radius: 33px; overflow: hidden; background: #f4f6f2; position: relative; }
+.phone-front { width: 270px; height: 540px; left: 120px; top: 0; transform: rotate(32deg) skewY(-4deg); z-index: 2; }
+.phone-back { width: 240px; height: 480px; left: 240px; top: 90px; transform: rotate(32deg) skewY(-4deg); z-index: 1; }
+.notch { position: absolute; top: 18px; left: 50%; width: 90px; height: 22px; background: #0b0d0f; border-radius: 12px; transform: translateX(-50%); z-index: 3; }
+
+.ph-head { background: var(--lime); padding: 42px 18px 22px; color: var(--navy); }
+.ph-head > small { display: block; text-align: center; font-size: 10px; opacity: .7; }
+.ph-balance { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
+.ph-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); }
+.ph-balance strong { display: block; font-family: var(--font-head); font-size: 22px; font-weight: 600; }
+.ph-balance small { font-size: 10px; opacity: .7; }
+.ph-body { padding: 14px 16px; color: var(--navy); position: relative; }
+.ph-label { display: block; font-size: 10px; font-weight: 600; margin: 6px 0; }
+.ph-chart { width: 100%; height: 80px; }
+.ph-badge { position: absolute; top: 30px; left: 95px; background: var(--navy); color: #fff; font-size: 8px; padding: 3px 6px; border-radius: 5px; }
+.ph-months { display: flex; justify-content: space-between; font-size: 8px; opacity: .55; margin: 4px 0 10px; }
+.ph-row { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 9px 10px; margin-top: 8px; font-size: 11px; }
+.ph-row small { display: block; font-size: 9px; opacity: .6; }
+.ph-row em { margin-left: auto; font-style: normal; font-size: 10px; font-weight: 600; }
+.ph-plus { width: 28px; height: 28px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 600; }
+.ph-circle { width: 28px; height: 28px; border-radius: 50%; background: #dfe4e0; }
+.ph-nav { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; padding: 16px; background: #fff; }
+.ph-nav span { width: 14px; height: 14px; border-radius: 4px; background: #d7ddd8; }
+.ph-nav .on { background: var(--lime-2); }
+
+.phone-back .screen { padding: 40px 16px; }
+.ph-top { display: flex; justify-content: space-between; margin-bottom: 18px; }
+.ph-top span { height: 10px; width: 60px; background: #dfe4e0; border-radius: 4px; }
+.ph-top .w40 { width: 30px; }
+.ph-pill { height: 34px; border-radius: 12px; background: #e6ebe7; margin-bottom: 12px; }
+.ph-pill.lime { background: var(--lime); width: 70%; margin-left: auto; }
+.ph-card { height: 120px; border-radius: 16px; background: #fff; margin-bottom: 12px; }
+.ph-dark { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: var(--navy-2); }
+
+.exp-badge {
+  position: absolute; right: 70px; bottom: 30px; z-index: 4;
+  background: var(--lime); color: var(--navy); border-radius: 14px;
+  padding: 22px 26px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,.2);
+  border: 6px solid rgba(255,255,255,.35); background-clip: padding-box;
+}
+.exp-badge strong { display: block; font-family: var(--font-head); font-size: 34px; font-weight: 500; }
+.exp-badge span { font-size: 12px; }
+
+/* Features strip */
+.features { position: relative; z-index: 2; display: grid; grid-template-columns: 245px 1fr; gap: 16px; margin-top: 70px; }
+.feature-photo { position: relative; border-radius: var(--radius); overflow: hidden; min-height: 185px; }
+.feature-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.feature-photo:hover img { transform: scale(1.06); }
+.feature-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(10,30,38,.85)); }
+.feature-photo-text { position: absolute; left: 18px; bottom: 18px; z-index: 1; }
+.feature-photo-text h3 { font-size: 17px; margin-bottom: 8px; }
+.link-lime { display: inline-flex; align-items: center; gap: 6px; color: var(--lime); font-size: 11px; }
+
+.feature-cards { background: var(--navy-2); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.feature { padding: 22px 26px; border-radius: 14px; transition: background .25s; }
+.feature:hover { background: rgba(255,255,255,.04); }
+.feature + .feature { border-left: 1px solid rgba(255,255,255,.06); }
+.feature .icon-circle { width: 38px; height: 38px; }
+.feature .icon-circle svg { width: 20px; height: 20px; }
+.feature h4 { font-size: 17px; margin: 14px 0 12px; max-width: 140px; line-height: 1.25; }
+.feature p { font-size: 12px; line-height: 1.6; opacity: .75; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 70px 0 60px; }
+.about-img { width: 100%; height: 210px; object-fit: cover; border-radius: var(--radius); }
+.mini-block { display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: end; margin-top: 18px; }
+.mini-block h4 { font-size: 16px; margin-top: 12px; }
+.mini-block p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.about-right h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin-top: 14px; max-width: 470px; }
+.cta-pill {
+  display: flex; align-items: center; gap: 12px; margin-top: 28px;
+  background: var(--navy-2); color: #fff; border-radius: 999px; padding: 8px 8px 8px 22px;
+}
+.cta-pill p { font-size: 12px; line-height: 1.5; flex: 1; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; padding: 10px 0 90px; }
+.stat { border-top: 1px solid var(--line); position: relative; padding-top: 26px; }
+.stat::before { content: ""; position: absolute; top: -2px; left: 0; width: 48px; height: 3px; background: var(--lime); border-radius: 2px; }
+.stat strong { font-family: var(--font-head); font-size: 44px; font-weight: 500; }
+.stat sup { color: var(--lime-2); font-size: 24px; margin-left: 4px; vertical-align: 14px; }
+.stat p { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 8px; max-width: 150px; }
+
+/* ---------- Services ---------- */
+.services { background: var(--bg-soft); padding: 80px 0; }
+.services-head { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+.services-head h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.2; margin-top: 16px; max-width: 560px; }
+.services-head p { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+.service-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.service { position: relative; border-radius: var(--radius); overflow: hidden; height: 300px; }
+.service img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.service:hover img { transform: scale(1.05); }
+.service-label {
+  position: absolute; left: 0; bottom: 0; width: 88%;
+  background: var(--navy-2); color: #fff; border-top-right-radius: var(--radius);
+  display: flex; align-items: center; gap: 12px; padding: 16px 18px;
+}
+.service-label .icon-circle { width: 38px; height: 38px; }
+.service-label .icon-circle svg { width: 20px; height: 20px; }
+.service-label h4 { font-size: 15px; line-height: 1.25; max-width: 130px; }
+.trend { width: 36px; margin-left: auto; fill: none; stroke: rgba(255,255,255,.2); stroke-width: 2; }
+
+.footer { background: var(--navy); color: rgba(255,255,255,.7); font-size: 13px; padding: 26px 0; text-align: center; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .hero-content, .about { grid-template-columns: 1fr; }
+  .hero-visual { height: 520px; max-width: 560px; margin-inline: auto; width: 100%; }
+  .features { grid-template-columns: 1fr; }
+  .feature-photo { min-height: 200px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .services-head { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .nav-links, .nav > .btn { display: none; }
+  .menu-toggle { display: flex; }
+  .nav.open .nav-links {
+    display: flex; flex-direction: column; gap: 18px; position: absolute; top: 86px; left: 0; right: 0;
+    background: var(--navy-2); border-radius: 18px; padding: 24px;
+  }
+  .feature-cards, .service-cards { grid-template-columns: 1fr; }
+  .feature + .feature { border-left: 0; border-top: 1px solid rgba(255,255,255,.06); }
+}
+@media (max-width: 600px) {
+  .hero-meta { flex-direction: column; gap: 24px; }
+  .team { border-left: 0; padding-left: 0; }
+  .hero-visual { transform: scale(.72); transform-origin: top left; height: 400px; }
+  .mini-block { grid-template-columns: 1fr; gap: 10px; }
+  .cta-pill { flex-direction: column; border-radius: 20px; padding: 18px; align-items: flex-start; }
+  .stats { grid-template-columns: 1fr; gap: 32px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <nav class="container nav">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M16 3a13 13 0 1 0 12.6 16.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M9 17c3-6 9-8 15-7-3 2-5 5-6 9-3-1-6-2-9-2z" fill="currentColor"/>
+      </svg>
+      <span>ptibiz</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#about">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#">Páginas <span class="caret">▾</span></a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <a href="#" class="btn btn-white">Cotizar <span class="dot-arrow"></span></a>
+    <button class="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="tag tag-dark">Bienvenido a Optibiz</span>
+      <h1>Donde la Experiencia Crea Excelencia</h1>
+      <p>Te acompañamos con estrategias financieras claras y a la medida para que tu negocio crezca con seguridad, orden y visión de largo plazo.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-lime">Comencemos <span class="dot-arrow dark"></span></a>
+        <button class="play" aria-label="Ver video">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <div class="rating">
+          <div class="stars">★★★★★ <small>(4,5/5)</small></div>
+          <div class="rating-row">
+            <strong>4.5</strong>
+            <span>Reseñas positivas de nuestros clientes</span>
+          </div>
+        </div>
+        <div class="team">
+          <span class="team-label">Únete a nuestro equipo:</span>
+          <div class="avatars">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop" alt="">
+            <span class="avatar-plus">+</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-note">
+        <span class="check"></span>
+        <p>Guiando tu camino financiero para elevar el destino de tu negocio</p>
+      </div>
+
+      <!-- Back phone -->
+      <div class="phone phone-back">
+        <div class="screen">
+          <div class="ph-top"><span></span><span class="w40"></span></div>
+          <div class="ph-pill lime"></div>
+          <div class="ph-card"></div>
+          <div class="ph-pill"></div>
+          <div class="ph-dark"></div>
+        </div>
+      </div>
+
+      <!-- Front phone -->
+      <div class="phone phone-front">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="ph-head">
+            <small>Apps</small>
+            <div class="ph-balance">
+              <span class="ph-avatar"></span>
+              <div><strong>$1,543.00</strong><small>Ingresos de hoy</small></div>
+            </div>
+          </div>
+          <div class="ph-body">
+            <small class="ph-label">Pronóstico de ingresos</small>
+            <svg class="ph-chart" viewBox="0 0 200 80" preserveAspectRatio="none">
+              <path d="M0 55 C20 30 35 65 55 50 S85 25 100 35 S130 60 150 40 S185 20 200 30" fill="none" stroke="#1d3a3a" stroke-width="2"/>
+              <rect x="92" y="35" width="16" height="45" rx="3" fill="#d4f07a" opacity=".7"/>
+              <circle cx="100" cy="35" r="4" fill="#fff" stroke="#1d3a3a" stroke-width="2"/>
+            </svg>
+            <div class="ph-badge">$89,320.65</div>
+            <div class="ph-months"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+            <small class="ph-label">Indicadores del proyecto</small>
+            <div class="ph-row"><span class="ph-plus">+</span><div><b>KPI</b><small>$89,320.65</small></div><em>18K</em></div>
+            <div class="ph-row"><span class="ph-circle"></span><div><b>Nuevo pago</b><small>Consultoría</small></div></div>
+          </div>
+          <div class="ph-nav"><span></span><span class="on"></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="exp-badge">
+        <strong>25+</strong>
+        <span>Años de experiencia</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature strip -->
+  <div class="container features">
+    <a href="#" class="feature-photo">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&h=520&fit=crop" alt="Equipo revisando gráficos">
+      <div class="feature-photo-text">
+        <h3>¿Cómo funciona?</h3>
+        <span class="link-lime">Saber más <span class="dot-arrow lime"></span></span>
+      </div>
+    </a>
+    <div class="feature-cards">
+      <article class="feature">
+        <span class="icon-circle"><svg viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="10" rx="2"/><path d="M9 9V7a3 3 0 0 1 6 0v2M5 13h14"/></svg></span>
+        <h4>Consultoría Operativa</h4>
+        <p>Optimizamos tus procesos para reducir costos y ganar eficiencia.</p>
+      </article>
+      <article class="feature">
+        <span class="icon-circle"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+        <h4>Consultoría Estratégica</h4>
+        <p>Definimos el rumbo de tu empresa con planes claros y medibles.</p>
+      </article>
+      <article class="feature">
+        <span class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg></span>
+        <h4>Consultoría Financiera</h4>
+        <p>Decisiones de inversión y financiamiento basadas en datos reales.</p>
+      </article>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section class="about container" id="about">
+  <div class="about-left">
+    <img class="about-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1000&h=480&fit=crop" alt="Reunión de consultores">
+    <div class="mini-block">
+      <div>
+        <span class="icon-circle sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12l7-7M16 5h3v3"/></svg></span>
+        <h4>Visión de la Empresa</h4>
+      </div>
+      <p>Ser el aliado financiero de referencia para las empresas que buscan crecer de forma sostenible y responsable.</p>
+    </div>
+  </div>
+
+  <div class="about-right">
+    <span class="tag">Nosotros</span>
+    <h2>Los Mejores Consultores Financieros de la Ciudad</h2>
+    <div class="mini-block">
+      <div>
+        <span class="icon-circle sm"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+        <h4>Misión de la Empresa</h4>
+      </div>
+      <p>Brindar asesoría experta, cercana y transparente que convierta los objetivos de nuestros clientes en resultados.</p>
+    </div>
+    <div class="cta-pill">
+      <span class="check"></span>
+      <p>Únete a nosotros para lograr un crecimiento sostenible y alcanzar tus metas con las estrategias correctas.</p>
+      <a href="#" class="btn btn-lime sm">Saber más <span class="dot-arrow dark"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats container">
+  <div class="stat"><strong data-count="25">25<sup>+</sup></strong><p>Un legado de experiencia de más de 24 años.</p></div>
+  <div class="stat"><strong>150K<sup>+</sup></strong><p>Donde las ideas florecen y los proyectos prosperan.</p></div>
+  <div class="stat"><strong>98%</strong><p>La satisfacción del cliente es nuestra prioridad.</p></div>
+  <div class="stat"><strong>$40M<sup>+</sup></strong><p>Beneficio generado para nuestros clientes.</p></div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-head">
+      <div>
+        <span class="tag">Nuestros Servicios</span>
+        <h2>Servicios Financieros para Hacer Crecer y Proteger tu Patrimonio</h2>
+      </div>
+      <div>
+        <p>Soluciones integrales para cada etapa de tu empresa: desde la planeación fiscal hasta la estrategia de crecimiento.</p>
+        <a href="#" class="btn btn-lime sm">Saber más <span class="dot-arrow dark"></span></a>
+      </div>
+    </div>
+
+    <div class="service-cards">
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=700&h=600&fit=crop" alt="">
+        <div class="service-label">
+          <span class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M14 14.5c3 0 7 1 7 4.5"/></svg></span>
+          <h4>Estrategias de Negocio</h4>
+          <svg class="trend" viewBox="0 0 40 20"><path d="M2 17l10-8 7 5 9-10 10 4"/></svg>
+        </div>
+      </article>
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&h=600&fit=crop" alt="">
+        <div class="service-label">
+          <span class="icon-circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg></span>
+          <h4>Impuestos y Contabilidad</h4>
+          <svg class="trend" viewBox="0 0 40 20"><path d="M2 17l10-8 7 5 9-10 10 4"/></svg>
+        </div>
+      </article>
+      <article class="service">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&h=600&fit=crop" alt="">
+        <div class="service-label">
+          <span class="icon-circle"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 16v-3M12 16V9M16 16v-5"/></svg></span>
+          <h4>Planeación Financiera</h4>
+          <svg class="trend" viewBox="0 0 40 20"><path d="M2 17l10-8 7 5 9-10 10 4"/></svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© 2026 Optibiz. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+  document.querySelector('.menu-toggle').addEventListener('click', () =>
+    document.querySelector('.nav').classList.toggle('open'));
+</script>
+</body>
+</html>
