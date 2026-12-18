@@ -70,8 +70,10 @@ section{scroll-margin-top:80px}
 @media (max-width:760px){.blur-bottom{display:none}}
 
 /* ---------- Inicio (hero) ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 72px;background:linear-gradient(180deg,#0B2A63 0%,#071C45 100%);overflow:hidden;color:#fff}
-#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 clamp(220px,30vh,320px);overflow:hidden;color:#fff;
+  /* degradado natural al final: azul oscuro → azul medio → azul muy claro → blanco */
+  background:linear-gradient(180deg,#0B2A63 0%,#071C45 calc(100% - 460px),#163570 calc(100% - 330px),#5f7fb8 calc(100% - 215px),#c4d2ea calc(100% - 110px),#EDF1F9 calc(100% - 45px),#fff 100%)}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 440px),transparent calc(100% - 200px));mask-image:linear-gradient(180deg,#000 calc(100% - 440px),transparent calc(100% - 200px))}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(7,28,69,.85),rgba(7,28,69,0) 72%)}
 .hero .wrap{position:relative;z-index:1;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:.74rem;font-weight:600;color:#EDF1F9}
@@ -96,7 +98,7 @@ section{scroll-margin-top:80px}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
 /* ---------- La empresa (cifras) ---------- */
-.empresa{position:relative;z-index:2;background:#fff;padding:96px 0 120px;margin-top:-32px;border-radius:32px 32px 0 0}
+.empresa{position:relative;background:#fff;padding:40px 0 120px}
 .empresa .intro{text-align:center;max-width:720px;margin:0 auto}
 .empresa .intro .lead{margin:14px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
