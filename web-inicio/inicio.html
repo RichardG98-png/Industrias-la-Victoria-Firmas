@@ -194,35 +194,22 @@ section{scroll-margin-top:80px}
 /* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
 .qh{position:relative;color:#fff;padding:120px 0 200px;--s:.965;--rad:28px;background:var(--deep)}
 .qh-bg{position:absolute;inset:0;background:linear-gradient(180deg,#17366f 0,var(--deep) 90px,#051534 100%);border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
-.qh .wrap{position:relative}
-.qh-head{text-align:center;max-width:720px;margin:0 auto}
-.qh .eyebrow{color:#9fb6e6;justify-content:center}
-/* Una tarjeta por producto + "Conoce más" */
-.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1120px;margin:52px auto 0}
-.prod{position:relative;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:var(--r)}
-.prod figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden}
-.prod figure img,.prod figure .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.prod figure .ph{border-right:0}
-.prod .pbody{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px}
-.prod h3{font-size:1.08rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.prod .arr{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.22);font-size:.95rem}
-.prod-mas{background:linear-gradient(150deg,#1d4590,#0f2c66);border-color:rgba(159,182,230,.3)}
-.prod-mas .pbody{flex:1;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:28px}
-.prod-mas h3{font-size:clamp(1.5rem,2.4vw,2rem)}
-.prod-mas p{color:#c7d4ef;font-size:.95rem;margin-top:4px}
-.prod-mas .arr{margin-top:20px;background:#fff;color:var(--navy);border:0;width:44px;height:44px}
-.prod.lift::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(159,182,230,.14),transparent 70%)}
-@media (hover:hover) and (pointer:fine){
-  .prod{transition:border-color 250ms ease}
-  .prod:hover{border-color:rgba(255,255,255,.22)}
-  .prod figure img{transition:transform 600ms var(--ease-out)}
-  .prod:hover figure img{transform:scale(1.04)}
-  .prod .arr{transition:transform 250ms var(--ease-out),background-color 250ms ease}
-  .prod:hover .arr{transform:translateX(3px)}
-}
-@media (max-width:860px){.prods{grid-template-columns:1fr 1fr;gap:12px}.prod .pbody{padding:14px 16px}.prod h3{font-size:.95rem}.prod:not(.prod-mas) .arr{display:none}.prod-mas .pbody{padding:18px}.prod-mas h3{font-size:1.3rem}.prod-mas .arr{width:38px;height:38px}}
+.qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.qh .sticky{position:sticky;top:130px}
+.qh .eyebrow{color:#9fb6e6}
+.qh .lead{color:#a8b5d1}
 .cards{display:flex;flex-direction:column;gap:14px}
+.pcard{display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);min-height:190px}
+.pcard figure{margin:0;position:relative;overflow:hidden}
+.pcard figure img,.pcard figure .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph-dark{border-radius:0;border:0;border-right:1px dashed rgba(255,255,255,.2);color:#9fb0d0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 10px,rgba(255,255,255,.06) 10px 20px);padding:16px}
+.pcard .pbody{padding:26px;display:flex;flex-direction:column;justify-content:center}
+.pcard .pn{font-size:.75rem;font-weight:700;letter-spacing:.16em;color:#9fb6e6}
+.pcard h3{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;margin-top:8px}
+.pcard p{font-size:.9rem;color:#a8b5d1;margin-top:8px}
+.pcard.lift::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(159,182,230,.14),transparent 70%)}
+@media (hover:hover) and (pointer:fine){.pcard.lift{transition:border-color 250ms ease}.pcard.lift:hover{border-color:rgba(255,255,255,.18)}}
+@media (max-width:560px){.pcard{grid-template-columns:1fr}.pcard figure{aspect-ratio:16/9}.ph-dark{border-right:0;border-bottom:1px dashed rgba(255,255,255,.2)}}
 .dcard{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:26px}
 .dcard .ico{background:rgba(255,255,255,.08);color:#cfdcf7}
 .dcard h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
@@ -371,7 +358,9 @@ section{scroll-margin-top:80px}
   .js .stat + .stat::before{transform:scaleX(0)}
   .js .stat.in + .stat::before,.js .stat + .stat.in::before{transform:scaleX(1)}
   .qh{padding:90px 0 150px}
-  .trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
+  .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
+  .qh .sticky{position:static}
+  .qh .wrap{gap:32px}
   .cl-grid{grid-template-columns:1fr}
   .brand-grid{grid-template-columns:repeat(2,1fr)}
   .news{grid-template-columns:1fr}
@@ -479,34 +468,24 @@ section{scroll-margin-top:80px}
 <section class="qh" id="que-hacemos">
   <div class="qh-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="qh-head rv">
+    <div class="sticky">
       <p class="eyebrow">¿Qué hacemos?</p>
-      <h2 class="h2">Nuestros productos</h2>
+      <h2 class="h2">Tres pilares sostienen nuestro trabajo</h2>
+      <p class="lead">Fabricamos, desarrollamos para otras marcas y cuidamos la calidad en cada proceso.</p>
     </div>
-    <div class="prods">
-      <a href="#marcas" class="prod rv lift" style="--d:0.00s">
-        <figure><img src="media/ropa.jpg" alt="Detergente en polvo Victory" loading="lazy"></figure>
-        <div class="pbody"><h3>Detergentes</h3><span class="arr" aria-hidden="true">→</span></div>
-      </a>
-      <a href="#marcas" class="prod rv lift" style="--d:0.07s">
-        <figure><div class="ph ph-dark">[Foto real: suavizante]</div></figure>
-        <div class="pbody"><h3>Suavizantes</h3><span class="arr" aria-hidden="true">→</span></div>
-      </a>
-      <a href="#marcas" class="prod rv lift" style="--d:0.14s">
-        <figure><div class="ph ph-dark">[Foto real: limpiapisos]</div></figure>
-        <div class="pbody"><h3>Limpiapisos</h3><span class="arr" aria-hidden="true">→</span></div>
-      </a>
-      <a href="#marcas" class="prod rv lift" style="--d:0.21s">
-        <figure><img src="media/personal.jpg" alt="Jabón de tocador Victory" loading="lazy"></figure>
-        <div class="pbody"><h3>Jabones tocadores</h3><span class="arr" aria-hidden="true">→</span></div>
-      </a>
-      <a href="#marcas" class="prod rv lift" style="--d:0.28s">
-        <figure><img src="media/hogar.jpg" alt="Desengrasante en spray Victory" loading="lazy"></figure>
-        <div class="pbody"><h3>Limpiadores y desengrasantes</h3><span class="arr" aria-hidden="true">→</span></div>
-      </a>
-      <a href="#marcas" class="prod prod-mas rv lift" style="--d:.35s">
-        <div class="pbody"><h3>Conoce más</h3><p>Mira todas nuestras marcas</p><span class="arr" aria-hidden="true">→</span></div>
-      </a>
+    <div class="cards">
+      <article class="pcard rv lift">
+        <figure><img src="media/planta.jpg" alt="Línea de producción de Industrias La Victoria" loading="lazy"></figure>
+        <div class="pbody"><span class="pn">01</span><h3>Fabricación de productos</h3><p>Desarrollo y fabricación de productos de aseo y cuidado personal.</p></div>
+      </article>
+      <article class="pcard rv lift">
+        <figure><img src="media/maquila.jpg" alt="Envases en la línea de llenado" loading="lazy"></figure>
+        <div class="pbody"><span class="pn">02</span><h3>Maquila y marcas propias</h3><p>Desarrollo y fabricación de productos para otras marcas.</p></div>
+      </article>
+      <article class="pcard rv lift">
+        <figure><div class="ph ph-dark">[Foto real: laboratorio o control de calidad]</div></figure>
+        <div class="pbody"><span class="pn">03</span><h3>Calidad e innovación</h3><p>Procesos, tecnología y experiencia al servicio de nuestros clientes.</p></div>
+      </article>
     </div>
   </div>
 </section>
