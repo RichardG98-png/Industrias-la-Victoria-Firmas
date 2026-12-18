@@ -222,63 +222,135 @@ section{scroll-margin-top:80px}
 .dcard h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
 .dcard p{font-size:.86rem;color:var(--muted);margin-top:6px}
 
-/* ---------- Telón: sección clara con esquinas redondas que sube sobre la oscura ---------- */
-.curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;background:#D3DDEE}
+/* ---------- Telón: sección oscura con esquinas redondas que sube sobre la blanca ---------- */
+.curtain{position:relative;z-index:2;margin-top:-64px;border-radius:32px 32px 0 0;overflow:hidden;
+  background:radial-gradient(900px 600px at 88% 28%,rgba(43,92,190,.45),transparent 65%),linear-gradient(180deg,#0a2152 0%,#0B2A63 100%)}
+.curtain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:30px 30px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
 
-/* ---------- Maquila (pasos 01-02-03) ---------- */
-.maquila{padding:calc(var(--sec) + 16px) 0 var(--sec)}
-.maquila .lead{color:#3f4d6b}
-.steps{margin-top:56px;display:flex;flex-direction:column;gap:18px;max-width:760px}
-.step{display:grid;grid-template-columns:90px 52px 1fr;align-items:center;gap:18px;padding:18px 0}
-.step .n{font-size:2.8rem;font-weight:800;color:rgba(11,42,99,.28);letter-spacing:-.03em}
-.step .ico{margin:0;width:44px;height:44px;border-radius:12px;background:#fff}
-.step h3{font-size:1.05rem;font-weight:700;letter-spacing:0}
-.step p{font-size:.88rem;color:#3f4d6b}
+/* Etiquetas con línea */
+.eb{font-size:.74rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#55627d}
+.eb-line{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.eb-line::before{content:"";width:40px;height:1px;background:currentColor;opacity:.55}
+.eb-center{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center}
+.eb-center::before,.eb-center::after{content:"";width:56px;height:1px;background:currentColor;opacity:.4}
+.h2b{font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--navy);letter-spacing:-.03em}
+.btn-lg{padding:15px 28px;font-size:.95rem}
+.btn-out{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+@media (hover:hover){.btn-out:hover{background:rgba(255,255,255,.08)}}
 
-/* ---------- Clientes (fondo gris azulado) ---------- */
-.clientes{background:var(--deep);color:#fff;padding:var(--sec) 0}
-.clientes .eyebrow{color:#9fb6e6}
-.clientes .wcard{color:var(--ink)}
-.cl-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:48px}
-.wcard{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 8px 24px -16px rgba(7,28,69,.25)}
-.cl-feature{display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.cl-feature p{font-size:1.25rem;font-weight:600;color:var(--deep);line-height:1.4}
-.cl-feature small{color:var(--muted);font-size:.8rem}
-/* Imágenes reales dentro de los espacios: se recortan (fotos) o se ajustan (logos) sin deformarse */
-.ph.ph-img{display:block;padding:0;background:#fff;border:0;overflow:hidden}
-.ph.ph-img img{display:block;width:100%;height:100%;object-fit:cover}
-.ph.ph-img.ph-logo{border:1px solid var(--line)}
-.ph.ph-img.ph-logo img{object-fit:contain;padding:8px 12px}
-.post .ph.ph-img{border-bottom:1px solid var(--line)}
-.cl-logos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.cl-logos .wcard{padding:14px;display:flex;flex-direction:column;gap:10px}
-.cl-logos .ph{height:64px;border-radius:10px}
-.cl-logos b{font-size:.85rem}
+/* ---------- Maquila (oscura: texto + foto con etiquetas + clientes) ---------- */
+.maquila{position:relative;color:#fff;padding:calc(var(--sec) + 24px) 0 var(--sec)}
+.maquila .eb{color:#cfdcf7}
+.mq-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+.mq-title{font-size:clamp(2.3rem,4.4vw,3.7rem);letter-spacing:-.035em;line-height:1.04}
+.mq-title .hl2{color:#a9c2ff}
+.mq-sub{font-size:clamp(1.05rem,1.5vw,1.3rem);font-weight:500;margin-top:24px;color:#fff}
+.mq-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.mq-media{position:relative;padding-right:150px}
+.mq-photo{width:min(100%,400px);aspect-ratio:400/430;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mq-photo img{width:100%;height:100%;object-fit:cover}
+.mq-pills{list-style:none;position:absolute;left:min(calc(100% - 190px),370px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px}
+.mq-pills li{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;padding:9px 24px 9px 9px;border-radius:999px;font-weight:700;font-size:.92rem;
+  background:rgba(18,44,104,.72);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}
+.mq-pills li:nth-child(2){margin-left:24px}
+.pi{width:42px;height:42px;flex:none;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center}
+.pi svg{width:20px;height:20px}
+/* Las etiquetas entran una por una cuando aparece la foto */
+.js .rv .mq-pills li{opacity:0;transform:translate3d(24px,0,0);transition:opacity .7s var(--ease) var(--d),transform .8s var(--ease) var(--d)}
+.js .rv.in .mq-pills li{opacity:1;transform:none}
+/* Clientes: cinta de logos que se mueve sola */
+.mq-clients{margin-top:clamp(64px,8vw,104px)}
+.mq-clients .eb{color:#cfdcf7}
+.marquee{margin:34px auto 0;max-width:var(--max);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mq-track{display:flex;width:max-content;animation:marq 34s linear infinite}
+.mq-set{display:flex;gap:18px;padding-right:18px}
+.mq-logo{width:184px;height:96px;flex:none;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -18px rgba(0,0,0,.6)}
+.mq-logo img{max-width:74%;max-height:66%;object-fit:contain}
+@keyframes marq{to{transform:translate3d(-50%,0,0)}}
+@media (hover:hover){.marquee:hover .mq-track{animation-play-state:paused}}
 
-/* ---------- Marcas (tarjeta destacada oscura + tarjetas) ---------- */
-.marcas{background:#fff;padding:var(--sec) 0;text-align:center}
-.marcas .lead{margin:14px auto 0}
-.feat{position:relative;margin:56px auto 0;max-width:980px;background:var(--deep);color:#fff;border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;text-align:left}
-.feat .tag{position:absolute;top:-12px;left:28px;background:var(--navy);color:#fff;font-size:.68rem;font-weight:700;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
-.feat h3{font-size:1.9rem}
-.feat p{color:#a8b5d1;font-size:.9rem;margin-top:8px}
-.feat ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;align-content:center;font-size:.92rem}
-.feat li{display:flex;gap:10px;align-items:center}
-.feat li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:rgba(255,255,255,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23cfdcf7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.brand-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:980px;margin:16px auto 0}
-.brand{border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;background:#fff}
-.brand .ph{height:86px;margin-bottom:12px}
-.brand b{font-size:.95rem}
+/* ---------- Marcas: tarjetas en arco; la activa se abre y se vuelve oscura ---------- */
+.marcas{background:linear-gradient(180deg,#f4f7fd,#e8eef8);padding:var(--sec) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
+.sec-sub{color:var(--muted);font-size:1rem;justify-self:end;max-width:380px;padding-bottom:10px}
+.bcards{display:flex;gap:18px;height:clamp(360px,30vw,420px);margin-top:56px}
+.bcard{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:26px 22px;border-radius:180px 180px 24px 24px;overflow:hidden;
+  background:#fff;color:var(--navy);box-shadow:0 20px 40px -28px rgba(11,42,99,.4);text-align:center;
+  transition:flex-grow .7s var(--ease),background-color .5s ease,color .4s ease,box-shadow .4s ease}
+.js .rv.bcard{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),flex-grow .7s var(--ease),background-color .5s ease,color .4s ease,box-shadow .4s ease}
+.bcard::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(60% 45% at 50% 42%,color-mix(in srgb,var(--glow) 45%,transparent),transparent 70%),linear-gradient(180deg,#0a1f4d,#123477)}
+.bcard>*{position:relative}
+.bc-n{font-size:.72rem;font-weight:700;letter-spacing:.2em;color:#55627d;transition:color .4s}
+.bc-logo{flex:1;display:grid;place-items:center;width:100%}
+.bc-logo img{width:100%;max-width:200px;max-height:110px;object-fit:contain;transition:max-width .7s var(--ease),max-height .7s var(--ease)}
+.bc-foot{display:flex;align-items:center;justify-content:center;width:100%;gap:12px}
+.bc-foot b{font-size:1.05rem;font-weight:800}
+.bc-arr{display:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);place-items:center;flex:none}
+.bc-arr svg{width:22px;height:22px}
+.bcard.is-on{flex-grow:2.6;color:#fff;box-shadow:0 30px 50px -26px rgba(7,28,69,.65)}
+.bcard.is-on::before{opacity:1}
+.bcard.is-on .bc-n{color:#cfdcf7}
+.bcard.is-on .bc-logo img{max-width:min(78%,340px);max-height:170px}
+.bcard.is-on .bc-foot{justify-content:space-between;padding:0 8px}
+.bcard.is-on .bc-foot b{font-size:1.5rem}
+.bcard.is-on .bc-arr{display:grid}
+/* Logos con contorno oscuro: llevan una base clara sobre la tarjeta oscura */
+.bcard.is-on .bc-logo img[src*="rio-ka"]{background:#fff;border-radius:16px;padding:12px 16px}
+.bcard:focus-visible{outline:2px solid #2f6fd6;outline-offset:4px}
 
 /* ---------- Novedades ---------- */
-.novedades{background:var(--light);padding:var(--sec) 0}
-.news{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.post{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
-.post .ph{height:170px;border-radius:0;border:0;border-bottom:1px dashed rgba(11,42,99,.22)}
-.post .body{padding:18px}
-.ej{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--light);border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.post h3{font-size:1rem;font-weight:700;letter-spacing:0}
-.post p{font-size:.84rem;color:var(--muted);margin-top:6px}
+.novedades{background:linear-gradient(180deg,#f4f7fd,#e9eef8);padding:var(--sec) 0}
+.demo{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px;font-size:.86rem;color:var(--muted)}
+.demo span{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:#fff;border:1px solid rgba(11,42,99,.14);border-radius:999px;padding:6px 12px}
+.nf{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nf button{padding:11px 20px;border-radius:999px;background:#fff;border:1px solid rgba(11,42,99,.14);color:var(--navy);font-weight:700;font-size:.88rem;white-space:nowrap;transition:background-color .3s,color .3s,box-shadow .3s}
+.nf button.is-on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 10px 20px -10px rgba(11,42,99,.6)}
+@media (hover:hover){.nf button:not(.is-on):hover{border-color:rgba(11,42,99,.35)}}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.np{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 22px 40px -30px rgba(11,42,99,.45)}
+.np.is-out{display:none}
+.np.is-feat{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr}
+.np-img{position:relative;height:210px;overflow:hidden}
+.np.is-feat .np-img{height:auto;min-height:100%}
+.np-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media (hover:hover){.np:hover .np-img img{transform:scale(1.05)}}
+.np-ej{position:absolute;top:14px;left:14px;font-size:.64rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(7,28,69,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px}
+.np-body{padding:24px 26px 28px;display:flex;flex-direction:column}
+.np.is-feat .np-body{justify-content:center;padding:40px 44px}
+.np-meta{display:flex;align-items:center;gap:12px;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#55627d}
+.np-cat{color:var(--navy);background:#eaf0fb;border-radius:999px;padding:6px 12px}
+.np h3{font-size:1.12rem;font-weight:800;color:var(--navy);margin-top:16px;letter-spacing:-.01em}
+.np.is-feat h3{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.np-txt{font-size:.88rem;color:var(--muted);margin-top:10px}
+.js .np.in.fade{animation:npIn .5s var(--ease)}
+@keyframes npIn{from{opacity:0;transform:translate3d(0,14px,0)}}
+
+/* ---------- Contacto: tarjetas en arco con foto ---------- */
+.contacto{background:#fff;padding:var(--sec) 0}
+.ccards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.ccard{position:relative;display:block;height:clamp(400px,34vw,460px);border-radius:240px 240px 26px 26px;overflow:hidden;color:#fff;isolation:isolate;box-shadow:0 26px 46px -30px rgba(7,28,69,.6)}
+.ccard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s var(--ease)}
+.ccard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,35,85,0) 38%,rgba(11,35,85,.72) 66%,#0b2357 94%)}
+.cc-body{position:absolute;left:0;right:0;bottom:0;padding:26px 28px 30px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.cc-body b{display:block;font-size:clamp(1.3rem,1.9vw,1.6rem);font-weight:800;line-height:1.12;letter-spacing:-.02em}
+.cc-txt{display:block;font-size:.88rem;color:#d7e1f5;margin-top:10px}
+.cc-arr{width:48px;height:48px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);display:grid;place-items:center;transition:transform .35s var(--ease),background-color .3s}
+.cc-arr svg{width:20px;height:20px}
+.cc-arr.ct-arr-red{background:var(--red);border-color:var(--red);box-shadow:0 8px 20px -6px rgba(255,17,53,.6)}
+@media (hover:hover){
+  .ccard:hover img{transform:scale(1.06)}
+  .ccard:hover .cc-arr{transform:translateX(4px)}
+}
+.ccard:focus-visible{outline:2px solid #2f6fd6;outline-offset:4px}
+.ct-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.ct-panel>div{overflow:hidden}
+.ct-panel.open{grid-template-rows:1fr}
+.ct-close{position:absolute;top:16px;right:18px;z-index:1;width:38px;height:38px;border-radius:50%;color:#fff;font-size:1.5rem;line-height:1;background:rgba(255,255,255,.08)}
+@media (hover:hover){.ct-close:hover{background:rgba(255,255,255,.16)}}
 
 /* ---------- Trabaja con nosotros (acordeón) ---------- */
 .trabaja{padding:var(--sec) 0;background:#fff}
@@ -292,9 +364,8 @@ section{scroll-margin-top:80px}
 .acc-panel>div{overflow:hidden}
 .acc-panel p{padding:0 0 18px;color:var(--muted);font-size:.9rem}
 
-/* ---------- Contacto (tarjeta oscura con brillo) ---------- */
-.contacto{background:var(--light);padding:var(--sec) 0}
-.cta{position:relative;overflow:hidden;border-radius:28px;background:var(--deep);color:#fff;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+/* ---------- Contacto: formulario que se abre desde las tarjetas ---------- */
+.cta{position:relative;overflow:hidden;border-radius:28px;margin-top:28px;background:var(--deep);color:#fff;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 .cta::before{content:"";position:absolute;width:640px;height:640px;right:-160px;bottom:-320px;border-radius:50%;background:radial-gradient(circle,rgba(64,112,204,.55),rgba(64,112,204,0) 65%);pointer-events:none}
 .cta h2{font-size:clamp(1.8rem,3.4vw,2.6rem);position:relative}
 .cta p{color:#a8b5d1;margin-top:12px;position:relative}
@@ -353,7 +424,7 @@ section{scroll-margin-top:80px}
 .stats b{font-variant-numeric:tabular-nums}
 
 /* ---------- Tarjetas: se inclinan hacia el cursor y brillan donde está ---------- */
-.cards,.cl-grid,.cl-logos,.brand-grid,.news{perspective:900px}
+.cards{perspective:900px}
 .tilt{position:relative;isolation:isolate;transition:rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
 .js .rv.tilt{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
@@ -376,7 +447,7 @@ section{scroll-margin-top:80px}
   .hero-copy{padding-bottom:12vh}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
 
-  .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
+  .qh .wrap,.trabaja .wrap,.cta{grid-template-columns:1fr}
   .qh .sticky{position:static}
   .qh .sticky .h2{margin-top:0}
   .qh-scene.is-on{opacity:.3}
@@ -387,16 +458,27 @@ section{scroll-margin-top:80px}
   .fact-ico svg{width:30px;height:30px}
   .fact-tag{top:12px;right:12px;font-size:.66rem}
   .qh .wrap{gap:32px}
-  .cl-grid{grid-template-columns:1fr}
-  .brand-grid{grid-template-columns:repeat(2,1fr)}
-  .news{grid-template-columns:1fr}
   .cta{padding:32px 22px}
   .cta .row{flex-direction:column}
   .foot .top{grid-template-columns:1fr 1fr}
-  .feat{padding:30px 22px}
-  .feat ul{grid-template-columns:1fr}
-  .step{grid-template-columns:56px 44px 1fr;gap:12px}
-  .step .n{font-size:2rem}
+  .mq-grid{grid-template-columns:1fr;gap:40px}
+  .mq-media{padding-right:0}
+  .mq-photo{width:100%;aspect-ratio:4/3.4}
+  .mq-pills{position:relative;left:auto;top:auto;transform:none;margin-top:-34px;padding:0 12px}
+  .mq-pills li:nth-child(2){margin-left:0}
+  .mq-btns .btn{flex:1 1 auto;justify-content:center}
+  .mq-logo{width:150px;height:84px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .bcards{display:grid;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:30px 24px;scrollbar-width:none;height:auto}
+  .bcards::-webkit-scrollbar{display:none}
+  .bcard{height:340px;scroll-snap-align:center}
+  .ngrid{grid-template-columns:1fr}
+  .np.is-feat{grid-column:auto;grid-template-columns:1fr}
+  .np.is-feat .np-img{min-height:220px}
+  .nf{flex-wrap:nowrap;overflow-x:auto;margin:0 -24px;padding:4px 24px 10px;scrollbar-width:none}
+  .nf::-webkit-scrollbar{display:none}
+  .ccards{grid-template-columns:1fr;gap:16px}
+  .ccard{height:400px}
 }
 
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
@@ -414,6 +496,11 @@ section{scroll-margin-top:80px}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
   .car-track{scroll-behavior:auto}
+  .mq-track{width:auto;flex-wrap:wrap;justify-content:center}
+  .mq-set{flex-wrap:wrap;justify-content:center;padding-right:0}
+  .mq-set[aria-hidden]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .js .rv .mq-pills li{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -549,74 +636,67 @@ section{scroll-margin-top:80px}
 <div class="curtain">
 <!-- MAQUILA -->
 <section class="maquila" id="maquila">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Maquila</p>
-      <h2 class="h2 split">Fabricamos para tu marca</h2>
-      <p class="lead">Ponemos nuestras plantas al servicio de otras marcas.</p>
+  <div class="wrap mq-grid">
+    <div class="mq-copy rv">
+      <p class="eb eb-line">Maquila</p>
+      <h2 class="mq-title">Fabricamos y desarrollamos productos para tu <span class="hl2">marca</span></h2>
+      <p class="mq-sub">Tu aliado estratégico en maquila.</p>
+      <div class="mq-btns">
+        <a href="#contacto" class="btn btn-red btn-lg" data-form="comercial">Contacto comercial</a>
+        <a href="#trabaja" class="btn btn-out btn-lg" data-open-acc="2">Conocer la maquila <span class="arr">→</span></a>
+      </div>
     </div>
-    <div class="steps">
-      <div class="step rv rv-step" style="--d:0.00s"><span class="n">01</span>
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></span>
-        <div><h3>Fórmulas a la medida</h3><p>Desarrollamos la fórmula que tu producto necesita.</p></div></div>
-      <div class="step rv rv-step" style="--d:0.09s"><span class="n">02</span>
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-        <div><h3>Portafolio listo para tu marca</h3><p>Elige productos de nuestro portafolio para tu marca.</p></div></div>
-      <div class="step rv rv-step" style="--d:0.18s"><span class="n">03</span>
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-        <div><h3>Materias primas a tu necesidad</h3><p>Materias primas según lo que necesites.</p></div></div>
+    <div class="mq-media rv rv-side">
+      <div class="mq-photo"><img src="media/ilv-maquila-formulas.webp" alt="Pipeta llenando tubos de muestra en el laboratorio" width="999" height="1100" loading="lazy" decoding="async"></div>
+      <ul class="mq-pills">
+        <li style="--d:.25s"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>Fórmulas a la medida</li>
+        <li style="--d:.37s"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>Portafolio listo para tu marca</li>
+        <li style="--d:.49s"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>Materias primas a tu necesidad</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mq-clients" id="clientes">
+    <p class="eb eb-center rv">Ya confiaron en nosotros</p>
+    <div class="marquee rv" aria-label="Clientes">
+      <div class="mq-track"><div class="mq-set"><div class="mq-logo"><img src="media/ilv-cliente-d1.webp" alt="Logo Tiendas D1" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-exito.webp" alt="Logo Éxito" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-favorita.webp" alt="Logo Corporación Favorita" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-aje.webp" alt="Logo AJE" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-3a.webp" alt="Logo 3A Hard Discount" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-makro.webp" alt="Logo Makro" loading="lazy" decoding="async"></div></div><div class="mq-set" aria-hidden="true"><div class="mq-logo"><img src="media/ilv-cliente-d1.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-exito.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-favorita.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-aje.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-3a.webp" alt="" loading="lazy" decoding="async"></div><div class="mq-logo"><img src="media/ilv-cliente-makro.webp" alt="" loading="lazy" decoding="async"></div></div></div>
     </div>
   </div>
 </section>
-
-<!-- CLIENTES -->
-<section class="clientes" id="clientes">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Clientes</p>
-      <h2 class="h2 split">Confían en nosotros</h2>
-    </div>
-    <div class="cl-grid">
-      <div class="wcard cl-feature rv rv-pop tilt">
-        <div class="ph ph-img" style="height:150px"><img src="media/ilv-tienda.webp" alt="Pasillo de supermercado con productos de aseo" width="1000" height="750" loading="lazy" decoding="async"></div>
-        <p>Fabricamos para grandes cadenas de comercio.</p>
-        <small>Tiendas D1 · Éxito · Corporación Favorita · AJE · 3A Hard Discount · Makro</small>
-      </div>
-      <div class="cl-logos">
-        <div class="wcard rv rv-pop tilt" style="--d:.04s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-d1.webp" alt="Logo Tiendas D1" loading="lazy" decoding="async"></div><b>Tiendas D1</b></div>
-        <div class="wcard rv rv-pop tilt" style="--d:.10s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-exito.webp" alt="Logo Éxito" loading="lazy" decoding="async"></div><b>Éxito</b></div>
-        <div class="wcard rv rv-pop tilt" style="--d:.16s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-favorita.webp" alt="Logo Corporación Favorita" loading="lazy" decoding="async"></div><b>Corporación Favorita</b></div>
-        <div class="wcard rv rv-pop tilt" style="--d:.22s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-aje.webp" alt="Logo AJE" loading="lazy" decoding="async"></div><b>AJE</b></div>
-        <div class="wcard rv rv-pop tilt" style="--d:.28s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-3a.webp" alt="Logo 3A Hard Discount" loading="lazy" decoding="async"></div><b>3A Hard Discount</b></div>
-        <div class="wcard rv rv-pop tilt" style="--d:.34s"><div class="ph ph-img ph-logo"><img src="media/ilv-cliente-makro.webp" alt="Logo Makro" loading="lazy" decoding="async"></div><b>Makro</b></div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- MARCAS -->
 <section class="marcas" id="marcas">
   <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Marcas</p>
-      <h2 class="h2 split">Nuestras marcas propias</h2>
-      <p class="lead">Productos de aseo para el hogar y cuidado personal, hechos por Industrias La Victoria.</p>
+    <div class="sec-head rv">
+      <div><p class="eb eb-line">Marcas propias</p><h2 class="h2b split">Nuestras marcas</h2></div>
+      <p class="sec-sub">Marcas propias que llegan a los hogares colombianos.</p>
     </div>
-    <div class="feat rv">
-      <span class="tag">Hechas en Chinchiná, Caldas</span>
-      <div>
-        <h3>5 marcas propias</h3>
-        <p>Para el cuidado de tu ropa, tu hogar y tu cuidado personal.</p>
-        <a href="#contacto" class="btn btn-red" style="margin-top:22px">Contáctanos <span class="arr">→</span></a>
-      </div>
-      <ul><li>Victory</li><li>Arras</li><li>Bow</li><li>Rio Ka</li><li>SuperMatic</li></ul>
-    </div>
-    <div class="brand-grid">
-      <div class="brand rv rv-pop tilt" style="--d:.03s"><div class="ph ph-img ph-logo"><img src="media/ilv-marca-victory.png" alt="Logo Victory" loading="lazy" decoding="async"></div><b>Victory</b></div>
-      <div class="brand rv rv-pop tilt" style="--d:.08s"><div class="ph ph-img ph-logo"><img src="media/ilv-marca-arras.png" alt="Logo Arras" loading="lazy" decoding="async"></div><b>Arras</b></div>
-      <div class="brand rv rv-pop tilt" style="--d:.13s"><div class="ph ph-img ph-logo"><img src="media/ilv-marca-bow.png" alt="Logo Bow" loading="lazy" decoding="async"></div><b>Bow</b></div>
-      <div class="brand rv rv-pop tilt" style="--d:.18s"><div class="ph ph-img ph-logo"><img src="media/ilv-marca-rio-ka.png" alt="Logo Rio Ka" loading="lazy" decoding="async"></div><b>Rio Ka</b></div>
-      <div class="brand rv rv-pop tilt" style="--d:.23s"><div class="ph ph-img ph-logo"><img src="media/ilv-marca-supermatic.png" alt="Logo SuperMatic" loading="lazy" decoding="async"></div><b>SuperMatic</b></div>
+    <div class="bcards" id="brandCards">
+      <button class="bcard rv rv-pop is-on" type="button" style="--d:0.00s;--glow:#e3241b" aria-pressed="true">
+        <span class="bc-n">01</span>
+        <span class="bc-logo"><img src="media/ilv-marca-victory.png" alt="Logo Victory" loading="lazy" decoding="async"></span>
+        <span class="bc-foot"><b>Victory</b><span class="bc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <button class="bcard rv rv-pop" type="button" style="--d:0.06s;--glow:#f2b705" aria-pressed="false">
+        <span class="bc-n">02</span>
+        <span class="bc-logo"><img src="media/ilv-marca-arras.png" alt="Logo Arras" loading="lazy" decoding="async"></span>
+        <span class="bc-foot"><b>Arras</b><span class="bc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <button class="bcard rv rv-pop" type="button" style="--d:0.12s;--glow:#e3241b" aria-pressed="false">
+        <span class="bc-n">03</span>
+        <span class="bc-logo"><img src="media/ilv-marca-bow.png" alt="Logo Bow" loading="lazy" decoding="async"></span>
+        <span class="bc-foot"><b>Bow</b><span class="bc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <button class="bcard rv rv-pop" type="button" style="--d:0.18s;--glow:#6a3fb5" aria-pressed="false">
+        <span class="bc-n">04</span>
+        <span class="bc-logo"><img src="media/ilv-marca-rio-ka.png" alt="Logo Rio Ka" loading="lazy" decoding="async"></span>
+        <span class="bc-foot"><b>Rio Ka</b><span class="bc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <button class="bcard rv rv-pop" type="button" style="--d:0.24s;--glow:#ff4b1f" aria-pressed="false">
+        <span class="bc-n">05</span>
+        <span class="bc-logo"><img src="media/ilv-marca-supermatic.png" alt="Logo SuperMatic" loading="lazy" decoding="async"></span>
+        <span class="bc-foot"><b>SuperMatic</b><span class="bc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </button>
     </div>
   </div>
 </section>
@@ -625,13 +705,33 @@ section{scroll-margin-top:80px}
 <section class="novedades" id="novedades">
   <div class="wrap">
     <div class="rv">
-      <p class="eyebrow">Novedades</p>
-      <h2 class="h2 split">Lo último de ILV</h2>
+      <p class="eb eb-line">Comunicación</p><h2 class="h2b split">Novedades</h2>
     </div>
-    <div class="news">
-      <article class="post rv rv-pop tilt" style="--d:.04s"><div class="ph ph-img"><img src="media/ilv-noticia-destacada.webp" alt="Persona trabajando en un laboratorio de equipos" loading="lazy" decoding="async"></div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
-      <article class="post rv rv-pop tilt" style="--d:.12s"><div class="ph ph-img"><img src="media/ilv-noticia-2.webp" alt="Equipo trabajando en una oficina" loading="lazy" decoding="async"></div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
-      <article class="post rv rv-pop tilt" style="--d:.20s"><div class="ph ph-img"><img src="media/ilv-noticia-3.webp" alt="Bodega con estantes de cajas" loading="lazy" decoding="async"></div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+    <p class="demo rv"><span>Demostración</span>Publicaciones de ejemplo con contenido ficticio, para mostrar cómo se verá esta sección.</p>
+    <div class="nf rv" role="group" aria-label="Filtrar novedades">
+      <button type="button" class="is-on" aria-pressed="true" data-f="todas">Todas</button><button type="button" aria-pressed="false" data-f="actualidad">Actualidad</button><button type="button" aria-pressed="false" data-f="tips">Tips</button><button type="button" aria-pressed="false" data-f="oportunidades">Oportunidades</button><button type="button" aria-pressed="false" data-f="marcas">Nuestras marcas</button><button type="button" aria-pressed="false" data-f="innovacion">Innovación</button>
+    </div>
+    <div class="ngrid" id="newsGrid">
+      <article class="np rv rv-pop is-feat" data-cat="actualidad" style="--d:0.00s">
+        <div class="np-img"><img src="media/ilv-planta.webp" alt="Bodega con estanterías y cajas listas para despacho" loading="lazy" decoding="async"><span class="np-ej">Ejemplo</span></div>
+        <div class="np-body"><p class="np-meta"><span class="np-cat">Actualidad</span><time datetime="2026-12-10">10 dic 2026</time></p><h3>Así preparamos cada pedido antes de llegar a tu tienda</h3><p class="np-txt">Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p></div>
+      </article>
+      <article class="np rv rv-pop" data-cat="tips" style="--d:0.06s">
+        <div class="np-img"><img src="media/ilv-aseo-hogar.webp" alt="Canasta con ropa para lavar" loading="lazy" decoding="async"><span class="np-ej">Ejemplo</span></div>
+        <div class="np-body"><p class="np-meta"><span class="np-cat">Tips</span><time datetime="2026-12-03">3 dic 2026</time></p><h3>5 hábitos para que tu ropa se vea como nueva por más tiempo</h3><p class="np-txt">Separa por colores, dosifica bien el detergente y sigue las etiquetas: pequeños cambios que cuidan tus prendas.</p></div>
+      </article>
+      <article class="np rv rv-pop" data-cat="oportunidades" style="--d:0.12s">
+        <div class="np-img"><img src="media/ilv-noticia-2.webp" alt="Dos personas trabajando en computador" loading="lazy" decoding="async"><span class="np-ej">Ejemplo</span></div>
+        <div class="np-body"><p class="np-meta"><span class="np-cat">Oportunidades</span><time datetime="2026-11-26">26 nov 2026</time></p><h3>¿Quieres trabajar con nosotros? Así publicaremos nuestras convocatorias</h3><p class="np-txt">En este espacio encontrarás las ofertas laborales vigentes y los pasos para postularte.</p></div>
+      </article>
+      <article class="np rv rv-pop" data-cat="marcas" style="--d:0.18s">
+        <div class="np-img"><img src="media/ilv-tienda.webp" alt="Pasillo de supermercado con productos" loading="lazy" decoding="async"><span class="np-ej">Ejemplo</span></div>
+        <div class="np-body"><p class="np-meta"><span class="np-cat">Nuestras marcas</span><time datetime="2026-11-18">18 nov 2026</time></p><h3>Lanzamientos y novedades de nuestras marcas en un solo lugar</h3><p class="np-txt">Aquí compartiremos nuevos productos y presentaciones de Victory, Arras, Bow, Rio Ka y SuperMatic.</p></div>
+      </article>
+      <article class="np rv rv-pop" data-cat="innovacion" style="--d:0.24s">
+        <div class="np-img"><img src="media/ilv-maquila-laboratorio.webp" alt="Equipo de laboratorio trabajando con muestras" loading="lazy" decoding="async"><span class="np-ej">Ejemplo</span></div>
+        <div class="np-body"><p class="np-meta"><span class="np-cat">Innovación</span><time datetime="2026-11-05">5 nov 2026</time></p><h3>Del laboratorio a tu hogar: así desarrollamos una fórmula</h3><p class="np-txt">Investigación, pruebas y control de calidad: las etapas detrás de cada producto que fabricamos.</p></div>
+      </article>
     </div>
   </div>
 </section>
@@ -656,18 +756,37 @@ section{scroll-margin-top:80px}
 <!-- CONTACTO -->
 <section class="contacto" id="contacto">
   <div class="wrap">
-    <div class="cta rv">
-      <div>
-        <h2>Hablemos de tu próximo producto</h2>
-        <p>Escríbenos para conocer nuestras marcas o fabricar para la tuya.</p>
-        <div class="info"><span>Chinchiná, Caldas, Colombia</span><span>[Teléfono]</span><span>[Correo]</span></div>
-      </div>
-      <form onsubmit="event.preventDefault();this.querySelector('small').textContent='[Pendiente: conectar el envío del formulario]'">
+    <div class="rv"><p class="eb eb-line">Contacto</p><h2 class="h2b split">Trabajemos juntos</h2></div>
+    <div class="ccards">
+      <a class="ccard rv rv-pop" href="#contacto" data-form="comercial" style="--d:0.00s">
+        <img src="media/ilv-cta-comercial.webp" alt="Dos personas dándose la mano" loading="lazy" decoding="async">
+        <span class="cc-body"><span><b>Contacto comercial</b><span class="cc-txt">Cotiza un producto o consulta por maquila.</span></span><span class="cc-arr ct-arr-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="ccard rv rv-pop" href="#trabaja"  style="--d:0.08s">
+        <img src="media/ilv-cta-empleo.webp" alt="Mujer celebrando en su lugar de trabajo" loading="lazy" decoding="async">
+        <span class="cc-body"><span><b>Trabaja con nosotros</b><span class="cc-txt">Conoce las vacantes y súmate al equipo.</span></span><span class="cc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+      <a class="ccard rv rv-pop" href="#contacto" data-form="pqr" style="--d:0.16s">
+        <img src="media/ilv-cta-usuario.webp" alt="Mujer sonriendo" loading="lazy" decoding="async">
+        <span class="cc-body"><span><b>Queremos escucharte</b><span class="cc-txt">Envíanos tus preguntas, sugerencias o reclamos.</span></span><span class="cc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+      </a>
+    </div>
+    <div class="ct-panel" id="ctPanel" inert>
+      <div><div class="cta" id="ctForm">
+        <button type="button" class="ct-close" id="ctClose" aria-label="Cerrar formulario">×</button>
+        <div>
+          <h2 id="ctTitle">Hablemos de tu próximo producto</h2>
+          <p id="ctText">Escríbenos para conocer nuestras marcas o fabricar para la tuya.</p>
+          <div class="info"><span>Chinchiná, Caldas, Colombia</span><span>[Teléfono]</span><span>[Correo]</span></div>
+        </div>
+        <form onsubmit="event.preventDefault();this.querySelector('small').textContent='[Pendiente: conectar el envío del formulario]'">
+        <input type="hidden" name="asunto" id="ctAsunto" value="General">
         <div class="row"><input type="text" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required><input type="email" name="correo" placeholder="Tu correo" aria-label="Tu correo" required></div>
         <textarea name="mensaje" placeholder="Cuéntanos qué necesitas" aria-label="Mensaje"></textarea>
         <div><button type="submit" class="btn btn-red">Contáctanos <span class="arr">→</span></button></div>
         <small aria-live="polite">Te responderemos lo antes posible.</small>
       </form>
+      </div></div>
     </div>
   </div>
 </section>
@@ -769,7 +888,7 @@ section{scroll-margin-top:80px}
         heroCopy.style.opacity = Math.max(0, 1 - k * 1.6).toFixed(3);
       }
     }
-    var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('clientes').getBoundingClientRect();
+    var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('maquila').getBoundingClientRect();
     overDark = em.bottom > 64 || (cl.top < 64 && cl.bottom > 64);
     setTop();
     /* Marcas: la tarjeta oscura crece mientras entra */
@@ -863,6 +982,80 @@ section{scroll-margin-top:80px}
     });
     pad(); check();
   })();
+
+  /* Marcas: la tarjeta señalada se abre y se vuelve oscura */
+  (function(){
+    var box = document.getElementById('brandCards'); if (!box) return;
+    var cs = [].slice.call(box.querySelectorAll('.bcard')), narrow = window.matchMedia('(max-width: 860px)'), st = 0;
+    function on(i){ cs.forEach(function(c, k){ c.classList.toggle('is-on', k === i); c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); }
+    cs.forEach(function(c, k){
+      c.addEventListener('click', function(){ on(k); });
+      c.addEventListener('focus', function(){ on(k); });
+      c.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse' && !narrow.matches) on(k); });
+    });
+    /* En celular: la tarjeta del centro queda activa al deslizar */
+    box.addEventListener('scroll', function(){
+      if (!narrow.matches || st) return;
+      st = requestAnimationFrame(function(){
+        st = 0; var mid = box.getBoundingClientRect().left + box.clientWidth / 2, best = 0, bd = 1e9;
+        cs.forEach(function(c, k){ var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd){ bd = d; best = k; } });
+        on(best);
+      });
+    }, {passive:true});
+  })();
+
+  /* Novedades: filtros por categoría */
+  (function(){
+    var grid = document.getElementById('newsGrid'); if (!grid) return;
+    var posts = [].slice.call(grid.querySelectorAll('.np')), btns = [].slice.call(document.querySelectorAll('.nf button'));
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.getAttribute('data-f');
+        btns.forEach(function(x){ x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        posts.forEach(function(p, k){
+          var show = f === 'todas' || p.getAttribute('data-cat') === f;
+          p.classList.toggle('is-out', !show);
+          p.classList.toggle('is-feat', f === 'todas' && k === 0);
+          p.classList.add('in'); p.classList.remove('fade'); void p.offsetWidth; if (show && !reduce.matches) p.classList.add('fade');
+        });
+      });
+    });
+  })();
+
+  /* Contacto: las tarjetas abren el formulario con el tema elegido */
+  (function(){
+    var panel = document.getElementById('ctPanel'); if (!panel) return;
+    var title = document.getElementById('ctTitle'), text = document.getElementById('ctText'), asunto = document.getElementById('ctAsunto');
+    var temas = {
+      comercial: ['Contacto comercial', 'Cotiza un producto o consulta por maquila.', 'Comercial'],
+      pqr: ['Queremos escucharte', 'Envíanos tus preguntas, sugerencias o reclamos.', 'Preguntas, sugerencias o reclamos']
+    };
+    function open(k){
+      var t = temas[k]; title.textContent = t[0]; text.textContent = t[1]; asunto.value = t[2];
+      panel.classList.add('open'); panel.removeAttribute('inert');
+      setTimeout(function(){
+        var y = panel.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({top: y, behavior: reduce.matches ? 'auto' : 'smooth'});
+        var first = panel.querySelector('input:not([type=hidden])'); if (first) first.focus({preventScroll:true});
+      }, reduce.matches ? 0 : 120);
+    }
+    document.querySelectorAll('[data-form]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); open(a.getAttribute('data-form')); });
+    });
+    document.getElementById('ctClose').addEventListener('click', function(){
+      panel.classList.remove('open'); panel.setAttribute('inert', '');
+      var c = document.querySelector('.ccard'); if (c) c.focus({preventScroll:true});
+    });
+  })();
+
+  /* «Conocer la maquila»: abre la pregunta sobre maquila en Trabaja con nosotros */
+  document.querySelectorAll('[data-open-acc]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var it = document.querySelectorAll('.acc-item')[+a.getAttribute('data-open-acc')];
+      if (it && !it.classList.contains('open')) it.querySelector('button').click();
+    });
+  });
+
 
   /* Burbujas que suben detrás de «Todo lo que necesitas» */
   (function(){
