@@ -140,17 +140,68 @@ section{scroll-margin-top:80px}
 .hero :focus-visible{outline-color:#fff}
 
 .hero-kicker{margin:0 auto;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.9}
+
+/* ---------- Somos expertos en: carrusel centrado ----------
+   La ficha del centro está al frente; las de los lados se achican y se apagan según su distancia (--p). */
+.expertos{--xw:clamp(250px,24vw,320px);--xg:22px;margin-inline:calc(50% - 50vw);text-align:left}
+.expertos .hero-kicker{text-align:center}
+.x-track{display:flex;gap:var(--xg);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:26px calc(50vw - var(--xw) / 2) 30px;outline:none}
+.x-track::-webkit-scrollbar{display:none}
+.x-track:focus-visible{outline:2px solid #cfdcf7;outline-offset:-6px;border-radius:30px}
+@media (hover:hover) and (pointer:fine){.x-track{cursor:grab}}
+.x-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.x-track.dragging .xcard{pointer-events:none}
+.xcard{--p:0;flex:none;width:var(--xw);aspect-ratio:4/5;scroll-snap-align:center;display:flex;flex-direction:column;overflow:hidden;border-radius:28px;color:var(--deep);
+  background:linear-gradient(180deg,#fff 0%,#f1f5fc 100%);box-shadow:0 30px 60px -30px rgba(0,8,30,.75);
+  transform:scale(calc(.84 + .16 * var(--p)));opacity:calc(.45 + .55 * var(--p));transform-origin:50% 60%;will-change:transform}
+.xcard figure{position:relative;margin:0;height:57%;overflow:hidden;background:#e8eef8}
+.xcard figure img{width:100%;height:100%;object-fit:cover;display:block}
+.xcard figure::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);pointer-events:none}
+.x-num{position:absolute;top:14px;left:14px;z-index:1;font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--navy);
+  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 10px;border-radius:99px}
+.x-pend{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#7f93bd;
+  background:radial-gradient(120% 90% at 50% 20%,#f4f7fd,#dde6f5)}
+.x-pend svg{width:52px;height:52px}
+.x-pend span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.x-body{flex:1;display:flex;flex-direction:column;padding:6px 24px 22px}
+.x-line{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5b72a3}
+.xcard h3{font-size:clamp(1.3rem,1.7vw,1.6rem);font-weight:800;letter-spacing:-.015em;line-height:1.12;margin-top:6px}
+.x-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--navy);
+  opacity:var(--p);transform:translateY(calc((1 - var(--p)) * 8px))}
+.x-go span{transition:transform 250ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.xcard:hover .x-go span{transform:translateX(4px)}}
+.xcard.lift::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(11,42,99,.07),transparent 70%)}
+/* última ficha: todas las marcas */
+.x-all{background:linear-gradient(160deg,#1d4590 0%,#0b2a63 60%,#071c45 100%);color:#fff;border:1px solid rgba(159,182,230,.3)}
+.x-all .x-body{padding:30px 26px 26px;justify-content:flex-start}
+.x-all .x-line{color:#9fb6e6}
+.x-all h3{font-size:clamp(1.7rem,2.3vw,2.1rem)}
+.x-brands{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.x-brands li{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.x-all .x-go{color:#fff}
+/* navegación: flechas + nombres */
+.x-nav{display:flex;align-items:center;justify-content:center;gap:14px;padding:0 20px}
+.x-chips{display:flex;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.x-chip{font:inherit;font-size:.82rem;font-weight:600;color:#c9d6f0;background:none;border:0;padding:9px 15px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background-color 250ms ease,color 250ms ease}
+.x-chip[aria-current="true"]{background:#fff;color:var(--navy)}
+@media (hover:hover) and (pointer:fine){.x-chip:not([aria-current="true"]):hover{color:#fff;background:rgba(255,255,255,.1)}}
+.x-arrow{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:1rem;cursor:pointer;transition:opacity 200ms ease,background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.x-arrow:active{transform:scale(.94)}
+.x-arrow:disabled{opacity:.3;cursor:default}
+@media (hover:hover) and (pointer:fine){.x-arrow:not(:disabled):hover{background:#fff;color:var(--navy)}}
+@media (max-width:860px){
+  .expertos{--xw:min(72vw,300px);--xg:14px}
+  .x-arrow{display:none}
+  .x-nav{justify-content:flex-start;padding:0}
+  .x-chips{overflow-x:auto;scrollbar-width:none;border-radius:0;border:0;background:none;padding:0 20px;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .x-chips::-webkit-scrollbar{display:none}
+  .x-chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:20px auto 0;text-align:left}
 .bcard .ph-img{position:absolute;top:0;right:0;height:100%;width:42%;border-radius:0;border:0;border-left:1px dashed rgba(11,42,99,.22);padding:12px;font-size:.72rem}
 .bento .bcard{min-height:210px}
 /* seis fichas: cinco productos + Conoce más */
-.bento-6 .bcard{min-height:168px}
-.bcard .go{display:inline-grid;place-items:center;width:34px;height:34px;margin-top:14px;border-radius:50%;border:1px solid rgba(11,42,99,.2);color:var(--navy);font-size:.95rem;transition:transform 250ms var(--ease-out)}
-@media (hover:hover) and (pointer:fine){.bcard:hover .go{transform:translateX(3px)}}
-.bento .bcard-mas{background:linear-gradient(150deg,rgba(29,69,144,.92),rgba(11,42,99,.92));border-color:rgba(159,182,230,.45);color:#fff}
-.bento .bcard-mas .txt{max-width:none}
-.bento .bcard-mas p{color:#d3dcef}
-.bento .bcard-mas .go{background:#fff;border:0;width:40px;height:40px}
 .bcard{position:relative;display:flex;align-items:center;overflow:hidden;border-radius:26px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -22px rgba(7,28,69,.35),inset 0 1px 0 rgba(255,255,255,.9);color:var(--deep)}
 .bcard img{position:absolute;top:0;right:0;height:100%;width:50%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .bcard .txt{position:relative;z-index:1;padding:24px 16px 24px 24px;max-width:60%}
@@ -245,7 +296,6 @@ section{scroll-margin-top:80px}
 @media (hover:hover) and (pointer:fine){.on-dark-bg .car-btn:not(:disabled):hover{background:#fff;color:var(--navy)}}
 .on-dark-bg .car-bar{background:rgba(255,255,255,.22)}
 .on-dark-bg .car-bar i{background:#fff}
-.bento.car-track{display:flex;max-width:none;margin:14px 0 0;--cw:calc((100% - 36px) / 3.25)}
 .qh .car-track{--cw:calc((100% - 36px) / 2.3)}
 
 /* ---------- Telón: sección clara con esquinas redondas que sube sobre la oscura ---------- */
@@ -387,14 +437,6 @@ section{scroll-margin-top:80px}
   .bcard.big{grid-row:auto;min-height:280px}
   .bcard .txt{padding:22px}
   /* en celular, dos fichas por fila con la foto arriba */
-  .bento.car-track{--cw:58%;gap:12px}
-  .bento-6 .bcard{flex-direction:column;align-items:stretch;min-height:0}
-  .bento-6 .bcard img,.bento-6 .bcard .ph-img{position:relative;width:100%;height:110px;-webkit-mask-image:none;mask-image:none;border-left:0;border-bottom:1px dashed rgba(11,42,99,.22);order:-1}
-  .bento-6 .bcard .txt{max-width:none;padding:14px 16px 16px}
-  .bento-6 .bcard h3{font-size:.98rem}
-  .bento-6 .bcard .go{display:none}
-  .bento-6 .bcard-mas{justify-content:flex-end}
-  .bento-6 .bcard-mas .go{display:inline-grid}
   .stats{grid-template-columns:1fr;margin-top:48px;gap:8px}
   .stat + .stat::before{left:15%;right:15%;top:0;bottom:auto;width:auto;height:1.5px;background:linear-gradient(90deg,rgba(90,150,255,0),#5a96ff 30%,#8db8ff 50%,#5a96ff 70%,rgba(90,150,255,0))}
   .js .stat + .stat::before{transform:scaleX(0)}
@@ -418,6 +460,7 @@ section{scroll-margin-top:80px}
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
 @media (prefers-reduced-motion:reduce){
   .hero-video{transform:none!important}
+  .xcard{transform:none!important}
   .js .stat + .stat::before{transform:none!important}
   html{scroll-behavior:auto}
   /* Sin desplazamientos: solo fundidos cortos que ayudan a entender */
@@ -472,37 +515,39 @@ section{scroll-margin-top:80px}
     </div>
 
     <!-- Fotos provisionales: reemplazar por fotos reales en media/ -->
-    <p class="hero-kicker rv" style="--y:16px">Somos expertos en</p>
-    <div class="carousel" data-carousel role="region" aria-roledescription="carrusel" aria-label="Somos expertos en">
-    <div class="bento bento-6 car-track">
-      <a href="#marcas" class="bcard lift tilt rv" style="--d:60ms;--y:48px">
-        <div class="txt"><h3>Detergentes</h3><span class="go" aria-hidden="true">→</span></div>
-        <img src="media/ropa.jpg" alt="Detergente en polvo Victory" loading="eager">
+    <div class="expertos rv" style="--y:32px" role="region" aria-roledescription="carrusel" aria-label="Somos expertos en">
+      <p class="hero-kicker">Somos expertos en</p>
+      <div class="x-track" tabindex="0" aria-label="Productos. Usa las flechas del teclado para moverte">
+      <a href="#marcas" class="xcard lift" data-i="0">
+        <figure><img src="media/ropa.jpg" alt="Detergente en polvo Victory" loading="eager" draggable="false"><span class="x-num">01</span></figure>
+        <div class="x-body"><p class="x-line">Cuidado de tu ropa</p><h3>Detergentes</h3><span class="x-go">Ver marcas <span aria-hidden="true">→</span></span></div>
       </a>
-      <a href="#marcas" class="bcard lift tilt rv" style="--d:130ms;--y:48px">
-        <div class="txt"><h3>Suavizantes</h3><span class="go" aria-hidden="true">→</span></div>
-        <div class="ph ph-img">[Foto real: suavizante]</div>
+      <a href="#marcas" class="xcard lift" data-i="1">
+        <figure><div class="x-pend"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 4h10v6l4 5v27a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V15l4-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 24h18" stroke="currentColor" stroke-width="2"/></svg><span>Foto pendiente</span></div><span class="x-num">02</span></figure>
+        <div class="x-body"><p class="x-line">Cuidado de tu ropa</p><h3>Suavizantes</h3><span class="x-go">Ver marcas <span aria-hidden="true">→</span></span></div>
       </a>
-      <a href="#marcas" class="bcard lift tilt rv" style="--d:200ms;--y:48px">
-        <div class="txt"><h3>Limpiapisos</h3><span class="go" aria-hidden="true">→</span></div>
-        <div class="ph ph-img">[Foto real: limpiapisos]</div>
+      <a href="#marcas" class="xcard lift" data-i="2">
+        <figure><div class="x-pend"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 4h10v6l4 5v27a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V15l4-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 24h18" stroke="currentColor" stroke-width="2"/></svg><span>Foto pendiente</span></div><span class="x-num">03</span></figure>
+        <div class="x-body"><p class="x-line">Limpieza del hogar</p><h3>Limpiapisos</h3><span class="x-go">Ver marcas <span aria-hidden="true">→</span></span></div>
       </a>
-      <a href="#marcas" class="bcard lift tilt rv" style="--d:270ms;--y:48px">
-        <div class="txt"><h3>Jabones<br>tocadores</h3><span class="go" aria-hidden="true">→</span></div>
-        <img src="media/personal.jpg" alt="Jabón de tocador Victory" loading="eager">
+      <a href="#marcas" class="xcard lift" data-i="3">
+        <figure><img src="media/personal.jpg" alt="Jabón de tocador Victory" loading="eager" draggable="false"><span class="x-num">04</span></figure>
+        <div class="x-body"><p class="x-line">Cuidado personal</p><h3>Jabones tocadores</h3><span class="x-go">Ver marcas <span aria-hidden="true">→</span></span></div>
       </a>
-      <a href="#marcas" class="bcard lift tilt rv" style="--d:340ms;--y:48px">
-        <div class="txt"><h3>Limpiadores y<br>desengrasantes</h3><span class="go" aria-hidden="true">→</span></div>
-        <img src="media/hogar.jpg" alt="Desengrasante en spray Victory" loading="eager">
+      <a href="#marcas" class="xcard lift" data-i="4">
+        <figure><img src="media/hogar.jpg" alt="Desengrasante en spray Victory" loading="eager" draggable="false"><span class="x-num">05</span></figure>
+        <div class="x-body"><p class="x-line">Limpieza del hogar</p><h3>Limpiadores y desengrasantes</h3><span class="x-go">Ver marcas <span aria-hidden="true">→</span></span></div>
       </a>
-      <a href="#marcas" class="bcard bcard-mas lift tilt rv" style="--d:410ms;--y:48px">
-        <div class="txt"><h3>Conoce más</h3><p>Mira todas nuestras marcas</p><span class="go" aria-hidden="true">→</span></div>
+      <a href="#marcas" class="xcard x-all lift" data-i="5">
+        <div class="x-body"><p class="x-line">Nuestras marcas</p><h3>Conoce más</h3>
+          <ul class="x-brands"><li>Victory</li><li>Arras</li><li>Bow</li><li>Rio Ka</li><li>SuperMatic</li></ul>
+          <span class="x-go">Ver todas <span aria-hidden="true">→</span></span></div>
       </a>
-    </div>
-      <div class="car-nav on-dark-bg">
-        <button type="button" class="car-btn" data-dir="-1" aria-label="Anterior">←</button>
-        <div class="car-bar" aria-hidden="true"><i></i></div>
-        <button type="button" class="car-btn" data-dir="1" aria-label="Siguiente">→</button>
+      </div>
+      <div class="x-nav">
+        <button type="button" class="x-arrow" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="x-chips"><button type="button" class="x-chip" data-i="0">Detergentes</button><button type="button" class="x-chip" data-i="1">Suavizantes</button><button type="button" class="x-chip" data-i="2">Limpiapisos</button><button type="button" class="x-chip" data-i="3">Jabones</button><button type="button" class="x-chip" data-i="4">Limpiadores</button><button type="button" class="x-chip" data-i="5">Todas las marcas</button></div>
+        <button type="button" class="x-arrow" data-dir="1" aria-label="Siguiente">→</button>
       </div>
     </div>
   </div>
@@ -820,6 +865,68 @@ section{scroll-margin-top:80px}
     }, {rootMargin:'-42% 0px -42% 0px'});
     document.querySelectorAll('.step').forEach(function(el){ stepIo.observe(el); });
   }
+
+  /* Somos expertos en: carrusel centrado */
+  (function(){
+    var box = document.querySelector('.expertos'); if (!box) return;
+    var t = box.querySelector('.x-track'), cards = [].slice.call(t.children),
+        chips = [].slice.call(box.querySelectorAll('.x-chip')), arrows = box.querySelectorAll('.x-arrow'), cur = -1, raf = 0;
+    function center(i){ var c = cards[i]; return c.offsetLeft + c.offsetWidth / 2 - t.clientWidth / 2; }
+    function goTo(i){
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      t.scrollTo({left: center(i), behavior: reduce.matches ? 'auto' : 'smooth'});
+    }
+    function paint(){
+      raf = 0;
+      var mid = t.scrollLeft + t.clientWidth / 2, best = 0, bd = 1e9;
+      cards.forEach(function(c, i){
+        var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 22);
+        c.style.setProperty('--p', Math.max(0, 1 - d).toFixed(3));
+        if (d < bd){ bd = d; best = i; }
+      });
+      if (best !== cur){
+        cur = best;
+        cards.forEach(function(c, i){ c.classList.toggle('is-on', i === cur); });
+        chips.forEach(function(ch, i){ ch.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+        var chip = chips[cur], row = chip.parentNode;
+        if (row.scrollWidth > row.clientWidth) row.scrollTo({left: chip.offsetLeft - row.clientWidth / 2 + chip.offsetWidth / 2, behavior: reduce.matches ? 'auto' : 'smooth'});
+        arrows[0].disabled = cur === 0; arrows[1].disabled = cur === cards.length - 1;
+      }
+    }
+    t.addEventListener('scroll', function(){ gen++; if (!raf) raf = requestAnimationFrame(paint); }, {passive:true});
+    window.addEventListener('resize', function(){ if (!raf) raf = requestAnimationFrame(paint); });
+    chips.forEach(function(ch, i){ ch.addEventListener('click', function(){ goTo(i); }); });
+    arrows.forEach(function(a){ a.addEventListener('click', function(){ goTo(cur + +a.dataset.dir); }); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(cur + 1); }
+      if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(cur - 1); }
+    });
+    // Tocar una ficha de los lados la trae al centro; la del centro abre su enlace
+    var moved = false;
+    cards.forEach(function(c, i){
+      c.addEventListener('click', function(e){
+        if (moved){ e.preventDefault(); moved = false; return; }
+        if (i !== cur){ e.preventDefault(); goTo(i); }
+      });
+    });
+    // Arrastrar con el mouse
+    var down = false, x0 = 0, s0 = 0;
+    t.addEventListener('pointerdown', function(e){
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = t.scrollLeft;
+    });
+    window.addEventListener('pointermove', function(e){
+      if (!down) return;
+      var dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5){ moved = true; t.classList.add('dragging'); }
+      if (moved) t.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function(){
+      if (!down) return; down = false;
+      if (moved){ t.classList.remove('dragging'); paint(); goTo(cur); setTimeout(function(){ moved = false; }, 0); }
+    });
+    paint();
+  })();
 
   /* Carruseles */
   document.querySelectorAll('[data-carousel]').forEach(function(c){
