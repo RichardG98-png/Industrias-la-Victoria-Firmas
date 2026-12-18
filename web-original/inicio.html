@@ -47,8 +47,7 @@ section{scroll-margin-top:80px}
 .hdr.on-dark{background:rgba(205,213,228,.78)}
 .hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1280px}
 .logo{white-space:nowrap;font-weight:800;color:var(--navy);font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.logo img{height:42px;width:auto;display:block}
-.foot .logo img{height:48px}
+.logo .ph{width:34px;height:34px;border-radius:9px;font-size:.5rem}
 .nav{display:flex;gap:22px;font-size:.8rem;font-weight:500;color:#33415f}
 .nav a{transition:color .2s}
 @media (hover:hover){.nav a:hover{color:var(--navy)}}
@@ -63,7 +62,7 @@ section{scroll-margin-top:80px}
   .burger{display:flex}
   .hdr .btn-red{padding:10px 16px;font-size:.8rem}
   .logo{font-size:.9rem}
-  .logo img{height:34px}
+  .logo .ph{width:28px;height:28px}
 }
 
 /* ---------- Desenfoque inferior de la pantalla ---------- */
@@ -71,34 +70,29 @@ section{scroll-margin-top:80px}
 @media (max-width:760px){.blur-bottom{display:none}}
 
 /* ---------- Inicio (hero) ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;padding:clamp(190px,26vh,250px) 0 clamp(320px,42vh,460px);overflow:hidden;color:#fff;
-  /* degradado natural al final: azul oscuro → azul medio → azul muy claro → blanco */
-  background:linear-gradient(180deg,#0B2A63 0%,#071C45 calc(100% - 470px),#163570 calc(100% - 350px),#5f7fb8 calc(100% - 225px),#c4d2ea calc(100% - 115px),#EDF1F9 calc(100% - 45px),#fff 100%)}
-#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 460px),transparent calc(100% - 210px));mask-image:linear-gradient(180deg,#000 calc(100% - 460px),transparent calc(100% - 210px))}
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:130px 0 72px;background:linear-gradient(180deg,#0B2A63 0%,#071C45 100%);overflow:hidden;color:#fff}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 30%,rgba(7,28,69,.85),rgba(7,28,69,0) 72%)}
 .hero .wrap{position:relative;z-index:1;text-align:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:.74rem;font-weight:600;color:#EDF1F9}
 .badge i{width:6px;height:6px;border-radius:50%;background:#9fb6e6}
-.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);margin:0 auto;max-width:900px;color:#fff}
+.hero h1{font-size:clamp(2.3rem,6.2vw,4.6rem);margin:22px auto 0;max-width:900px;color:#fff}
 .hero h1 .hl{color:#cfdcf7;position:relative;white-space:nowrap}
 .hero p.sub{max-width:560px;margin:22px auto 0;color:#a8b5d1;font-size:1.02rem}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
 .hero .btn-ghost{color:#fff}
 
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:56px auto 0;text-align:left}
-.bento .glass{padding:26px 24px}
-.bento .ico{width:44px;height:44px;border-radius:12px;margin-bottom:18px}
-.bento .ico svg{width:22px;height:22px}
-.bento .glass h3{font-size:1.05rem}
-.bento .glass p{font-size:.86rem;margin-top:4px}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;max-width:980px;margin:56px auto 0;text-align:left}
 .glass{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -14px rgba(0,8,30,.55);border-radius:var(--r);padding:18px;color:var(--ink)}
+.bento .big{grid-row:span 2;padding:10px}
+.bento .big .ph{height:100%;min-height:200px;background-color:rgba(255,255,255,.4)}
 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(11,42,99,.08);color:var(--navy);margin-bottom:12px}
 .ico svg{width:18px;height:18px}
 .glass h3{font-size:.92rem;font-weight:700;letter-spacing:0}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
 /* ---------- La empresa (cifras) ---------- */
-.empresa{position:relative;background:#fff;padding:40px 0 120px}
+.empresa{position:relative;z-index:2;background:#fff;padding:96px 0 120px;margin-top:-32px;border-radius:32px 32px 0 0}
 .empresa .intro{text-align:center;max-width:720px;margin:0 auto}
 .empresa .intro .lead{margin:14px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
@@ -208,9 +202,9 @@ section{scroll-margin-top:80px}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .bento{grid-template-columns:1fr;max-width:420px;gap:12px}
-  .bento .glass{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center;padding:18px 20px}
-  .bento .ico{grid-row:span 2;margin:0}
+  .bento{grid-template-columns:1fr 1fr}
+  .bento .big{grid-column:span 2;grid-row:auto}
+  .bento .big .ph{min-height:150px}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
@@ -243,7 +237,7 @@ section{scroll-margin-top:80px}
 <!-- ENCABEZADO -->
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="#inicio" class="logo" aria-label="Industrias La Victoria S.A.S., ir al inicio"><img src="media/logo-ilv.png" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
+    <a href="#inicio" class="logo"><span class="ph">[Logo]</span>Industrias La Victoria</a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#empresa">La empresa</a>
       <a href="#que-hacemos">Qué hacemos</a>
@@ -273,17 +267,22 @@ section{scroll-margin-top:80px}
     </div>
 
     <div class="bento">
-      <div class="glass">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-        <h3>Cuidado del hogar</h3><p>Limpieza de la casa</p>
-      </div>
+      <div class="glass big"><div class="ph">[Foto de planta]</div></div>
       <div class="glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
         <h3>Cuidado de tus prendas</h3><p>Detergentes y jabones</p>
       </div>
       <div class="glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+        <h3>Cuidado del hogar</h3><p>Limpieza de la casa</p>
+      </div>
+      <div class="glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
         <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
+      </div>
+      <div class="glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
+        <h3>Maquila</h3><p>Fabricamos para tu marca</p>
       </div>
     </div>
   </div>
@@ -472,7 +471,7 @@ section{scroll-margin-top:80px}
   <div class="wrap">
     <div class="top">
       <div>
-        <a href="#inicio" class="logo"><img src="media/logo-ilv.png" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
+        <a href="#inicio" class="logo"><span class="ph">[Logo]</span>Industrias La Victoria S.A.S.</a>
         <p>Productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas, Colombia.</p>
       </div>
       <div><h4>Empresa</h4><ul><li><a href="#empresa">La empresa</a></li><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#trabaja">Trabaja con nosotros</a></li></ul></div>
