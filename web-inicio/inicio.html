@@ -12,45 +12,58 @@
 :root{
   --navy:#0B2A63; --deep:#071C45; --white:#fff; --light:#EDF1F9; --red:#FF1135;
   --ink:#071C45; --muted:#55627d; --line:rgba(11,42,99,.10);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(0.23,1,0.32,1);     /* entradas, salidas y respuesta */
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1); /* movimiento en pantalla */
+  --ease:var(--ease-out);
   --r:20px; --max:1160px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{-webkit-tap-highlight-color:transparent;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--navy);color:#fff}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:8px}
+.qh :focus-visible,.cta :focus-visible{outline-color:#cfdcf7}
+a,button{touch-action:manipulation}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 section{scroll-margin-top:80px}
-.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.55}
 .h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
 .lead{color:var(--muted);font-size:1.02rem;max-width:520px;margin-top:14px}
 .ph{display:grid;place-items:center;text-align:center;font-size:.78rem;font-weight:600;color:#7d8aa6;background:repeating-linear-gradient(45deg,rgba(11,42,99,.04) 0 10px,rgba(11,42,99,.07) 10px 20px);border:1px dashed rgba(11,42,99,.22);border-radius:14px}
 
 /* ---------- Botones ---------- */
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s}
-.btn-red{background:var(--red);color:#fff;box-shadow:0 6px 18px -6px rgba(255,17,53,.55)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.9rem;transition:transform 160ms var(--ease-out),box-shadow 200ms ease,background-color 200ms ease;user-select:none;-webkit-user-select:none}
+.btn-red{background:var(--red);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px -6px rgba(255,17,53,.55)}
 .btn-ghost{color:var(--navy)}
 .btn-line{border:1px solid var(--line);background:#fff;color:var(--navy);justify-content:center;width:100%}
-.btn .arr{transition:transform .25s var(--ease)}
-@media (hover:hover){
-  .btn:hover{transform:translateY(-1px)}
+.btn .arr{transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
   .btn:hover .arr{transform:translateX(3px)}
-  .btn-red:hover{box-shadow:0 10px 24px -8px rgba(255,17,53,.65)}
+  .btn-red:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 26px -8px rgba(255,17,53,.7)}
+  .btn-ghost:hover{background:rgba(11,42,99,.06)}
 }
 .btn:active{transform:scale(.97)}
 
 /* ---------- Encabezado (vidrio esmerilado) ---------- */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(11,42,99,.06);transition:background-color .4s var(--ease)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:background-color 300ms ease,border-color 300ms ease}
+.hdr.scrolled{border-bottom-color:rgba(11,42,99,.08)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .hdr.on-dark{background:rgba(205,213,228,.78)}
 .hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1280px}
 .logo{white-space:nowrap;font-weight:800;color:var(--navy);font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .logo .ph{width:34px;height:34px;border-radius:9px;font-size:.5rem}
 .nav{display:flex;gap:22px;font-size:.8rem;font-weight:500;color:#33415f}
-.nav a{transition:color .2s}
-@media (hover:hover){.nav a:hover{color:var(--navy)}}
+.nav a{position:relative;transition:color 200ms ease}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--navy);transform:scaleX(0);transform-origin:right;transition:transform 250ms var(--ease-out)}
+.nav a.active{color:var(--navy)}
+.nav a.active::after{transform:scaleX(1);transform-origin:left}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--navy)}.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
 .burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
 .burger span{display:block;width:18px;height:2px;background:var(--navy);position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy)}
@@ -59,6 +72,8 @@ section{scroll-margin-top:80px}
   .nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(255,255,255,.97);padding:8px 24px 20px;border-bottom:1px solid var(--line);display:none}
   .nav.open{display:flex}
   .nav a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .nav a::after{display:none}
+  .nav.open{animation:menuIn 220ms var(--ease-out)}
   .burger{display:flex}
   .hdr .btn-red{padding:10px 16px;font-size:.8rem}
   .logo{font-size:.9rem}
@@ -96,7 +111,7 @@ section{scroll-margin-top:80px}
 .empresa .intro{text-align:center;max-width:720px;margin:0 auto}
 .empresa .intro .lead{margin:14px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
-.stats b{display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--deep);letter-spacing:-.02em}
+.stats b{font-variant-numeric:tabular-nums;display:block;font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--deep);letter-spacing:-.02em}
 .stats span{font-size:.78rem;color:var(--muted)}
 
 /* ---------- Qué hacemos (panel oscuro que se expande) ---------- */
@@ -165,10 +180,12 @@ section{scroll-margin-top:80px}
 .trabaja{padding:110px 0;background:#fff;border-top:1px solid var(--line)}
 .trabaja .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
 .acc-item{border-bottom:1px solid var(--line)}
-.acc-item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 0;font-weight:600;font-size:.95rem}
-.acc-item button svg{width:16px;height:16px;flex:none;transition:transform .35s var(--ease)}
+.acc-item button{transition:color 200ms ease;width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:18px 0;font-weight:600;font-size:.95rem}
+.acc-item button svg{width:16px;height:16px;flex:none;transition:transform 250ms var(--ease-out)}
 .acc-item.open button svg{transform:rotate(180deg)}
-.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 280ms var(--ease-out)}
+.acc-panel p{opacity:0;transform:translateY(-4px);transition:opacity 200ms ease,transform 280ms var(--ease-out)}
+.acc-item.open .acc-panel p{opacity:1;transform:none}
 .acc-item.open .acc-panel{grid-template-rows:1fr}
 .acc-panel>div{overflow:hidden}
 .acc-panel p{padding:0 0 18px;color:var(--muted);font-size:.9rem}
@@ -196,9 +213,48 @@ section{scroll-margin-top:80px}
 .foot ul{list-style:none;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
 .foot .bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
 
+/* ---------- Tarjetas que responden al cursor ---------- */
+.lift{position:relative;isolation:isolate}
+.lift::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity 300ms ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(11,42,99,.09),transparent 70%)}
+.dcard.lift::after,.feat.lift::after{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(159,182,230,.16),transparent 70%)}
+.lift .ico{transition:transform 250ms var(--ease-out),background-color 250ms ease}
+.lift .ph{transition:transform 400ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .lift:hover::after{opacity:1}
+  .lift:hover .ico{transform:translateY(-2px) rotate(-6deg)}
+  .lift:hover .ph{transform:scale(1.03)}
+  .tilt{transition:transform 400ms var(--ease-out),box-shadow 300ms ease}
+  .tilt:hover{box-shadow:0 18px 40px -20px rgba(7,28,69,.35)}
+  .dcard.lift{transition:border-color 250ms ease}
+  .dcard.lift:hover{border-color:rgba(255,255,255,.18)}
+  .brand,.post,.wcard{transition:border-color 250ms ease,box-shadow 300ms ease}
+  .brand:hover,.post:hover{border-color:rgba(11,42,99,.22);box-shadow:0 14px 30px -18px rgba(7,28,69,.3)}
+}
+.post .ph,.brand .ph,.cl-logos .ph{overflow:hidden}
+
+.js .rv.settled.tilt{transition:transform 400ms var(--ease-out),box-shadow 300ms ease,border-color 250ms ease;transition-delay:0s}
+.hero-inner{will-change:transform,opacity}
+
+/* ---------- Entrada del inicio (una vez por visita) ---------- */
+@keyframes rise{from{opacity:0;transform:translate3d(0,var(--y,18px),0)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes drawLine{from{transform:scaleX(0)}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px)}}
+.js .in-hero{animation:rise 700ms var(--ease-out) both;animation-delay:var(--d,0ms)}
+.js .badge.in-hero{animation-name:fadeIn}
+.js .hero h1 .hl::after{transform-origin:0 50%;animation:drawLine 700ms var(--ease-in-out) 520ms both}
+
 /* ---------- Revelado al bajar (sube + aparece) ---------- */
-.js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv{opacity:0;transform:translate3d(0,var(--y,24px),0);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
+.js .rv .h2{clip-path:inset(0 0 100% 0);transform:translateY(.35em);transition:clip-path 700ms var(--ease-in-out),transform 700ms var(--ease-out)}
+.js .rv.in .h2{clip-path:inset(0 0 -10% 0);transform:none}
+/* Pasos de maquila: el número se enciende al pasar por el centro */
+.step .n{transition:color 400ms ease}
+.step .ico{transition:background-color 400ms ease,color 400ms ease}
+.step.on .n{color:var(--navy)}
+.step.on .ico{background:var(--navy);color:#fff}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
@@ -225,9 +281,13 @@ section{scroll-margin-top:80px}
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important;animation:none!important}
-  .js .rv{opacity:1;transform:none}
+  /* Sin desplazamientos: solo fundidos cortos que ayudan a entender */
+  .js .rv,.js .rv .h2{transform:none!important;clip-path:none!important;transition:opacity 300ms ease!important}
+  .js .in-hero{animation:fadeIn 400ms ease both!important}
+  .js .hero h1 .hl::after,.nav.open{animation:none!important}
+  .tilt,.lift .ico,.lift .ph{transform:none!important}
   .qh{--s:1!important;--rad:0px!important}
+  .hero-inner{transform:none!important;opacity:1!important}
 }
 </style>
 </head>
@@ -236,6 +296,7 @@ section{scroll-margin-top:80px}
 
 <!-- ENCABEZADO -->
 <header class="hdr" id="hdr">
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="wrap">
     <a href="#inicio" class="logo"><span class="ph">[Logo]</span>Industrias La Victoria</a>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -260,29 +321,31 @@ section{scroll-margin-top:80px}
 <section class="hero" id="inicio">
   <canvas id="dots" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="badge"><i></i>Desde 2002 · Chinchiná, Caldas, Colombia</span>
-    <h1>Productos de aseo para <span class="hl">tu hogar</span> y tu cuidado personal</h1>
-    <p class="sub">Somos una industria colombiana que fabrica y desarrolla productos de aseo para el hogar y cuidado personal.</p>
-    <div class="ctas">
+    <div class="hero-inner" id="heroCopy">
+    <span class="badge in-hero" style="--d:0ms"><i></i>Desde 2002 · Chinchiná, Caldas, Colombia</span>
+    <h1 class="in-hero" style="--d:90ms;--y:28px">Productos de aseo para <span class="hl">tu hogar</span> y tu cuidado personal</h1>
+    <p class="sub in-hero" style="--d:230ms">Somos una industria colombiana que fabrica y desarrolla productos de aseo para el hogar y cuidado personal.</p>
+    <div class="ctas in-hero" style="--d:320ms;--y:12px">
       <a href="#contacto" class="btn btn-red">Contáctanos <span class="arr">→</span></a>
       <a href="#marcas" class="btn btn-ghost">Ver nuestras marcas</a>
     </div>
+    </div>
 
-    <div class="bento">
-      <div class="glass big"><div class="ph">[Foto de planta]</div></div>
-      <div class="glass">
+    <div class="bento in-hero" style="--d:420ms;--y:32px">
+      <div class="glass big lift tilt"><div class="ph">[Foto de planta]</div></div>
+      <div class="glass lift tilt">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
         <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones</p>
       </div>
-      <div class="glass">
+      <div class="glass lift tilt">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
         <h3>Cuidado de tu hogar</h3><p>Limpieza de la casa</p>
       </div>
-      <div class="glass">
+      <div class="glass lift tilt">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
         <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
       </div>
-      <div class="glass">
+      <div class="glass lift tilt">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
         <h3>Maquila</h3><p>Fabricamos para tu marca</p>
       </div>
@@ -299,10 +362,10 @@ section{scroll-margin-top:80px}
       <p class="lead">Desde Chinchiná, Caldas, fabricamos y desarrollamos productos de aseo para el hogar y cuidado personal, con nuestras marcas propias y para otras marcas.</p>
     </div>
     <div class="stats">
-      <div class="rv" style="--d:.05s"><b>2002</b><span>Año en que empezamos</span></div>
-      <div class="rv" style="--d:.12s"><b>+5</b><span>Plantas</span></div>
-      <div class="rv" style="--d:.19s"><b>5</b><span>Marcas propias</span></div>
-      <div class="rv" style="--d:.26s"><b>3</b><span>Líneas de producto</span></div>
+      <div class="rv" style="--d:0s"><b>2002</b><span>Año en que empezamos</span></div>
+      <div class="rv" style="--d:.08s"><b>+5</b><span>Plantas</span></div>
+      <div class="rv" style="--d:.14s"><b>5</b><span>Marcas propias</span></div>
+      <div class="rv" style="--d:.18s"><b>3</b><span>Líneas de producto</span></div>
     </div>
   </div>
 </section>
@@ -317,23 +380,23 @@ section{scroll-margin-top:80px}
       <p class="lead">Fabricamos y desarrollamos productos de aseo en tres líneas, y también producimos para otras marcas.</p>
     </div>
     <div class="cards">
-      <article class="dcard rv">
+      <article class="dcard rv lift">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
         <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones.</p>
       </article>
-      <article class="dcard rv">
+      <article class="dcard rv lift">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
         <h3>Cuidado de tu hogar</h3><p>Productos para la limpieza de la casa.</p>
       </article>
-      <article class="dcard rv">
+      <article class="dcard rv lift">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
         <h3>Cuidado personal</h3><p>Jabones y cuidado diario.</p>
       </article>
-      <article class="dcard rv">
+      <article class="dcard rv lift">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z"/></svg></div>
         <h3>Marcas propias</h3><p>Victory, Arras, Bow, Rio Ka y SuperMatic.</p>
       </article>
-      <article class="dcard rv">
+      <article class="dcard rv lift">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
         <h3>Maquila</h3><p>Fabricamos para otras marcas en nuestras plantas de Chinchiná, Caldas.</p>
       </article>
@@ -372,18 +435,18 @@ section{scroll-margin-top:80px}
       <h2 class="h2">Confían en nosotros</h2>
     </div>
     <div class="cl-grid">
-      <div class="wcard cl-feature rv">
+      <div class="wcard cl-feature rv lift">
         <div class="ph" style="height:150px">[Foto de productos en tienda]</div>
         <p>Fabricamos para grandes cadenas de comercio.</p>
         <small>Tiendas D1 · Éxito · Corporación Favorita · AJE · 3A Hard Discount · Makro</small>
       </div>
       <div class="cl-logos">
-        <div class="wcard rv" style="--d:.04s"><div class="ph">[Logo Tiendas D1]</div><b>Tiendas D1</b></div>
-        <div class="wcard rv" style="--d:.10s"><div class="ph">[Logo Éxito]</div><b>Éxito</b></div>
-        <div class="wcard rv" style="--d:.16s"><div class="ph">[Logo Corporación Favorita]</div><b>Corporación Favorita</b></div>
-        <div class="wcard rv" style="--d:.22s"><div class="ph">[Logo AJE]</div><b>AJE</b></div>
-        <div class="wcard rv" style="--d:.28s"><div class="ph">[Logo 3A Hard Discount]</div><b>3A Hard Discount</b></div>
-        <div class="wcard rv" style="--d:.34s"><div class="ph">[Logo Makro]</div><b>Makro</b></div>
+        <div class="wcard rv lift tilt" style="--d:0s"><div class="ph">[Logo Tiendas D1]</div><b>Tiendas D1</b></div>
+        <div class="wcard rv lift tilt" style="--d:.06s"><div class="ph">[Logo Éxito]</div><b>Éxito</b></div>
+        <div class="wcard rv lift tilt" style="--d:.11s"><div class="ph">[Logo Corporación Favorita]</div><b>Corporación Favorita</b></div>
+        <div class="wcard rv lift tilt" style="--d:.15s"><div class="ph">[Logo AJE]</div><b>AJE</b></div>
+        <div class="wcard rv lift tilt" style="--d:.18s"><div class="ph">[Logo 3A Hard Discount]</div><b>3A Hard Discount</b></div>
+        <div class="wcard rv lift tilt" style="--d:.20s"><div class="ph">[Logo Makro]</div><b>Makro</b></div>
       </div>
     </div>
   </div>
@@ -397,7 +460,7 @@ section{scroll-margin-top:80px}
       <h2 class="h2">Nuestras marcas propias</h2>
       <p class="lead">Productos de aseo para el hogar y cuidado personal, hechos por Industrias La Victoria.</p>
     </div>
-    <div class="feat rv">
+    <div class="feat rv lift">
       <span class="tag">Hechas en Chinchiná, Caldas</span>
       <div>
         <h3>5 marcas propias</h3>
@@ -407,11 +470,11 @@ section{scroll-margin-top:80px}
       <ul><li>Victory</li><li>Arras</li><li>Bow</li><li>Rio Ka</li><li>SuperMatic</li></ul>
     </div>
     <div class="brand-grid">
-      <div class="brand rv" style="--d:.03s"><div class="ph">[Logo Victory]</div><b>Victory</b></div>
-      <div class="brand rv" style="--d:.08s"><div class="ph">[Logo Arras]</div><b>Arras</b></div>
-      <div class="brand rv" style="--d:.13s"><div class="ph">[Logo Bow]</div><b>Bow</b></div>
-      <div class="brand rv" style="--d:.18s"><div class="ph">[Logo Rio Ka]</div><b>Rio Ka</b></div>
-      <div class="brand rv" style="--d:.23s"><div class="ph">[Logo SuperMatic]</div><b>SuperMatic</b></div>
+      <div class="brand rv lift tilt" style="--d:0s"><div class="ph">[Logo Victory]</div><b>Victory</b></div>
+      <div class="brand rv lift tilt" style="--d:.06s"><div class="ph">[Logo Arras]</div><b>Arras</b></div>
+      <div class="brand rv lift tilt" style="--d:.11s"><div class="ph">[Logo Bow]</div><b>Bow</b></div>
+      <div class="brand rv lift tilt" style="--d:.15s"><div class="ph">[Logo Rio Ka]</div><b>Rio Ka</b></div>
+      <div class="brand rv lift tilt" style="--d:.18s"><div class="ph">[Logo SuperMatic]</div><b>SuperMatic</b></div>
     </div>
   </div>
 </section>
@@ -424,9 +487,9 @@ section{scroll-margin-top:80px}
       <h2 class="h2">Lo último de ILV</h2>
     </div>
     <div class="news">
-      <article class="post rv" style="--d:.04s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
-      <article class="post rv" style="--d:.12s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
-      <article class="post rv" style="--d:.20s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+      <article class="post rv lift tilt" style="--d:0s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+      <article class="post rv lift tilt" style="--d:.08s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
+      <article class="post rv lift tilt" style="--d:.14s"><div class="ph">[Foto de la publicación]</div><div class="body"><span class="ej">Ejemplo</span><h3>[Título de la publicación]</h3><p>[Resumen corto de la novedad]</p></div></article>
     </div>
   </div>
 </section>
@@ -507,17 +570,32 @@ section{scroll-margin-top:80px}
   var rv = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduce.matches){
     var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el = e.target; el.classList.add('in'); io.unobserve(el);
+        // Cuando termina de entrar, la tarjeta pasa a responder al cursor sin retraso
+        var d = parseFloat(getComputedStyle(el).transitionDelay) || 0;
+        setTimeout(function(){ el.classList.add('settled'); }, 750 + d * 1000);
+      });
     }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
     rv.forEach(function(el){ io.observe(el); });
-  } else rv.forEach(function(el){ el.classList.add('in'); });
+  } else rv.forEach(function(el){ el.classList.add('in','settled'); });
 
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos'), hdr = document.getElementById('hdr');
+  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy');
   var ticking = false;
   function onScroll(){
     ticking = false;
-    var r = qh.getBoundingClientRect(), vh = window.innerHeight;
+    var r = qh.getBoundingClientRect(), vh = window.innerHeight, y = window.scrollY;
+    var max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    hdr.classList.toggle('scrolled', y > 8);
+    // El texto del inicio sube un poco más lento y se desvanece al bajar
+    if (!reduce.matches && y < vh * 1.1){
+      heroCopy.style.transform = 'translate3d(0,' + (y * .22).toFixed(1) + 'px,0)';
+      heroCopy.style.opacity = Math.max(0, 1 - y / (vh * .75)).toFixed(3);
+    }
     if (!reduce.matches){
       var p = Math.min(1, Math.max(0, 1 - (r.top - 64) / (vh * .75)));
       p = 1 - Math.pow(1 - p, 2);
@@ -530,9 +608,61 @@ section{scroll-margin-top:80px}
   window.addEventListener('resize', onScroll);
   onScroll();
 
+  /* Menú: marca la sección en la que estás */
+  var links = {};
+  nav.querySelectorAll('a').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window){
+    var navIo = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var a = links[e.target.id]; if(!a) return;
+        if (e.isIntersecting){ nav.querySelectorAll('a.active').forEach(function(x){ x.classList.remove('active'); }); a.classList.add('active'); }
+        else a.classList.remove('active');
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(sec){ navIo.observe(sec); });
+
+    /* Pasos de maquila: se encienden al cruzar el centro de la pantalla */
+    var stepIo = new IntersectionObserver(function(es){
+      es.forEach(function(e){ var top = e.rootBounds ? e.rootBounds.top : innerHeight * .42;
+        e.target.classList.toggle('on', e.isIntersecting || e.boundingClientRect.bottom <= top); });
+    }, {rootMargin:'-42% 0px -42% 0px'});
+    document.querySelectorAll('.step').forEach(function(el){ stepIo.observe(el); });
+  }
+
+  /* Tarjetas: luz que sigue al cursor e inclinación leve (solo con mouse) */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)'), gen = 0;
+  document.querySelectorAll('.lift').forEach(function(card){
+    var rect = null, raf = 0, px = 0, py = 0, g = -1;
+    function apply(){
+      raf = 0;
+      var x = px - rect.left, y = py - rect.top;
+      card.style.setProperty('--mx', x + 'px'); card.style.setProperty('--my', y + 'px');
+      if (card.classList.contains('tilt') && !reduce.matches && (card.classList.contains('settled') || !card.classList.contains('rv'))){
+        var rx = (y / rect.height - .5) * -5, ry = (x / rect.width - .5) * 5;
+        card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
+      }
+    }
+    card.addEventListener('pointermove', function(e){
+      if (!fine.matches || e.pointerType !== 'mouse') return;
+      if (!rect || g !== gen){ rect = card.getBoundingClientRect(); g = gen; }
+      px = e.clientX; py = e.clientY;
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    card.addEventListener('pointerleave', function(){ rect = null; card.style.transform = ''; });
+  });
+  window.addEventListener('scroll', function(){ gen++; }, {passive:true});
+
   /* Fondo del inicio: ola de puntos (semitono) en movimiento */
   var cv = document.getElementById('dots'), ctx = cv.getContext('2d');
   var W, H, dpr, cols, rows, running = false, visible = true, t0 = performance.now();
+  var mouse = {x:-9999, y:-9999, tx:-9999, ty:-9999, k:0, tk:0};   // posición suavizada del cursor
+  var hero = cv.parentNode;
+  hero.addEventListener('pointermove', function(e){
+    if (e.pointerType !== 'mouse') return;
+    var r = cv.getBoundingClientRect(); mouse.tx = e.clientX - r.left; mouse.ty = e.clientY - r.top; mouse.tk = 1;
+    if (mouse.x < -999){ mouse.x = mouse.tx; mouse.y = mouse.ty; }
+  });
+  hero.addEventListener('pointerleave', function(){ mouse.tk = 0; });
   function size(){
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = cv.clientWidth; H = cv.clientHeight;
@@ -543,6 +673,9 @@ section{scroll-margin-top:80px}
   }
   function draw(t){
     ctx.clearRect(0,0,W,H);
+    // Seguimiento con inercia: el efecto alcanza al cursor en vez de saltar
+    mouse.x += (mouse.tx - mouse.x) * .12; mouse.y += (mouse.ty - mouse.y) * .12; mouse.k += (mouse.tk - mouse.k) * .08;
+    var R2 = 170 * 170, mk = mouse.k;
     var f = H * .55, horizon = H * .02;
     for (var pass = 0; pass < 2; pass++){
       ctx.beginPath();
@@ -558,6 +691,15 @@ section{scroll-margin-top:80px}
           var y = horizon + (1.15 - h * .9) * f / d;
           if (x < -20 || x > W + 20 || y > H + 20) continue;
           var rad = Math.max(.5, (1.6 + h * 1.9) * (W < 700 ? 2.6 : 4.2) / d);
+          if (mk > .01){
+            var dx = x - mouse.x, dy = y - mouse.y, q = dx * dx + dy * dy;
+            if (q < R2){
+              var fall = 1 - Math.sqrt(q / R2); fall *= fall * mk;
+              var len = Math.sqrt(q) || 1;
+              x += dx / len * 22 * fall; y += dy / len * 22 * fall;   // los puntos se apartan
+              rad *= 1 + fall * 1.1;                                  // y crecen un poco
+            }
+          }
           ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, 6.2832);
         }
       }
