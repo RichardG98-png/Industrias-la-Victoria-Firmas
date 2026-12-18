@@ -51,10 +51,26 @@ section{scroll-margin-top:80px}
 .btn:active{transform:scale(.97)}
 
 /* ---------- Encabezado (vidrio esmerilado) ---------- */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid transparent;transition:background-color 300ms ease,border-color 300ms ease}
-.hdr.scrolled{border-bottom-color:rgba(11,42,99,.08)}
+.hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;background:rgba(255,255,255,0);border-bottom:1px solid transparent;transition:background-color 300ms ease,border-color 300ms ease,-webkit-backdrop-filter 300ms ease,backdrop-filter 300ms ease}
+/* al bajar (o con el menú del celular abierto) el encabezado toma su color original */
+.hdr.scrolled,.hdr.menu-open{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom-color:rgba(11,42,99,.08)}
+.hdr .progress{opacity:0;transition:opacity 300ms ease}
+.hdr.scrolled .progress{opacity:1}
+/* logo: blanco arriba, original al bajar (cruce suave entre los dos) */
+.logo{position:relative}
+.logo img{transition:opacity 300ms ease}
+.hdr .logo .lw{position:absolute;left:0;top:0}
+.hdr .logo .lc{opacity:0}
+.hdr.scrolled .logo .lw,.hdr.menu-open .logo .lw{opacity:0}
+.hdr.scrolled .logo .lc,.hdr.menu-open .logo .lc{opacity:1}
+/* letras blancas mientras el encabezado es transparente */
+@media (min-width:981px){
+  .hdr:not(.scrolled) .nav a{color:#fff;text-shadow:0 1px 10px rgba(6,36,73,.4)}
+  .hdr:not(.scrolled) .nav a::after{background:#fff}
+}
+.hdr:not(.scrolled):not(.menu-open) .burger span,.hdr:not(.scrolled):not(.menu-open) .burger span::before,.hdr:not(.scrolled):not(.menu-open) .burger span::after{background:#fff}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-.hdr.on-dark{background:rgba(205,213,228,.78)}
+.hdr.scrolled.on-dark{background:rgba(205,213,228,.78)}
 .hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1280px}
 .logo{white-space:nowrap;font-weight:800;color:var(--navy);font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .logo img{height:42px;width:auto;display:block}
@@ -66,8 +82,8 @@ section{scroll-margin-top:80px}
 .nav a.active::after{transform:scaleX(1);transform-origin:left}
 @media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--navy)}.nav a:hover::after{transform:scaleX(1);transform-origin:left}}
 .burger{display:none;width:40px;height:40px;border-radius:10px;align-items:center;justify-content:center}
-.burger span{display:block;width:18px;height:2px;background:var(--navy);position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy)}
+.burger span{display:block;width:18px;height:2px;background:var(--navy);position:relative;transition:background-color 300ms ease}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--navy);transition:background-color 300ms ease}
 .burger span::before{top:-6px}.burger span::after{top:6px}
 @media (max-width:980px){
   .nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(255,255,255,.97);padding:8px 24px 20px;border-bottom:1px solid var(--line);display:none}
@@ -91,7 +107,7 @@ section{scroll-margin-top:80px}
   -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
 /* velo azul oscuro arriba para que el texto blanco se lea; abajo se funde con la sección blanca */
 /* el azul de abajo es el mismo del borde del video: parece que el video continúa detrás de las tarjetas */
-.hero{background:linear-gradient(180deg,#062449 0%,#062449 60%,var(--deep) 100%);padding:clamp(210px,32vh,340px) 0 110px}
+.hero{background:linear-gradient(180deg,#062449 0%,#062449 60%,var(--deep) 100%);padding:clamp(300px,46vh,480px) 0 110px}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,28,69,.55) 0%,rgba(7,28,69,0) 14%)}
 .hero-inner{position:relative}
 .hero-inner::before{content:"";position:absolute;inset:-60px -12% -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(6,36,73,.55),rgba(6,36,73,0))}
@@ -107,20 +123,20 @@ section{scroll-margin-top:80px}
 .hero .badge{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hero .badge i{background:#9fc2ff}
 .hero h1{color:#fff;text-shadow:0 2px 30px rgba(6,36,73,.6)}
-.hero h1 .hl{color:#cfe0ff}
-.hero h1 .hl::after{background:#cfe0ff}
-.hero p.sub{color:#e3ebf8;text-shadow:0 1px 14px rgba(6,36,73,.7)}
+.hero p.sub{color:#fff;font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:500;max-width:680px;text-shadow:0 1px 14px rgba(6,36,73,.7)}
 .hero .btn-ghost{color:#fff}
 @media (hover:hover) and (pointer:fine){.hero .btn-ghost:hover{background:rgba(255,255,255,.12)}}
 .hero :focus-visible{outline-color:#fff}
 
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:56px auto 0;text-align:left}
+.hero-kicker{margin:72px auto 0;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;opacity:.9}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1180px;margin:20px auto 0;text-align:left}
+.bcard .ph-img{position:absolute;top:0;right:0;height:100%;width:42%;border-radius:0;border:0;border-left:1px dashed rgba(11,42,99,.22);padding:12px;font-size:.72rem}
 .bento .bcard{min-height:210px}
 .bcard{position:relative;display:flex;align-items:center;overflow:hidden;border-radius:26px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 40px -22px rgba(7,28,69,.35),inset 0 1px 0 rgba(255,255,255,.9);color:var(--deep)}
-.bcard img{position:absolute;top:0;right:0;height:100%;width:58%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
-.bcard .txt{position:relative;z-index:1;padding:24px 22px 24px 26px;max-width:62%}
-.bcard h3{font-size:clamp(1.15rem,1.6vw,1.45rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-wrap:wrap}
-.bcard p{font-size:.95rem;color:#33415f;margin-top:10px;line-height:1.35}
+.bcard img{position:absolute;top:0;right:0;height:100%;width:50%;object-fit:cover;object-position:60% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.bcard .txt{position:relative;z-index:1;padding:24px 16px 24px 24px;max-width:60%}
+.bcard h3{font-size:clamp(1.1rem,1.35vw,1.3rem);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-wrap:wrap}
+.bcard p{font-size:.88rem;color:#33415f;margin-top:10px;line-height:1.4}
 .bcard.big{grid-row:span 2;align-items:flex-end}
 .bcard.big img{width:100%;-webkit-mask-image:none;mask-image:none;object-position:50% 40%}
 .bcard.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(11,42,99,.94) 0%,rgba(11,42,99,.7) 26%,rgba(11,42,99,0) 55%)}
@@ -291,7 +307,6 @@ section{scroll-margin-top:80px}
 @keyframes menuIn{from{opacity:0;transform:translateY(-6px)}}
 .js .in-hero{animation:rise 700ms var(--ease-out) both;animation-delay:var(--d,0ms)}
 .js .badge.in-hero{animation-name:fadeIn}
-.js .hero h1 .hl::after{transform-origin:0 50%;animation:drawLine 700ms var(--ease-in-out) 520ms both}
 
 /* ---------- Revelado al bajar (sube + aparece) ---------- */
 .js .rv{opacity:0;transform:translate3d(0,var(--y,24px),0);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out);transition-delay:var(--d,0s)}
@@ -347,7 +362,7 @@ section{scroll-margin-top:80px}
 <header class="hdr" id="hdr">
   <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="wrap">
-    <a href="#inicio" class="logo" aria-label="Industrias La Victoria S.A.S., ir al inicio"><img src="media/logo-ilv.png" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
+    <a href="#inicio" class="logo" aria-label="Industrias La Victoria S.A.S., ir al inicio"><img class="lw" src="media/logo-ilv-blanco.png" alt="" width="250" height="76"><img class="lc" src="media/logo-ilv.png" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#nosotros">Nosotros</a>
       <a href="#marcas">Marcas</a>
@@ -368,27 +383,27 @@ section{scroll-margin-top:80px}
   <video class="hero-video" id="heroVideo" src="media/ola-espuma-hero.mp4" poster="media/ola-espuma-hero-poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
   <div class="wrap">
     <div class="hero-inner" id="heroCopy">
-    <h1 class="in-hero" style="--d:0ms;--y:28px">Productos de aseo y <span class="hl">cuidado personal</span></h1>
-    <p class="sub in-hero" style="--d:150ms">Acompañamos cada hogar con soluciones confiables y de calidad.</p>
+    <h1 class="in-hero" style="--d:0ms;--y:28px">Productos de aseo para tu hogar y tu cuidado personal</h1>
+    <p class="sub in-hero" style="--d:150ms">Acompañamos con soluciones confiables y de calidad.</p>
     <div class="ctas in-hero" style="--d:240ms;--y:12px">
       <a href="#contacto" class="btn btn-red">Contáctanos <span class="arr">→</span></a>
-      <a href="#marcas" class="btn btn-ghost">Ver nuestras marcas</a>
     </div>
     </div>
 
-    <!-- Fotos provisionales recortadas del diseño de referencia: reemplazar por fotos reales en media/ -->
-    <div class="bento in-hero" style="--d:340ms;--y:32px">
-      <a href="#marcas" class="bcard lift tilt">
-        <div class="txt"><h3>Cuidado<br>del hogar</h3><p>Limpieza y desinfección</p></div>
-        <img src="media/hogar.jpg" alt="Desengrasante Victory en atomizador sobre un mesón de cocina" loading="eager">
+    <!-- Fotos provisionales: reemplazar por fotos reales en media/ -->
+    <p class="hero-kicker in-hero" style="--d:300ms">Somos expertos en</p>
+    <div class="bento in-hero" style="--d:360ms;--y:32px">
+      <a href="#que-hacemos" class="bcard lift tilt">
+        <div class="txt"><h3>Fabricación de<br>productos</h3><p>Desarrollo y fabricación de productos de aseo y cuidado personal.</p></div>
+        <img src="media/planta.jpg" alt="Línea de producción de Industrias La Victoria" loading="eager">
       </a>
-      <a href="#marcas" class="bcard lift tilt">
-        <div class="txt"><h3>Cuidado de<br>tu ropa</h3><p>Detergentes y suavizantes</p></div>
-        <img src="media/ropa.jpg" alt="Detergente en polvo Victory junto a toallas" loading="eager">
+      <a href="#maquila" class="bcard lift tilt">
+        <div class="txt"><h3>Maquila y<br>marcas propias</h3><p>Desarrollo y fabricación de productos para otras marcas.</p></div>
+        <img src="media/maquila.jpg" alt="Envases en la línea de llenado" loading="eager">
       </a>
-      <a href="#marcas" class="bcard lift tilt">
-        <div class="txt"><h3>Cuidado<br>personal</h3><p>Jabones y cuidado diario</p></div>
-        <img src="media/personal.jpg" alt="Jabón de tocador Victory de aloe vera y manzana" loading="eager">
+      <a href="#que-hacemos" class="bcard lift tilt">
+        <div class="txt"><h3>Calidad e<br>innovación</h3><p>Procesos, tecnología y experiencia al servicio de nuestros clientes.</p></div>
+        <div class="ph ph-img">[Foto real: laboratorio o control de calidad]</div>
       </a>
     </div>
   </div>
@@ -601,9 +616,9 @@ section{scroll-margin-top:80px}
   /* Menú del celular */
   var burger = document.getElementById('burger'), nav = document.getElementById('nav');
   burger.addEventListener('click', function(){
-    var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o);
+    var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); hdr.classList.toggle('menu-open', o);
   });
-  nav.addEventListener('click', function(e){ if(e.target.tagName==='A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+  nav.addEventListener('click', function(e){ if(e.target.tagName==='A'){ nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); hdr.classList.remove('menu-open'); } });
 
   /* Acordeón */
   document.querySelectorAll('.acc-item button').forEach(function(b){
@@ -639,8 +654,8 @@ section{scroll-margin-top:80px}
     hdr.classList.toggle('scrolled', y > 8);
     // El texto del inicio sube un poco más lento y se desvanece al bajar
     if (!reduce.matches && y < vh * 1.1){
-      heroCopy.style.transform = 'translate3d(0,' + (y * .22).toFixed(1) + 'px,0)';
-      heroCopy.style.opacity = Math.max(0, 1 - y / (vh * .75)).toFixed(3);
+      heroCopy.style.transform = 'translate3d(0,' + (y * .1).toFixed(1) + 'px,0)';
+      heroCopy.style.opacity = Math.max(0, 1 - y / (vh * .6)).toFixed(3);
     }
     if (!reduce.matches){
       var p = Math.min(1, Math.max(0, 1 - (r.top - 64) / (vh * .75)));
