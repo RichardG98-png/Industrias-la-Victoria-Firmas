@@ -111,14 +111,14 @@ section{scroll-margin-top:80px}
   transform:translate3d(0,calc(var(--up,0px) * -1 - var(--dive,0) * 4%),0) scale(calc(1 + var(--dive,0) * .28));transform-origin:50% 60%;will-change:transform;
   -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
 .hero-deep{position:absolute;inset:0;opacity:var(--dive,0);
-  background:radial-gradient(120% 90% at 50% 35%,rgba(7,28,69,.55) 0%,rgba(7,28,69,.92) 60%,var(--deep) 100%)}
+  background:radial-gradient(120% 90% at 50% 35%,rgba(7,28,69,.82) 0%,rgba(7,28,69,.96) 60%,var(--deep) 100%)}
 /* velo azul oscuro arriba para que el texto blanco se lea; abajo se funde con la sección blanca */
 /* el azul de abajo es el mismo del borde del video: parece que el video continúa detrás de las tarjetas */
 .hero{background:linear-gradient(180deg,#062449 0%,#062449 60%,var(--deep) 100%);padding:clamp(150px,27vh,260px) 0 0}
 /* el bloque del título ocupa la primera pantalla: las fichas aparecen al bajar */
 .hero-inner{min-height:calc(100vh - clamp(150px,27vh,260px) - 30px);min-height:calc(100svh - clamp(150px,27vh,260px) - 30px)}
 /* espacio vacío bajo las fichas: aquí ocurre la inmersión */
-.hero-dive-space{height:clamp(90px,16vh,170px)}
+.hero-dive-space{height:clamp(220px,32vh,330px)}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,28,69,.55) 0%,rgba(7,28,69,0) 14%)}
 .hero-inner{position:relative}
 .hero-inner::before{content:"";position:absolute;inset:-60px -12% -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(6,36,73,.55),rgba(6,36,73,0))}
@@ -167,7 +167,10 @@ section{scroll-margin-top:80px}
 .glass p{font-size:.78rem;color:var(--muted);margin-top:2px}
 
 /* ---------- La empresa (cifras) ---------- */
-.empresa{position:relative;z-index:2;background:#fff;padding:90px 0 120px;margin-top:-48px;border-radius:32px 32px 0 0}
+/* La sección blanca sube más rápido que la página y su borde de arriba es un óvalo que se va aplanando */
+.empresa{position:relative;z-index:2;background:#fff;padding:110px 0 120px;margin-top:-170px;
+  border-radius:50% 50% 0 0 / var(--er,min(150px,22vw)) var(--er,min(150px,22vw)) 0 0;
+  transform:translate3d(0,var(--ey,0px),0);will-change:transform}
 .empresa .intro{text-align:center;max-width:720px;margin:0 auto}
 .empresa .intro .lead{margin:14px auto 0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:880px;margin:48px auto 0;text-align:center}
@@ -356,6 +359,7 @@ section{scroll-margin-top:80px}
 /* ---------- Animaciones reducidas: página quieta y completa ---------- */
 @media (prefers-reduced-motion:reduce){
   .hero-video{transform:none!important}
+  .empresa{transform:none!important}
   html{scroll-behavior:auto}
   /* Sin desplazamientos: solo fundidos cortos que ayudan a entender */
   .js .rv,.js .rv .h2{transform:none!important;clip-path:none!important;transition:opacity 300ms ease!important}
@@ -662,7 +666,7 @@ section{scroll-margin-top:80px}
 
   /* Panel oscuro que se expande + encabezado sobre fondo oscuro */
   var qh = document.getElementById('que-hacemos'), hdr = document.getElementById('hdr');
-  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio');
+  var bar = document.getElementById('progress'), heroCopy = document.getElementById('heroCopy'), hero = document.getElementById('inicio'), empresa = document.getElementById('nosotros');
   var ticking = false;
   function onScroll(){
     ticking = false;
@@ -681,6 +685,12 @@ section{scroll-margin-top:80px}
     var st = Math.min(vh * 1.5, hero.offsetHeight - vh * .25), dv = Math.min(1, Math.max(0, (st - hb.bottom) / Math.max(1, st - vh)));
     dv = dv * dv * (3 - 2 * dv);
     hero.style.setProperty('--dive', dv.toFixed(3));
+    // Sección blanca: empieza más abajo y redonda; al subir alcanza a la página y se aplana un poco
+    var eTop = empresa.offsetTop - y, pe = Math.min(1, Math.max(0, (vh - eTop) / (vh * .7)));
+    pe = 1 - Math.pow(1 - pe, 3);
+    var ovalo = Math.min(150, window.innerWidth * .22);
+    empresa.style.setProperty('--ey', reduce.matches ? '0px' : ((1 - pe) * 130).toFixed(1) + 'px');
+    empresa.style.setProperty('--er', (ovalo * (1 - pe * .6)).toFixed(1) + 'px');
     // El video sube al bajar, un poco más lento que la página
     hero.style.setProperty('--up', reduce.matches ? '0px' : (Math.min(y, vh) * .45).toFixed(1) + 'px');
     if (!reduce.matches){
