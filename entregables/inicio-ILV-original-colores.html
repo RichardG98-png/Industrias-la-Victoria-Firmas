@@ -83,10 +83,13 @@ section{scroll-margin-top:80px}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
 .hero .btn-ghost{color:#fff}
 
-.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;max-width:980px;margin:56px auto 0;text-align:left}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:980px;margin:56px auto 0;text-align:left}
+.bento .glass{padding:26px 24px}
+.bento .ico{width:44px;height:44px;border-radius:12px;margin-bottom:18px}
+.bento .ico svg{width:22px;height:22px}
+.bento .glass h3{font-size:1.05rem}
+.bento .glass p{font-size:.86rem;margin-top:4px}
 .glass{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -14px rgba(0,8,30,.55);border-radius:var(--r);padding:18px;color:var(--ink)}
-.bento .big{grid-row:span 2;padding:10px}
-.bento .big .ph{height:100%;min-height:200px;background-color:rgba(255,255,255,.4)}
 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(11,42,99,.08);color:var(--navy);margin-bottom:12px}
 .ico svg{width:18px;height:18px}
 .glass h3{font-size:.92rem;font-weight:700;letter-spacing:0}
@@ -203,9 +206,9 @@ section{scroll-margin-top:80px}
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .bento{grid-template-columns:1fr 1fr}
-  .bento .big{grid-column:span 2;grid-row:auto}
-  .bento .big .ph{min-height:150px}
+  .bento{grid-template-columns:1fr;max-width:420px;gap:12px}
+  .bento .glass{display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center;padding:18px 20px}
+  .bento .ico{grid-row:span 2;margin:0}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
@@ -270,22 +273,17 @@ section{scroll-margin-top:80px}
     </div>
 
     <div class="bento">
-      <div class="glass big"><div class="ph">[Foto de planta]</div></div>
-      <div class="glass">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
-        <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones</p>
-      </div>
       <div class="glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-        <h3>Cuidado de tu hogar</h3><p>Limpieza de la casa</p>
+        <h3>Cuidado del hogar</h3><p>Limpieza de la casa</p>
+      </div>
+      <div class="glass">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
+        <h3>Cuidado de tus prendas</h3><p>Detergentes y jabones</p>
       </div>
       <div class="glass">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
         <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
-      </div>
-      <div class="glass">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
-        <h3>Maquila</h3><p>Fabricamos para tu marca</p>
       </div>
     </div>
   </div>
