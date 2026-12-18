@@ -175,7 +175,41 @@ section{scroll-margin-top:80px}
 .qh{position:relative;color:var(--ink);background:var(--deep);padding:var(--sec) 0 calc(var(--sec) + 64px);--s:.965;--rad:28px}
 .qh-bg{position:absolute;inset:0;background:#fff;border-radius:var(--rad) var(--rad) 0 0;transform:scaleX(var(--s));transform-origin:50% 0;will-change:transform}
 .qh .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.qh .sticky{position:sticky;top:130px}
+.qh .sticky{position:sticky;top:120px}
+/* Fondo que cambia según la tarjeta seleccionada (queda quieto mientras se baja) */
+.qh-stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;pointer-events:none;
+  clip-path:inset(0 calc((1 - var(--s)) * 50%) 0 round var(--rad) var(--rad) 0 0)}
+.qh-scene{position:absolute;inset:0;background-size:cover;background-position:50% 100%;opacity:0;transform:scale(1.04);filter:blur(6px);
+  transition:opacity .9s ease,transform 1.2s var(--ease),filter .9s ease;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 24%,#000 62%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.25) 24%,#000 62%)}
+.qh-scene.is-on{opacity:.5;transform:none;filter:none}
+.qh-scene.qs-mapa.is-on{opacity:.85}
+.qh-scene.qs-mapa{background-position:40% 35%;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.2) 0%,#000 38%);mask-image:linear-gradient(180deg,rgba(0,0,0,.2) 0%,#000 38%)}
+.qh-scene.qs-planta{background-position:30% 100%}
+.qh-scene.qs-operacion{background-position:30% 70%}
+.qh .wrap{z-index:1}
+.qh-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.45) 38%,rgba(255,255,255,0) 58%)}
+@media (max-width:860px){.qh-stage::after{background:rgba(255,255,255,.35)}}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#e6eefb;color:var(--navy);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#2f6fd6}
+.qh .lead{color:#3f4d6b}
+/* Tarjetas de cifras */
+.facts{display:flex;flex-direction:column;gap:20px}
+.fact{position:relative;display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center;padding:24px 26px;border-radius:18px;background:#fff;border:1px solid #dfe6f2;cursor:pointer;
+  box-shadow:0 8px 24px -18px rgba(11,42,99,.35);transition:border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
+.js .rv.fact{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),border-color .35s ease,background-color .35s ease,box-shadow .35s ease}
+.fact-ico{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#eaf1fd;color:#2f6fd6;transition:background-color .35s ease}
+.fact-ico svg{width:40px;height:40px}
+.fact-n{display:block;font-size:clamp(2rem,3vw,2.5rem);font-weight:800;line-height:1;color:var(--deep);letter-spacing:-.02em}
+.fact h3{font-size:1.1rem;font-weight:600;letter-spacing:0;color:var(--deep);margin-top:8px}
+.fact p{font-size:.86rem;color:#4a5874;margin-top:4px}
+.fact-tag{position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#e3ecfb;color:var(--navy);font-size:.72rem;font-weight:600;opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s var(--ease)}
+.fact-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#2f6fd6}
+.fact.is-on{border-color:#7ea6e6;background:#f6f9ff;box-shadow:0 0 0 1px #7ea6e6,0 14px 34px -20px rgba(11,42,99,.45)}
+.fact.is-on .fact-tag{opacity:1;transform:none}
+.fact.is-on .fact-ico{background:#dde8fb}
+.fact:focus-visible{outline:2px solid #2f6fd6;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.fact:not(.is-on):hover{border-color:#b8cbec}}
 .qh .eyebrow{color:var(--navy)}
 .qh .lead{color:var(--muted)}
 .cards{display:flex;flex-direction:column;gap:14px}
@@ -334,6 +368,13 @@ section{scroll-margin-top:80px}
 
   .qh .wrap,.trabaja .wrap,.cta,.feat{grid-template-columns:1fr}
   .qh .sticky{position:static}
+  .qh-scene.is-on{opacity:.3}
+  .qh-scene.qs-mapa.is-on{opacity:.55}
+  .qh-scene.qs-mapa{background-position:52% 45%}
+  .fact{grid-template-columns:60px 1fr;gap:14px;padding:20px 18px}
+  .fact-ico{width:60px;height:60px}
+  .fact-ico svg{width:30px;height:30px}
+  .fact-tag{top:12px;right:12px;font-size:.66rem}
   .qh .wrap{gap:32px}
   .cl-grid{grid-template-columns:1fr}
   .brand-grid{grid-template-columns:repeat(2,1fr)}
@@ -457,32 +498,38 @@ section{scroll-margin-top:80px}
 <!-- QUÉ HACEMOS -->
 <section class="qh" id="que-hacemos">
   <div class="qh-bg" aria-hidden="true"></div>
+  <div class="qh-stage" aria-hidden="true">
+    <div class="qh-scene qs-operacion is-on" style="background-image:url('media/qh-operacion.webp')" role="img" aria-label="Operario revisando envases en la línea de producción"></div>
+    <div class="qh-scene qs-colombia" style="background-image:url('media/qh-colombia.webp')" role="img" aria-label="Paisaje de montañas de Colombia"></div>
+    <div class="qh-scene qs-planta" style="background-image:url('media/qh-planta.webp')" role="img" aria-label="Fachada de una planta de Industrias La Victoria"></div>
+    <div class="qh-scene qs-mapa" style="background-image:url('media/qh-mapa.webp')" role="img" aria-label="Mapa de América Latina con conexiones desde Colombia"></div>
+  </div>
   <div class="wrap">
     <div class="sticky">
-      <p class="eyebrow">Qué hacemos</p>
+      <p class="pill">Qué hacemos</p>
       <h2 class="h2">Todo para el cuidado de tu ropa, tu hogar y tu persona</h2>
       <p class="lead">Fabricamos y desarrollamos productos de aseo en tres líneas, y también producimos para otras marcas.</p>
     </div>
-    <div class="cards">
-      <article class="dcard rv rv-side tilt" style="--d:0.00s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
-        <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones.</p>
+    <div class="facts" id="facts">
+      <article class="fact rv is-on" style="--d:0.00s" tabindex="0" role="button" aria-pressed="true" data-i="0">
+        <span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6.5" width="20" height="18" rx="3"/><path d="M4 12h20M9.5 4v5M18.5 4v5"/><circle cx="23" cy="23" r="5.5" fill="#fff"/><path d="M23 20.5V23l1.8 1.3"/></svg></span>
+        <div class="fact-txt"><b class="fact-n">+20</b><h3>Años en el mercado</h3><p>Trayectoria y confianza desde 2002.</p></div>
+        <span class="fact-tag" aria-hidden="true">Seleccionado</span>
       </article>
-      <article class="dcard rv rv-side tilt" style="--d:0.07s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-        <h3>Cuidado de tu hogar</h3><p>Productos para la limpieza de la casa.</p>
+      <article class="fact rv" style="--d:0.07s" tabindex="0" role="button" aria-pressed="false" data-i="1">
+        <span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12.5" r="8"/><circle cx="16" cy="12.5" r="4.5"/><path d="M11 19l-3 9 4-2 2.5 3.5L16 21M21 19l3 9-4-2-2.5 3.5L16 21"/></svg></span>
+        <div class="fact-txt"><b class="fact-n">100%</b><h3>Colombiana</h3><p>Orgullosamente fabricado en Chinchiná, Caldas.</p></div>
+        <span class="fact-tag" aria-hidden="true">Seleccionado</span>
       </article>
-      <article class="dcard rv rv-side tilt" style="--d:0.14s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
-        <h3>Cuidado personal</h3><p>Jabones y cuidado diario.</p>
+      <article class="fact rv" style="--d:0.14s" tabindex="0" role="button" aria-pressed="false" data-i="2">
+        <span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27V15l6 3.5V15l6 3.5V15l6 3.5V7h5v20z"/><path d="M4 27h24M9 23h2M15 23h2M21 23h2"/><path d="M24.5 4.5c1.2-1 2.6-.4 3.5-1.2"/></svg></span>
+        <div class="fact-txt"><b class="fact-n">+5</b><h3>Plantas</h3><p>Infraestructura moderna de producción.</p></div>
+        <span class="fact-tag" aria-hidden="true">Seleccionado</span>
       </article>
-      <article class="dcard rv rv-side tilt" style="--d:0.21s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.6z"/></svg></div>
-        <h3>Marcas propias</h3><p>Victory, Arras, Bow, Rio Ka y SuperMatic.</p>
-      </article>
-      <article class="dcard rv rv-side tilt" style="--d:0.28s">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></div>
-        <h3>Maquila</h3><p>Fabricamos para otras marcas en nuestras plantas de Chinchiná, Caldas.</p>
+      <article class="fact rv" style="--d:0.21s" tabindex="0" role="button" aria-pressed="false" data-i="3">
+        <span class="fact-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c3.5 3.3 5 7.3 5 12s-1.5 8.7-5 12c-3.5-3.3-5-7.3-5-12s1.5-8.7 5-12z"/></svg></span>
+        <div class="fact-txt"><b class="fact-n">+8</b><h3>Con presencia comercial</h3><p>En Colombia, región Andina y Centroamérica.</p></div>
+        <span class="fact-tag" aria-hidden="true">Seleccionado</span>
       </article>
     </div>
   </div>
@@ -760,6 +807,44 @@ section{scroll-margin-top:80px}
     }, {passive:true});
     show(1);
     if (scrolls()) track.scrollLeft = cards[1].offsetLeft - (track.clientWidth - cards[1].offsetWidth) / 2;
+  })();
+
+  /* Qué hacemos: la tarjeta alineada con el título queda seleccionada y cambia el fondo */
+  (function(){
+    var box = document.getElementById('facts'); if (!box) return;
+    var facts = [].slice.call(box.querySelectorAll('.fact')), scenes = [].slice.call(document.querySelectorAll('.qh-scene'));
+    var sticky = document.querySelector('.qh .sticky'), sec = document.getElementById('que-hacemos'), cur = 0, tk = 0;
+    var wide = window.matchMedia('(min-width: 861px)');
+    function target(){ return wide.matches ? 120 : window.innerHeight * .5; }
+    function set(i){
+      if (i === cur) return; cur = i;
+      facts.forEach(function(f, k){ f.classList.toggle('is-on', k === i); f.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      scenes.forEach(function(sc, k){ sc.classList.toggle('is-on', k === i); });
+    }
+    function pad(){
+      if (!wide.matches){ box.style.paddingBottom = ''; return; }
+      var last = facts[facts.length - 1], pb = parseFloat(getComputedStyle(sec).paddingBottom) || 0;
+      box.style.paddingBottom = Math.max(0, window.innerHeight - 120 - last.offsetHeight - pb + 8) + 'px';
+    }
+    function check(){
+      tk = 0; var t = target(), pick = 0;
+      facts.forEach(function(f, k){ var r = f.getBoundingClientRect(); if (r.top <= t + (wide.matches ? 24 : 0)) pick = k; });
+      set(pick);
+    }
+    window.addEventListener('scroll', function(){ if (!tk) tk = requestAnimationFrame(check); }, {passive:true});
+    window.addEventListener('resize', function(){ pad(); check(); });
+    function go(i){
+      if (wide.matches){
+        var y = facts[i].getBoundingClientRect().top + window.scrollY - 120;
+        window.scrollTo({top: y, behavior: reduce.matches ? 'auto' : 'smooth'});
+      }
+      set(i);
+    }
+    facts.forEach(function(f, k){
+      f.addEventListener('click', function(){ go(k); });
+      f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(k); } });
+    });
+    pad(); check();
   })();
 
   /* Burbujas que suben detrás de «Todo lo que necesitas» */
