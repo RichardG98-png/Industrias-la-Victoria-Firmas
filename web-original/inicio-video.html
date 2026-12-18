@@ -101,10 +101,45 @@ section{scroll-margin-top:80px}
 .hero .ctas{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
 .hero .btn-ghost{color:#fff}
 
-.cats{margin:52px auto 0;max-width:920px}
-.cats-t{font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:800;color:#fff;letter-spacing:-.01em}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;text-align:left}
-.bento .glass{padding:22px}
+.cats{margin:72px auto 0;max-width:1160px}
+.cats-head{display:flex;flex-direction:column;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid rgba(159,182,230,.35);background:rgba(11,42,99,.55);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfdcf7}
+.chip svg{width:13px;height:13px}
+.cats-t{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.02em;margin-top:14px}
+.cats-sub{color:#a8b5d1;font-size:.95rem;margin-top:8px}
+
+/* Carrusel de categorías */
+.car{position:relative;display:flex;align-items:center;gap:14px;margin-top:30px}
+.car-track{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:30px 30px;margin:-30px -30px;scroll-padding:0 30px;perspective:1000px}
+.car-track::-webkit-scrollbar{display:none}
+.cat{position:relative;height:clamp(300px,25vw,340px);border-radius:18px;overflow:hidden;scroll-snap-align:center;text-align:left;color:#fff;background:#0d2554;
+  box-shadow:0 0 0 1px rgba(159,182,230,.16),0 18px 40px -22px rgba(0,8,30,.8)}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.cat-body{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px;background:linear-gradient(180deg,rgba(9,26,62,.42),rgba(9,26,62,.72));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid rgba(255,255,255,.08)}
+.cat-eb{font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b9c7e3}
+.cat h3{font-size:1.18rem;font-weight:700;letter-spacing:-.01em;margin-top:3px}
+.cat-sub{font-size:.8rem;color:#c3cfe6;margin-top:2px}
+.cat-btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:600;color:#fff;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.cat-btn .arr{transition:transform .25s var(--ease)}
+.cat.is-on{box-shadow:0 0 0 1.5px rgba(160,206,255,.9),0 0 26px -4px rgba(90,160,255,.55),0 18px 40px -22px rgba(0,8,30,.8)}
+.cat.is-on .cat-btn{background:#fff;color:var(--deep);border-color:#fff}
+.cat,.cat::after{border-radius:18px}
+.cat.tilt::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(190,220,255,.16),transparent 70%);box-shadow:none}
+.car-arrow{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#cfdcf7;border:1px solid rgba(159,182,230,.3);background:rgba(11,42,99,.6);transition:background-color .25s ease,border-color .25s ease,opacity .25s ease}
+.car-arrow svg{width:16px;height:16px}
+.car-arrow:disabled{opacity:.35;cursor:default}
+.car-dots{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px}
+.car-dots button{font-size:.78rem;font-weight:600;color:#8797b8;padding:3px 7px;border-radius:6px;border:1px solid transparent;transition:color .3s ease,border-color .3s ease}
+.car-dots button[aria-current="true"]{color:#fff;border-color:rgba(160,206,255,.8)}
+.car-dots i{display:block;height:1px;width:38px;background:rgba(159,182,230,.3);transition:width .4s var(--ease),background-color .4s ease}
+.car-dots i.on{width:56px;background:rgba(160,206,255,.75)}
+@media (hover:hover) and (pointer:fine){
+  .car-arrow:not(:disabled):hover{background:rgba(64,112,204,.45);border-color:rgba(160,206,255,.6)}
+  .cat:hover img{transform:scale(1.05)}
+  .cat-btn:hover .arr{transform:translateX(3px)}
+  .cat:not(.is-on) .cat-btn:hover{background:rgba(255,255,255,.16)}
+  .car-dots button:hover{color:#fff}
+}
 .glass{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 14px 34px -14px rgba(0,8,30,.55);border-radius:var(--r);padding:18px;color:var(--ink)}
 .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(11,42,99,.08);color:var(--navy);margin-bottom:12px}
 .ico svg{width:18px;height:18px}
@@ -248,7 +283,7 @@ section{scroll-margin-top:80px}
 .in .h2-wipe,.in.h2-wipe{clip-path:inset(0 0 -10% 0);transform:none}
 
 /* ---------- Tarjetas: se inclinan hacia el cursor y brillan donde está ---------- */
-.bento,.cards,.cl-grid,.cl-logos,.brand-grid,.news{perspective:900px}
+.cards,.cl-grid,.cl-logos,.brand-grid,.news{perspective:900px}
 .tilt{position:relative;isolation:isolate;transition:rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
 .js .rv.tilt{transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s),rotate .45s var(--ease),translate .35s var(--ease),box-shadow .35s ease}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
@@ -257,17 +292,17 @@ section{scroll-margin-top:80px}
 .tilt .ico{transition:transform .4s var(--ease)}
 @media (hover:hover) and (pointer:fine){
   .tilt:hover{translate:0 -5px;box-shadow:0 22px 40px -22px rgba(7,28,69,.45)}
-  .glass.tilt:hover{box-shadow:0 26px 46px -20px rgba(0,8,30,.7)}
+  .cat.tilt:hover{translate:0 -5px}
   .tilt:hover::after{opacity:1}
   .tilt:hover .ico{transform:translate3d(0,-3px,0) rotate(-8deg) scale(1.08)}
 }
 
 /* ---------- Celular ---------- */
 @media (max-width:860px){
-  .bento{grid-template-columns:1fr;max-width:420px;margin-left:auto;margin-right:auto;gap:12px}
-  .bento .glass{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:16px 18px}
-  .bento .ico{margin-bottom:0;grid-row:span 2}
-  .cats{margin-top:40px}
+  .cats{margin-top:56px}
+  .car-track{grid-auto-columns:82%;gap:12px;margin:-30px -24px;padding:30px 24px;scroll-padding:0 24px}
+  .car-arrow{display:none}
+  .cat{height:340px}
   .hero{padding-top:132px}
   .stats{grid-template-columns:1fr 1fr;gap:28px}
   .qh{padding:90px 0 150px}
@@ -296,6 +331,7 @@ section{scroll-margin-top:80px}
   .rv-step .n,.h2-wipe{clip-path:none;transform:none}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
+  .car-track{scroll-behavior:auto}
 }
 </style>
 </head>
@@ -337,20 +373,48 @@ section{scroll-margin-top:80px}
     </div>
 
     <div class="cats" id="heroCats">
-      <h2 class="cats-t in-4">Todo lo que necesitas</h2>
-      <div class="bento">
-        <div class="glass tilt in-c" style="--i:1">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4a4 4 0 0 1-8 0z"/></svg></div>
-          <h3>Cuidado de tu ropa</h3><p>Detergentes y jabones</p>
+      <div class="cats-head in-4">
+        <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.6 3.6l2 2M10.4 10.4l2 2M3.6 12.4l2-2M10.4 5.6l2-2"/></svg>Explora categorías</span>
+        <h2 class="cats-t">Todo lo que necesitas</h2>
+        <p class="cats-sub">Soluciones de cuidado esenciales para tu hogar y bienestar.</p>
+      </div>
+      <div class="car" role="region" aria-roledescription="carrusel" aria-label="Categorías">
+        <button class="car-arrow prev" type="button" aria-label="Categoría anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
+        <div class="car-track" id="catTrack">
+        <article class="cat tilt in-c" style="--i:1" data-i="0" aria-roledescription="tarjeta" aria-label="1 de 3: Cuidado de tu ropa">
+          <img src="media/cat-ropa.webp" alt="Ropa doblada junto a una botella de detergente" width="1152" height="864" loading="lazy" decoding="async">
+          <div class="cat-body">
+            <p class="cat-eb">01 / Textiles</p>
+            <h3>Cuidado de tu ropa</h3>
+            <p class="cat-sub">Detergentes y jabones</p>
+            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
+          </div>
+        </article>
+        <article class="cat tilt in-c is-on" style="--i:2" data-i="1" aria-roledescription="tarjeta" aria-label="2 de 3: Limpieza de tus espacios">
+          <img src="media/cat-espacios.webp" alt="Cocina limpia con un atomizador sobre el mesón" width="1152" height="864" loading="lazy" decoding="async">
+          <div class="cat-body">
+            <p class="cat-eb">02 / Hogar y espacios</p>
+            <h3>Limpieza de tus espacios</h3>
+            <p class="cat-sub">Limpieza de la casa</p>
+            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
+          </div>
+        </article>
+        <article class="cat tilt in-c" style="--i:3" data-i="2" aria-roledescription="tarjeta" aria-label="3 de 3: Cuidado personal">
+          <img src="media/cat-personal.webp" alt="Lavamanos con toallas, jabones y dispensadores" width="1152" height="864" loading="lazy" decoding="async">
+          <div class="cat-body">
+            <p class="cat-eb">03 / Bienestar</p>
+            <h3>Cuidado personal</h3>
+            <p class="cat-sub">Jabones y cuidado diario</p>
+            <a href="#que-hacemos" class="cat-btn">Ver colección <span class="arr">→</span></a>
+          </div>
+        </article>
         </div>
-        <div class="glass tilt in-c" style="--i:2">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-          <h3>Limpieza de tus espacios</h3><p>Limpieza de la casa</p>
-        </div>
-        <div class="glass tilt in-c" style="--i:3">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></div>
-          <h3>Cuidado personal</h3><p>Jabones y cuidado diario</p>
-        </div>
+        <button class="car-arrow next" type="button" aria-label="Categoría siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      </div>
+      <div class="car-dots" id="catDots">
+        <button type="button" aria-label="Ir a la categoría 1">01</button><i></i>
+        <button type="button" aria-label="Ir a la categoría 2" aria-current="true">02</button><i></i>
+        <button type="button" aria-label="Ir a la categoría 3">03</button>
       </div>
     </div>
   </div>
@@ -610,6 +674,45 @@ section{scroll-margin-top:80px}
   window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   window.addEventListener('resize', onScroll);
   onScroll();
+
+  /* Carrusel de categorías */
+  (function(){
+    var track = document.getElementById('catTrack'); if (!track) return;
+    var cards = [].slice.call(track.querySelectorAll('.cat')), dots = [].slice.call(document.querySelectorAll('#catDots button')),
+        lines = [].slice.call(document.querySelectorAll('#catDots i')), prev = document.querySelector('.car-arrow.prev'), next = document.querySelector('.car-arrow.next');
+    var cur = 1;
+    function scrolls(){ return track.scrollWidth > track.clientWidth + 2; }
+    function show(i){
+      cur = Math.max(0, Math.min(cards.length - 1, i));
+      cards.forEach(function(c, k){ c.classList.toggle('is-on', k === cur); });
+      dots.forEach(function(d, k){ if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      lines.forEach(function(l, k){ l.classList.toggle('on', k === cur - 1); });
+      prev.disabled = cur === 0; next.disabled = cur === cards.length - 1;
+    }
+    function go(i){
+      show(i);
+      if (scrolls()){
+        var c = cards[cur];
+        track.scrollTo({left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth'});
+      }
+    }
+    prev.addEventListener('click', function(){ go(cur - 1); });
+    next.addEventListener('click', function(){ go(cur + 1); });
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ go(k); }); });
+    cards.forEach(function(c, k){ c.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse' && !scrolls()) show(k); }); });
+    /* En celular: la tarjeta más centrada queda activa al deslizar */
+    var st = 0;
+    track.addEventListener('scroll', function(){
+      if (st) return;
+      st = requestAnimationFrame(function(){
+        st = 0; var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = 1e9;
+        cards.forEach(function(c, k){ var d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd){ bd = d; best = k; } });
+        if (best !== cur) show(best);
+      });
+    }, {passive:true});
+    show(1);
+    if (scrolls()) track.scrollLeft = cards[1].offsetLeft - (track.clientWidth - cards[1].offsetWidth) / 2;
+  })();
 
   /* Tarjetas: inclinación hacia el cursor y brillo (solo con mouse) */
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
