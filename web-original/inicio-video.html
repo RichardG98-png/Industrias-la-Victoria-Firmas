@@ -306,7 +306,7 @@ section{scroll-margin-top:80px}
 .novedades{background:linear-gradient(180deg,#f4f7fd,#e9eef8);padding:var(--sec) 0}
 .demo{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:30px;font-size:.86rem;color:var(--muted)}
 .demo span{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);background:#fff;border:1px solid rgba(11,42,99,.14);border-radius:999px;padding:6px 12px}
-.nf{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.nf{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .nf button{padding:11px 20px;border-radius:999px;background:#fff;border:1px solid rgba(11,42,99,.14);color:var(--navy);font-weight:700;font-size:.88rem;white-space:nowrap;transition:background-color .3s,color .3s,box-shadow .3s}
 .nf button.is-on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 10px 20px -10px rgba(11,42,99,.6)}
 @media (hover:hover){.nf button:not(.is-on):hover{border-color:rgba(11,42,99,.35)}}
@@ -378,13 +378,70 @@ section{scroll-margin-top:80px}
 .cta small{color:#8797b8;font-size:.74rem}
 .cta .info{font-size:.84rem;color:#cfdcf7;margin-top:18px;position:relative;display:grid;gap:4px}
 
-/* ---------- Pie de página ---------- */
-.foot{padding:40px 0 30px;border-top:1px solid var(--line)}
-.foot .top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
-.foot p{font-size:.84rem;color:var(--muted);margin-top:12px;max-width:340px}
-.foot h4{font-size:.82rem;font-weight:700;margin-bottom:12px}
-.foot ul{list-style:none;display:grid;gap:8px;font-size:.82rem;color:var(--muted)}
-.foot .bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+/* ---------- Pie de página (oscuro, con brillo y palabra grande al fondo) ---------- */
+.foot{position:relative;overflow:hidden;color:#cfdcf7;padding:clamp(64px,7vw,96px) 0 104px;border-radius:32px 32px 0 0;
+  background:radial-gradient(800px 420px at 85% 0%,rgba(43,92,190,.45),transparent 65%),radial-gradient(600px 400px at 0% 100%,rgba(43,92,190,.25),transparent 70%),#071C45}
+.foot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.2px);background-size:30px 30px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+.foot .wrap{position:relative}
+.ft-head{display:grid;grid-template-columns:auto 1fr auto;gap:36px;align-items:center;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ft-logo img{height:56px;width:auto}
+.ft-claim{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.25;max-width:460px}
+.ft-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:40px;padding:44px 0 10px}
+.ft-about p{font-size:.9rem;color:#a8b5d1;max-width:340px}
+.foot h4{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.foot ul{list-style:none;display:grid;gap:12px;font-size:.9rem;color:#a8b5d1}
+.foot ul a{position:relative;transition:color .25s}
+.foot ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+@media (hover:hover){.foot ul a:hover{color:#fff}.foot ul a:hover::after{transform:scaleX(1)}}
+.ft-social{display:flex;gap:10px;margin-top:22px}
+.ft-s{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);transition:background-color .3s,transform .3s var(--ease),border-color .3s}
+.ft-s .si svg{width:18px;height:18px;display:block}
+.ft-s .sn{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (hover:hover){.ft-s:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}}
+.soon{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;background:#fff;color:var(--navy);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.note .soon{opacity:1;transform:translate(-50%,0)}
+.ft-word{font-size:clamp(4rem,15vw,13rem);font-weight:800;letter-spacing:-.05em;line-height:1;text-align:center;white-space:nowrap;margin-top:28px;padding-bottom:.08em;
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.foot .bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:#8797b8}
+.ft-up{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:#fff}
+.ft-up .up{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);transition:transform .3s var(--ease),background-color .3s}
+.ft-up .up svg{width:16px;height:16px}
+@media (hover:hover){.ft-up:hover .up{transform:translateY(-3px);background:rgba(255,255,255,.1)}}
+
+/* ---------- Botones flotantes: ofertas laborales y redes sociales ---------- */
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:flex-end;gap:12px;
+  opacity:0;transform:translate3d(0,16px,0);pointer-events:none;transition:opacity .4s ease,transform .5s var(--ease)}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab-jobs{display:inline-flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;font-size:.86rem;
+  box-shadow:0 14px 30px -12px rgba(7,28,69,.45),0 0 0 1px rgba(11,42,99,.08);transition:transform .3s var(--ease),box-shadow .3s}
+.fj-ico{position:relative;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
+.fj-ico svg{width:18px;height:18px}
+.fj-ico .dot{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#3fd18b;border:2px solid #fff}
+.fj-ico .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #3fd18b;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.2);opacity:0}}
+@media (hover:hover){.fab-jobs:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(7,28,69,.5),0 0 0 1px rgba(11,42,99,.12)}}
+.fab-soc{position:relative}
+.fab-btn{width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(7,28,69,.6);transition:transform .3s var(--ease),background-color .3s}
+.fab-btn svg{width:22px;height:22px;grid-area:1/1;transition:opacity .25s,transform .35s var(--ease)}
+.fab-btn .i-x{opacity:0;transform:rotate(-90deg)}
+.fab.open .fab-btn{background:var(--deep)}
+.fab.open .fab-btn .i-share{opacity:0;transform:rotate(90deg)}
+.fab.open .fab-btn .i-x{opacity:1;transform:none}
+@media (hover:hover){.fab-btn:hover{transform:scale(1.06)}}
+.fab-menu{position:absolute;right:3px;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.fm{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;opacity:0;transform:translate3d(0,12px,0) scale(.9);
+  transition:opacity .25s ease,transform .35s var(--ease)}
+.fm .si{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(7,28,69,.5),0 0 0 1px rgba(11,42,99,.08)}
+.fm .si svg{width:20px;height:20px}
+.fm .sn{order:-1;font-size:.76rem;font-weight:700;color:var(--navy);background:#fff;border-radius:999px;padding:5px 11px;box-shadow:0 8px 20px -10px rgba(7,28,69,.5)}
+.fm .soon{left:auto;right:56px;bottom:auto;top:50%;transform:translate(0,-50%)}
+.fm.note .sn{opacity:0}
+.fab.open .fab-menu{pointer-events:auto}
+.fab.open .fm{opacity:1;transform:none}
+.fab.open .fm:nth-child(4){transition-delay:0s}.fab.open .fm:nth-child(3){transition-delay:.04s}.fab.open .fm:nth-child(2){transition-delay:.08s}.fab.open .fm:nth-child(1){transition-delay:.12s}
+@media (hover:hover){.fm:hover .si{background:var(--navy);color:#fff}}
 
 /* ---------- Revelado al bajar (sube + aparece) ---------- */
 .js .rv{opacity:0;transform:translate3d(0,28px,0);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
@@ -460,7 +517,13 @@ section{scroll-margin-top:80px}
   .qh .wrap{gap:32px}
   .cta{padding:32px 22px}
   .cta .row{flex-direction:column}
-  .foot .top{grid-template-columns:1fr 1fr}
+  .ft-head{grid-template-columns:1fr;gap:18px;justify-items:start}
+  .ft-cols{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .ft-about{grid-column:1/-1}
+  .foot .bottom{flex-direction:column;align-items:flex-start}
+  .fab{right:14px;bottom:14px}
+  .fab-jobs{padding:7px 14px 7px 7px;font-size:.78rem}
+  .fj-ico{width:34px;height:34px}
   .mq-grid{grid-template-columns:1fr;gap:40px}
   .mq-media{padding-right:0}
   .mq-photo{width:100%;aspect-ratio:4/3.4}
@@ -496,6 +559,7 @@ section{scroll-margin-top:80px}
   .rv-step .ico{transform:none;opacity:1}
   .hero-copy,.cats,.hero-video{transform:none!important;opacity:1!important}
   .car-track{scroll-behavior:auto}
+  .fab{opacity:1;transform:none}
   .mq-track{width:auto;flex-wrap:wrap;justify-content:center}
   .mq-set{flex-wrap:wrap;justify-content:center;padding-right:0}
   .mq-set[aria-hidden]{display:none}
@@ -515,7 +579,7 @@ section{scroll-margin-top:80px}
       <a href="#empresa">Nosotros</a>
       <a href="#marcas">Marcas</a>
       <a href="#maquila">Materias Primas</a>
-      <a href="#trabaja">Trabaja con nosotros</a>
+      <a href="#novedades" data-news="oportunidades">Trabaja con nosotros</a>
     </nav>
     <div style="display:flex;align-items:center;gap:6px">
       <a href="#contacto" class="btn btn-red">Contacto</a>
@@ -643,7 +707,7 @@ section{scroll-margin-top:80px}
       <p class="mq-sub">Tu aliado estratégico en maquila.</p>
       <div class="mq-btns">
         <a href="#contacto" class="btn btn-red btn-lg" data-form="comercial">Contacto comercial</a>
-        <a href="#trabaja" class="btn btn-out btn-lg" data-open-acc="2">Conocer la maquila <span class="arr">→</span></a>
+        <a href="#novedades" class="btn btn-out btn-lg" data-news="innovacion">Conocer la maquila <span class="arr">→</span></a>
       </div>
     </div>
     <div class="mq-media rv rv-side">
@@ -707,7 +771,6 @@ section{scroll-margin-top:80px}
     <div class="rv">
       <p class="eb eb-line">Comunicación</p><h2 class="h2b split">Novedades</h2>
     </div>
-    <p class="demo rv"><span>Demostración</span>Publicaciones de ejemplo con contenido ficticio, para mostrar cómo se verá esta sección.</p>
     <div class="nf rv" role="group" aria-label="Filtrar novedades">
       <button type="button" class="is-on" aria-pressed="true" data-f="todas">Todas</button><button type="button" aria-pressed="false" data-f="actualidad">Actualidad</button><button type="button" aria-pressed="false" data-f="tips">Tips</button><button type="button" aria-pressed="false" data-f="oportunidades">Oportunidades</button><button type="button" aria-pressed="false" data-f="marcas">Nuestras marcas</button><button type="button" aria-pressed="false" data-f="innovacion">Innovación</button>
     </div>
@@ -736,23 +799,6 @@ section{scroll-margin-top:80px}
   </div>
 </section>
 
-<!-- TRABAJA CON NOSOTROS -->
-<section class="trabaja" id="trabaja">
-  <div class="wrap">
-    <div class="rv">
-      <p class="eyebrow">Trabaja con nosotros</p>
-      <h2 class="h2 split">Haz parte de Industrias La Victoria</h2>
-      <p class="lead">Resolvemos aquí lo que más nos preguntan.</p>
-    </div>
-    <div class="acc rv">
-      <div class="acc-item"><button aria-expanded="false">¿Cómo envío mi hoja de vida?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>Escríbenos a [correo de talento humano] con tu hoja de vida.</p></div></div></div>
-      <div class="acc-item"><button aria-expanded="false">¿Dónde están las plantas?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>En Chinchiná, Caldas, Colombia. Tenemos más de 5 plantas.</p></div></div></div>
-      <div class="acc-item"><button aria-expanded="false">¿Fabrican para mi marca?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>Sí. Con nuestra maquila ofrecemos fórmulas a la medida, un portafolio listo para tu marca y materias primas a tu necesidad.</p></div></div></div>
-      <div class="acc-item"><button aria-expanded="false">¿Puedo comprar en esta página?<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button><div class="acc-panel"><div><p>No. Esta página es un catálogo. Para más información, escríbenos en Contacto.</p></div></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- CONTACTO -->
 <section class="contacto" id="contacto">
   <div class="wrap">
@@ -762,7 +808,7 @@ section{scroll-margin-top:80px}
         <img src="media/ilv-cta-comercial.webp" alt="Dos personas dándose la mano" loading="lazy" decoding="async">
         <span class="cc-body"><span><b>Contacto comercial</b><span class="cc-txt">Cotiza un producto o consulta por maquila.</span></span><span class="cc-arr ct-arr-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </a>
-      <a class="ccard rv rv-pop" href="#trabaja"  style="--d:0.08s">
+      <a class="ccard rv rv-pop" href="#novedades" data-news="oportunidades" style="--d:0.08s">
         <img src="media/ilv-cta-empleo.webp" alt="Mujer celebrando en su lugar de trabajo" loading="lazy" decoding="async">
         <span class="cc-body"><span><b>Trabaja con nosotros</b><span class="cc-txt">Conoce las vacantes y súmate al equipo.</span></span><span class="cc-arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </a>
@@ -793,20 +839,38 @@ section{scroll-margin-top:80px}
 </main>
 
 <!-- PIE DE PÁGINA -->
-<footer class="foot">
+<footer class="foot" id="pie">
   <div class="wrap">
-    <div class="top">
-      <div>
-        <a href="#inicio" class="logo logo-foot" aria-label="Industrias La Victoria, ir al inicio"><img src="data:image/png;base64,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" alt="Industrias La Victoria S.A.S." width="250" height="76"></a>
-        <p>Productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas, Colombia.</p>
-      </div>
-      <div><h4>Empresa</h4><ul><li><a href="#empresa">Nosotros</a></li><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#trabaja">Trabaja con nosotros</a></li></ul></div>
-      <div><h4>Productos</h4><ul><li><a href="#marcas">Marcas</a></li><li><a href="#maquila">Materias Primas</a></li><li><a href="#clientes">Clientes</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="#contacto">Escríbenos</a></li><li>[Teléfono]</li><li>[Redes sociales]</li></ul></div>
+    <div class="ft-head">
+      <a href="#inicio" class="ft-logo" aria-label="Industrias La Victoria, ir al inicio"><img src="data:image/png;base64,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" alt="Industrias La Victoria S.A.S." width="227" height="72"></a>
+      <p class="ft-claim">Llegamos a cada hogar con productos de calidad.</p>
+      <a href="#contacto" class="btn btn-red btn-lg">Contáctanos <span class="arr">→</span></a>
     </div>
-    <div class="bottom">© <span id="yr"></span> Industrias La Victoria S.A.S. Todos los derechos reservados.</div>
+    <div class="ft-cols">
+      <div class="ft-about">
+        <p>Productos de aseo para el hogar y cuidado personal. Desde 2002 en Chinchiná, Caldas, Colombia.</p>
+        <div class="ft-social"><a href="#" class="ft-s" data-pending aria-label="Facebook (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span><span class="sn">Facebook</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="ft-s" data-pending aria-label="Instagram (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="sn">Instagram</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="ft-s" data-pending aria-label="LinkedIn (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3v6.4h-3.4v-5.7c0-1.35 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span class="sn">LinkedIn</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="ft-s" data-pending aria-label="TikTok (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2 1.6 3.5 3.6 3.7v3.1c-1.3 0-2.6-.4-3.6-1.1v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.7 2.3V3z"/></svg></span><span class="sn">TikTok</span><span class="soon" aria-hidden="true">Pronto</span></a></div>
+      </div>
+      <div><h4>Empresa</h4><ul><li><a href="#empresa">Nosotros</a></li><li><a href="#que-hacemos">Qué hacemos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#novedades" data-news="oportunidades">Trabaja con nosotros</a></li></ul></div>
+      <div><h4>Productos</h4><ul><li><a href="#marcas">Marcas</a></li><li><a href="#maquila">Materias Primas</a></li><li><a href="#clientes">Clientes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="#contacto">Escríbenos</a></li><li>[Teléfono]</li><li>[Correo]</li><li>Chinchiná, Caldas, Colombia</li></ul></div>
+    </div>
+    <div class="ft-word" aria-hidden="true">La Victoria</div>
+    <div class="bottom">
+      <span>© <span id="yr"></span> Industrias La Victoria S.A.S. Todos los derechos reservados.</span>
+      <a href="#inicio" class="ft-up">Volver arriba <span class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></a>
+    </div>
   </div>
 </footer>
+
+<!-- BOTONES FLOTANTES -->
+<div class="fab" id="fab">
+  <a href="#novedades" class="fab-jobs" data-news="oportunidades"><span class="fj-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><span class="dot"></span></span><span class="fj-txt">Nuevas ofertas laborales</span></a>
+  <div class="fab-soc">
+    <div class="fab-menu" id="fabMenu"><a href="#" class="fm" data-pending aria-label="Facebook (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></span><span class="sn">Facebook</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="fm" data-pending aria-label="Instagram (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></span><span class="sn">Instagram</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="fm" data-pending aria-label="LinkedIn (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3.3 9h3.4v11.5H3.3zM9 9h3.3v1.6h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3v6.4h-3.4v-5.7c0-1.35 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.8H9z"/></svg></span><span class="sn">LinkedIn</span><span class="soon" aria-hidden="true">Pronto</span></a><a href="#" class="fm" data-pending aria-label="TikTok (enlace pendiente)"><span class="si"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2 1.6 3.5 3.6 3.7v3.1c-1.3 0-2.6-.4-3.6-1.1v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.7 2.3V3z"/></svg></span><span class="sn">TikTok</span><span class="soon" aria-hidden="true">Pronto</span></a></div>
+    <button type="button" class="fab-btn" id="fabSocial" aria-expanded="false" aria-controls="fabMenu" aria-label="Redes sociales"><svg class="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></svg><svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -889,7 +953,8 @@ section{scroll-margin-top:80px}
       }
     }
     var em = document.getElementById('empresa').getBoundingClientRect(), cl = document.getElementById('maquila').getBoundingClientRect();
-    overDark = em.bottom > 64 || (cl.top < 64 && cl.bottom > 64);
+    var ft = document.getElementById('pie').getBoundingClientRect();
+    overDark = em.bottom > 64 || (cl.top < 64 && cl.bottom > 64) || ft.top < 64;
     setTop();
     /* Marcas: la tarjeta oscura crece mientras entra */
     if (!reduce.matches && feat){
@@ -1048,14 +1113,31 @@ section{scroll-margin-top:80px}
     });
   })();
 
-  /* «Conocer la maquila»: abre la pregunta sobre maquila en Trabaja con nosotros */
-  document.querySelectorAll('[data-open-acc]').forEach(function(a){
-    a.addEventListener('click', function(){
-      var it = document.querySelectorAll('.acc-item')[+a.getAttribute('data-open-acc')];
-      if (it && !it.classList.contains('open')) it.querySelector('button').click();
+  /* Enlaces que llevan a Novedades con un tema ya filtrado (ofertas laborales, maquila) */
+  document.querySelectorAll('[data-news]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var b = document.querySelector('.nf button[data-f="' + a.getAttribute('data-news') + '"]'); if (!b) return;
+      e.preventDefault(); b.click();
+      var y = document.getElementById('novedades').getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({top: y, behavior: reduce.matches ? 'auto' : 'smooth'});
     });
   });
 
+  /* Botones flotantes: aparecen al bajar; el de redes abre su menú */
+  (function(){
+    var fab = document.getElementById('fab'); if (!fab) return;
+    var tg = document.getElementById('fabSocial'), menu = document.getElementById('fabMenu');
+    function vis(){ fab.classList.toggle('show', window.scrollY > window.innerHeight * .5); }
+    window.addEventListener('scroll', vis, {passive:true}); vis();
+    function close(){ fab.classList.remove('open'); tg.setAttribute('aria-expanded', 'false'); }
+    tg.addEventListener('click', function(e){ e.stopPropagation(); var o = fab.classList.toggle('open'); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+    document.addEventListener('click', function(e){ if (!fab.contains(e.target)) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ close(); } });
+    /* Redes sin enlace todavía: avisan en lugar de llevar a otra página */
+    document.querySelectorAll('[data-pending]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); a.classList.add('note'); setTimeout(function(){ a.classList.remove('note'); }, 1600); });
+    });
+  })();
 
   /* Burbujas que suben detrás de «Todo lo que necesitas» */
   (function(){
