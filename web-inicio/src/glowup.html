@@ -25,6 +25,7 @@
   --wrap:1240px;
   --gutter:clamp(1.25rem,4.5vw,4.5rem);
   --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
   --r-lg:20px;
   --r-md:14px;
   --shadow:0 1px 2px rgba(7,28,69,.06),0 18px 40px -22px rgba(7,28,69,.35);
@@ -131,34 +132,42 @@ section[id]{scroll-margin-top:76px}
 .qh .h2{margin-top:.9rem;font-size:clamp(2.1rem,3.6vw,3.2rem);max-width:17ch;text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.8vw,1.6rem);margin-top:clamp(2.2rem,4vw,3.4rem)}
 .cards>li{display:flex}
-/* Bloque: foto arriba, base azul con el arco del inicio */
-.card{--lift:0px;position:relative;display:flex;flex-direction:column;width:100%;border-radius:20px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:var(--blue-deep);
+/* Bloque azul con la foto en una ventana en arco (el mismo arco del inicio).
+   El "up": el arco se abre hasta llenar el bloque. En computador al señalar;
+   en celular, cuando el bloque llega al centro de la pantalla. */
+.card{--lift:0px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;border-radius:28px;overflow:hidden;isolation:isolate;color:#fff;text-align:center;text-decoration:none;background:var(--blue-deep);
   box-shadow:0 1px 2px rgba(7,28,69,.06),0 24px 48px -28px rgba(7,28,69,.45);
   transform:translateY(var(--lift));transition:transform .45s var(--ease-out),box-shadow .45s var(--ease-out)}
-.card-ph{position:relative;flex:none;aspect-ratio:1/.86;overflow:hidden}
-.card-ph img{position:absolute;inset:0 0 -14%;width:100%;height:114%;object-fit:cover;transform:translateY(0) scale(1.02);transition:transform .7s var(--ease-out)}
-.card-b{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;grid-template-areas:"n n" "t t" "p go";column-gap:1rem;padding:.4rem clamp(1.3rem,2vw,1.8rem) clamp(1.4rem,2vw,1.8rem);background:var(--blue-deep)}
-.card-b::before{content:"";position:absolute;left:-12%;right:-12%;bottom:calc(100% - 1px);height:44px;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;transform-origin:50% 100%;transition:transform .55s var(--ease-out)}
+/* --ab: distancia del borde inferior del arco; script la mide sobre el número para que el texto nunca la pise */
+.card-ph{position:absolute;inset:0;clip-path:inset(22px 22px var(--ab,46%) 22px round 999px 999px 20px 20px);transition:clip-path .75s var(--ease-in-out)}
+.card-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform .9s var(--ease-out),filter .35s ease}
+.card-ph::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s ease;
+  background:linear-gradient(180deg,rgba(7,28,69,0) 30%,rgba(7,28,69,.7) 62%,rgba(7,28,69,.96) 100%)}
+.card-b{position:relative;display:flex;flex-direction:column;align-items:center;padding:calc(86% + 1.4rem) clamp(1.2rem,2vw,1.8rem) clamp(1.3rem,2vw,1.7rem)}
 /* Luz que sigue al cursor (solo decorativa) */
 .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s ease;
   background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 60%)}
-.card-n{grid-area:n;position:relative;margin:-2.6rem 0 .8rem;justify-self:start;padding:.28rem .7rem;border-radius:999px;background:#fff;color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:.08em}
-.card h3{grid-area:t;position:relative;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.025em}
-.card p{grid-area:p;position:relative;margin-top:.5rem;font-size:.92rem;line-height:1.5;color:var(--on-dark)}
-.card .go{grid-area:go;align-self:end;position:relative;width:48px;height:48px;border-color:rgba(255,255,255,.45)}
+.card-n{margin-bottom:.7rem;padding:.28rem .7rem;border-radius:999px;background:#fff;color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.card h3{max-width:14ch;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.025em}
+.card p{max-width:30ch;margin-top:.45rem;font-size:.92rem;line-height:1.5;color:var(--on-dark)}
+.card .go{margin-top:1rem;width:48px;height:48px;border-color:rgba(255,255,255,.45)}
+/* Arco abierto */
+.card.is-up .card-ph{clip-path:inset(0 0 0 0 round 0)}
+.card.is-up .card-ph img{transform:scale(1)}
+.card.is-up .card-ph::after{opacity:1}
+.card.is-up .go{background:#fff;color:var(--blue);border-color:#fff;transform:rotate(-45deg)}
 @media (hover:hover) and (pointer:fine){
   .card:hover{--lift:-10px;box-shadow:0 2px 4px rgba(7,28,69,.08),0 40px 60px -30px rgba(7,28,69,.6)}
-  .card:hover .card-ph img{transform:translateY(-8%) scale(1.02)}
-  .card:hover .card-b::before{transform:scaleY(1.6)}
-  .card:hover::after{opacity:1}
+  .card:hover .card-ph{clip-path:inset(0 0 0 0 round 0)}
+  .card:hover .card-ph img{transform:scale(1)}
+  .card:hover .card-ph::after,.card:hover::after{opacity:1}
   .card:hover .go{background:#fff;color:var(--blue);border-color:#fff;transform:rotate(-45deg)}
-  /* Al señalar un bloque, los otros dos ceden protagonismo */
+  /* Al señalar un bloque, los otros dos ceden color */
   .cards:has(.card:hover) .card:not(:hover) .card-ph img{filter:saturate(.45)}
-  .card-ph img{transition:transform .7s var(--ease-out),filter .35s ease,clip-path .9s var(--ease-out)}
 }
 .card:focus-visible{outline:3px solid var(--blue-glow);outline-offset:4px}
 .card:active{transform:translateY(var(--lift)) scale(.985);transition-duration:.15s}
-.qh-dots{display:none}
+@media (prefers-reduced-motion:reduce){.card-ph,.card-ph img{transition:none}}
 .num{font-size:clamp(2.2rem,3.2vw,3rem);font-weight:800;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
 
 .mk{margin-top:clamp(3.5rem,6vw,5rem)}
@@ -326,7 +335,7 @@ section[id]{scroll-margin-top:76px}
   .hs.on img{animation:kb 7s linear both}
   .js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .8s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
   .js [data-reveal].in{opacity:1;transform:none}
-  .js .cards [data-reveal] .card-ph img{clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0) * 90ms + .1s),0s}
+  .js .cards [data-reveal] .card-ph img{clip-path:inset(100% 0 0 0);transition:clip-path .9s var(--ease-out),transform .9s var(--ease-out),filter .35s ease;transition-delay:calc(var(--i,0) * 90ms + .1s),0s,0s}
   .js .cards [data-reveal].in .card-ph img{clip-path:inset(0)}
   .js .em-photo[data-reveal]{transform:translateX(40px)}
   .js .em-photo[data-reveal].in{transform:none}
@@ -344,6 +353,8 @@ section[id]{scroll-margin-top:76px}
   .nav ul{gap:1.2rem}
   .mq-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .mq-cards{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card-ph{clip-path:inset(16px 16px var(--ab,48%) 16px round 999px 999px 16px 16px)}
+  .card-b{padding-top:calc(92% + 1.2rem)}
 }
 @media (max-width:1024px){
   .nav-toggle{display:inline-flex;align-items:center}
@@ -378,14 +389,10 @@ section[id]{scroll-margin-top:76px}
   .rail li:has([aria-current="true"]){flex:1}
   .rail li:has([aria-current="true"])::after{flex:1}
   .rail button:not([aria-current="true"]){font-size:0;gap:0}
-  /* Celular: bloques deslizables, centrados, con el siguiente asomando */
-  .cards{display:flex;gap:.9rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 1.6rem;scroll-padding-inline:var(--gutter)}
-  .cards::-webkit-scrollbar{display:none}
-  .cards>li{flex:0 0 84%;scroll-snap-align:center}
-  .card-ph{aspect-ratio:1/.92}
-  .qh-dots{display:flex;justify-content:center;gap:.45rem;margin-top:.2rem}
-  .qh-dots i{width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s var(--ease-out),background-color .3s ease}
-  .qh-dots i.on{width:26px;background:var(--blue)}
+  /* Celular: uno debajo del otro; cada arco se abre al llegar al centro */
+  .cards{grid-template-columns:1fr;gap:1.1rem}
+  .card-ph{clip-path:inset(18px 18px var(--ab,42%) 18px round 999px 999px 18px 18px)}
+  .card-b{padding-top:calc(78% + 1.2rem)}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles li:last-child{grid-column:1/-1}
   .mq-grid{grid-template-columns:1fr}
@@ -462,7 +469,6 @@ section[id]{scroll-margin-top:76px}
     <ul class="cards" role="list">
 %%G_CARDS%%
     </ul>
-    <div class="qh-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </section>
 
   <section class="wrap mk" id="marcas" aria-labelledby="t-marcas">
@@ -620,7 +626,7 @@ section[id]{scroll-margin-top:76px}
   }, {threshold:.15, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
 
-  /* Qué hacemos: luz que sigue al cursor y puntos del deslizador en celular */
+  /* Qué hacemos: luz que sigue al cursor */
   document.querySelectorAll('.card').forEach(function(c){
     var raf = 0;
     c.addEventListener('pointermove', function(e){
@@ -633,20 +639,23 @@ section[id]{scroll-margin-top:76px}
       });
     });
   });
-  var cs = document.querySelector('.cards'), dots = document.querySelectorAll('.qh-dots i');
-  if (cs && dots.length){
-    var tick = 0;
-    cs.addEventListener('scroll', function(){
-      if (tick) return;
-      tick = requestAnimationFrame(function(){
-        var mid = cs.scrollLeft + cs.clientWidth / 2, best = 0, d = 1e9;
-        cs.querySelectorAll(':scope > li').forEach(function(li, k){
-          var x = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid); if (x < d){ d = x; best = k; }
-        });
-        dots.forEach(function(t, k){ t.classList.toggle('on', k === best); });
-        tick = 0;
-      });
-    }, {passive:true});
+  /* El arco termina justo encima del número: se mide para que el texto nunca lo pise */
+  var cards = document.querySelectorAll('.card');
+  function medir(){
+    cards.forEach(function(c){
+      var n = c.querySelector('.card-n');
+      c.style.setProperty('--ab', Math.round(c.getBoundingClientRect().bottom - n.getBoundingClientRect().top + 14) + 'px');
+    });
+  }
+  medir();
+  if ('ResizeObserver' in window){ var ro = new ResizeObserver(medir); cards.forEach(function(c){ ro.observe(c); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+  /* En pantallas táctiles el arco se abre cuando el bloque llega al centro */
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var up = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('is-up', e.isIntersecting); });
+    }, {rootMargin:'-38% 0px -38% 0px'});
+    cards.forEach(function(c){ up.observe(c); });
   }
 
   /* Novedades: filtros */

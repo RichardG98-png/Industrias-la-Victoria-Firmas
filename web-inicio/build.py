@@ -345,22 +345,3 @@ def glowup(variante=None):
 out = glowup()
 (base / "inicio-glowup.html").write_text(out, encoding="utf-8")
 print(f"inicio-glowup.html: {len(out) / 1024:.0f} KB")
-
-
-def variante(letra, clase):
-    """Otra versión de «Qué hacemos»: añade su clase, su CSS y su JS a la página base."""
-    def aplicar(html):
-        extra = (base / "src" / f"glowup-{letra}-quehacemos.css").read_text(encoding="utf-8")
-        js = (base / "src" / f"glowup-{letra}-quehacemos.js").read_text(encoding="utf-8")
-        html = html.replace('<section class="wrap qh"', f'<section class="wrap qh {clase}"', 1)
-        html = html.replace("</style>", extra + "\n</style>", 1)
-        return html.replace("</body>", "<script>\n" + js + "</script>\n</body>", 1)
-    return aplicar
-
-
-# B: placa blanca flotante, inclinación 3D y pila en celular
-# C: foto en ventana de arco que se abre hasta llenar el bloque
-for letra, clase in (("b", "vb"), ("c", "vc")):
-    out = glowup(variante(letra, clase))
-    (base / f"inicio-glowup-{letra}.html").write_text(out, encoding="utf-8")
-    print(f"inicio-glowup-{letra}.html: {len(out) / 1024:.0f} KB")
