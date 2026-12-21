@@ -4,9 +4,7 @@ con todo el contenido de la página actual) a partir de src/opcion3.html.
 - %%BLOQUE%% (mayúsculas) se reemplaza por los fragmentos de abajo.
 - %%ruta/archivo.ext%% se reemplaza por el archivo de assets/ en base64.
 
-Genera dos versiones que solo cambian el color de acento:
-  inicio-opcion3.html       acento azul claro (principal)
-  inicio-opcion3-lima.html  acento lima, como la plantilla
+Acento: azul claro (elegido por el cliente en lugar del lima de la plantilla).
 
 Uso: python3 web-inicio/build_opcion3.py
 """
@@ -153,12 +151,6 @@ ACENTOS = {
   --accent-line:#2F64C8;  /* líneas de acento sobre fondo blanco */
   --tag-bg:#EDF1F9;
   --tag-line:#D5DEEE;""",
-    # segunda versión: acento lima como la plantilla
-    "inicio-opcion3-lima.html": """  --accent:#D4F07A;       /* lima, como la plantilla */
-  --accent-2:#C3E45E;
-  --accent-line:#A9CF3A;
-  --tag-bg:#F3F9DF;
-  --tag-line:#E4F1B8;""",
 }
 
 
