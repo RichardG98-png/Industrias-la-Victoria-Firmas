@@ -176,16 +176,26 @@ section[id]{scroll-margin-top:76px}
 .mk-head .h2{margin:0;font-size:clamp(1.8rem,2.8vw,2.5rem);white-space:nowrap}
 .mk-head p{display:none}
 .mk-sub{text-align:center;color:var(--muted);margin:.6rem auto 0;font-size:.95rem}
-.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(.7rem,1.4vw,1.25rem);margin-top:clamp(1.8rem,3vw,2.5rem)}
-.tile{position:relative;display:grid;place-items:center;height:clamp(96px,9vw,120px);padding:1rem 1.4rem 1.4rem;border-radius:var(--r-md);background:#fff;box-shadow:var(--shadow);overflow:hidden;text-decoration:none;transition:transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
-.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--accent);transform-origin:bottom;transition:transform .3s var(--ease-out)}
-.tile img{max-height:64px;width:auto;max-width:82%;object-fit:contain;transition:transform .35s var(--ease-out)}
+/* Cada marca en un arco (el mismo de «Qué hacemos»). El "up": el color de la marca
+   sube desde la franja y llena el arco. En celular, al pasar por el centro de la pantalla. */
+.tiles{--n:5;--g:clamp(.7rem,1.4vw,1.25rem);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);margin-top:clamp(1.8rem,3vw,2.5rem)}
+.tiles>li{flex:0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n))}
+.tile{position:relative;display:grid;place-items:center;height:clamp(190px,17vw,240px);padding:2.6rem 1.2rem 1.6rem;border-radius:999px 999px 22px 22px;background:#fff;box-shadow:var(--shadow);overflow:hidden;isolation:isolate;text-decoration:none;
+  transition:transform .35s var(--ease-out),box-shadow .35s var(--ease-out)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tint);background:color-mix(in srgb,var(--accent) 16%,#fff);
+  clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease-in-out)}
+.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--accent)}
+.tile img{max-height:64px;width:auto;max-width:78%;object-fit:contain;transition:transform .45s var(--ease-out)}
+.tile.is-up::before{clip-path:inset(0)}
+.tile.is-up img{transform:translateY(-6px) scale(1.06)}
 @media (hover:hover) and (pointer:fine){
-  .tile:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(7,28,69,.08),0 26px 44px -24px rgba(7,28,69,.45)}
-  .tile:hover img{transform:scale(1.06)}
-  .tile:hover::after{transform:scaleY(1.6)}
+  .tile:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(7,28,69,.08),0 30px 50px -26px rgba(7,28,69,.45)}
+  .tile:hover::before{clip-path:inset(0)}
+  .tile:hover img{transform:translateY(-6px) scale(1.06)}
 }
+.tile:focus-visible{outline:3px solid var(--blue-glow);outline-offset:4px}
 .tile:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.tile::before,.tile img{transition:none}}
 
 /* =====================================================================
    MAQUILA
@@ -362,7 +372,7 @@ section[id]{scroll-margin-top:76px}
   .nav.open{display:flex}
   .nav ul{flex-direction:column;gap:0}
   .nav ul a{padding:.8rem 0;font-size:1rem;border-bottom:1px solid var(--line)}
-  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tiles{--n:3}
   .em-grid{grid-template-columns:1fr}
   .em-media{margin-right:calc(-1 * var(--gutter))}
   .nv-grid{grid-template-columns:1fr}
@@ -393,8 +403,8 @@ section[id]{scroll-margin-top:76px}
   .cards{grid-template-columns:1fr;gap:1.1rem}
   .card-ph{clip-path:inset(18px 18px var(--ab,42%) 18px round 999px 999px 18px 18px)}
   .card-b{padding-top:calc(78% + 1.2rem)}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tiles li:last-child{grid-column:1/-1}
+  .tiles{--n:2}
+  .tile{height:180px;padding-top:2.2rem}
   .mq-grid{grid-template-columns:1fr}
   .mq-cards{grid-template-columns:1fr 1fr}
   .cl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
@@ -730,6 +740,7 @@ section[id]{scroll-margin-top:76px}
       es.forEach(function(e){ e.target.classList.toggle('is-up', e.isIntersecting); });
     }, {rootMargin:'-38% 0px -38% 0px'});
     cards.forEach(function(c){ up.observe(c); });
+    document.querySelectorAll('.tile').forEach(function(t){ up.observe(t); });
   }
 
   /* Novedades: filtros */
