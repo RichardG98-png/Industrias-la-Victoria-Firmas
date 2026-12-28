@@ -500,7 +500,8 @@ function titles(t) {
   }
   const u = t - v[6]; if (u >= 0) {
     const k = (at, n = 12) => outCubic((t - at) / (n * CUADRO)); drawLogo(W / 2, 347, 366, outExpo((u - .16) / .6), clamp((u - 1.5) / 1));
-    word(W / 2, 500, 312, k(26.32)); line('Detergente líquido 3000 ml', W / 2, 1482, 48, 300, '#fff', k(26.62), { align: 'center' }); line('Tu estilo, en otro nivel', W / 2, 1568, 80, 800, '#fff', k(26.96, 14), { align: 'center', track: -.025 });
+    word(W / 2, 500, 312, k(26.32));
+    const q = k(26.5, 18); if (q > 0) { ctx.save(); ctx.translate(W / 2, 1492); ctx.scale(1, .165); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 560); g.addColorStop(0, `rgba(2,10,30,${.80 * q})`); g.addColorStop(.5, `rgba(2,10,30,${.62 * q})`); g.addColorStop(1, 'rgba(2,10,30,0)'); ctx.fillStyle = g; ctx.fillRect(-560, -560, 1120, 1120); ctx.restore(); } line('Detergente líquido 3000 ml', W / 2, 1482, 48, 300, '#fff', k(26.62), { align: 'center' }); line('Tu estilo, en otro nivel', W / 2, 1568, 80, 800, '#fff', k(26.96, 14), { align: 'center', track: -.025 });
   }
 }
 
@@ -508,7 +509,7 @@ function titles(t) {
 let T = {}, R0, R1, Rm, Fd, Fe, B = [];
 const TELAS = [ // fase, inclinacion, radio, altura · largo, ancho, velocidad · color
   { b: [0.4, .84, .86, .80], k: [2.5, .22], v: .62, c: [.78, .012, .17] }, { b: [2.6, .84, .98, .78], k: [2.2, .21], v: .62, c: [.95, .36, .012] },
-  { b: [4.6, .86, .92, .80], k: [2.3, .22], v: .62, c: [.012, .42, .40] }, { b: [1.5, -.60, 1.10, .92], k: [2.0, .25], v: -.50, c: [.24, .05, .62] }];
+  { b: [4.6, .86, .92, .80], k: [2.3, .22], v: .62, c: [.012, .42, .40] }, { b: [1.5, .86, 1.10, .84], k: [2.0, .21], v: -.50, c: [.24, .05, .62] }];
 const BC = (() => { const r = rng(31), L = []; for (let i = 0; i < 130; i++) L.push({ x: r() * 9 - 4.5, y: r() * 13 - 5.5, a: r() * 6.28, s: .10 + .11 * r(), h: r(), e: r(), p: r() * 6.28 }); return L; })();
 const FR = (() => { const r = rng(57); return Array.from({ length: 170 }, (_, i) => ({ g: i % 3, a: r() * 6.28, v: .6 + 2.6 * r(), z: 1.2 + 3.2 * r(), s: .035 + .10 * r() ** 2, h: r(), q: r() * 6.28 })); })();
 const IMP = [[-1.1, 1.7], [1.5, .9], [.1, -.7]];
