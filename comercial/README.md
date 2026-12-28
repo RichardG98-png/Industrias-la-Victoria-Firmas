@@ -39,3 +39,5 @@ Sonido y vista previa (`dist/victory-premium-30s-vista-previa-9x16.mp4`, comprim
     V=30s VISTA=1 node render.mjs 9x16
 
 Sin `VISTA=1` se obtiene el final: `dist/victory-premium-30s-9x16.mp4`.
+
+La versión horizontal usa la misma escena recompuesta: `V=30s node render.mjs 16x9` genera `dist/victory-premium-30s-16x9.mp4`.

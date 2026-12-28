@@ -1,4 +1,4 @@
-// Comercial Victory Premium, lanzamiento de 30 s (9:16). Todo se calcula en función de t: render(t) es determinista.
+// Comercial Victory Premium, lanzamiento de 30 s (9:16 y 16:9). Todo se calcula en función de t: render(t) es determinista.
 // Vista previa: servir esta carpeta y abrir escena.html?f=9x16 (o 16x9). Exportar: node render.mjs
 const Q = new URLSearchParams(location.search);
 const VERT = (Q.get('f') || '9x16') === '9x16';
@@ -242,7 +242,7 @@ void main(){
   vec2 p=v-.5;vec2 ab=p*dot(p,p)*uAb;vec3 c=vec3(texture(uSc,v-ab).r,texture(uSc,v).g,texture(uSc,v+ab).b);
   if(uDof>0.)c=mix(c,texture(uBl,v).rgb,smoothstep(.15,.9,texture(uSc,v).a)*uDof);
   c*=mix(1.,uGrad.w,smoothstep(uGrad.x,uGrad.y,mix(v.y,1.-v.x,uGrad.z)));   // zona tranquila para el texto
-  c=mix(c,vec3(.0010,.0045,.019),uNote*.93*(1.-smoothstep(.29,.47,v.y)));
+  c=mix(c,vec3(.0010,.0045,.019),uNote*.93*(uRes.x>uRes.y?1.-smoothstep(.27,.60,v.x):1.-smoothstep(.29,.47,v.y)));
   c+=texture(uB0,v).rgb*.16+texture(uB1,v).rgb*.14+texture(uB2,v).rgb*.14;
   for(int i=0;i<4;i++){vec4 s=uS[i];if(s.w<=0.)continue;vec2 d=(v-s.xy)*uRes/uRes.y/s.z;float r=length(d);
     float st=exp(-abs(d.y)*90.)*exp(-abs(d.x)*7.)+exp(-abs(d.x)*90.)*exp(-abs(d.y)*9.);vec2 e=vec2(d.x+d.y,d.x-d.y)*.707;
@@ -332,17 +332,17 @@ void main(){vec2 as=vec2(uRes.x/uRes.y,1.);vec2 p=v*as,a=uA*as,b=mix(uA,uE,uHead
 
 // transiciones: 1 burbuja, 2 onda, 3 tela, 4 agua, 5 inmersion en el icono. uA = sale, uB = entra
 const pPaso = prog(FS_V, `
-in vec2 v;out vec4 o;uniform sampler2D uA,uB;uniform float uK,uModo;uniform vec3 uCol;uniform vec2 uC;
+in vec2 v;out vec4 o;uniform sampler2D uA,uB;uniform float uK,uModo,uAsp;uniform vec3 uCol;uniform vec2 uC;
 vec3 A(vec2 p){return texture(uA,p).rgb;}vec3 B(vec2 p){return texture(uB,p).rgb;}
-void main(){vec2 as=vec2(.5625,1.);vec2 p=(v-uC)*as;vec3 c;
+void main(){vec2 as=vec2(uAsp,1.);float an=uAsp>1.?1.25:1.;vec2 p=(v-uC)*as;vec3 c;
  if(uModo<1.5){float d=1e3;vec2 n=vec2(0.);for(int i=0;i<7;i++){float f=float(i);vec2 q=i==0?vec2(0.):vec2(cos(f*2.4),sin(f*2.4))*(.20+.05*f);float r=i==0?uK*uK*1.5:max(0.,uK*1.3-.12*f)*(.16+.05*sin(f*5.));float e=length(p-q)-r;if(r>0.&&e<d){d=e;n=normalize(p-q+1e-5);}}
   float rim=exp(-pow(d*38.,2.));float in_=smoothstep(.002,-.002,d);float lens=exp(-max(-d,0.)*16.);c=mix(A(v-n*rim*.02),B(v-n*lens*.07),in_);
   c+=in_*lens*vec3(.05,.13,.28)+rim*vec3(.35,.55,.85)*(.35+.65*pow(max(dot(n,normalize(vec2(-.5,.8))),0.),3.));}
- else if(uModo<2.5){float r=length(p)+.03*sin(atan(p.y,p.x)*7.+uT*3.);float d=r-uK*2.25;float g=exp(-pow(d*7.,2.));vec2 n=normalize(p+1e-5);
+ else if(uModo<2.5){float r=length(p)+.03*sin(atan(p.y,p.x)*7.+uT*3.);float d=r-uK*2.25*an;float g=exp(-pow(d*7.,2.));vec2 n=normalize(p+1e-5);
   c=mix(A(v-n*g*.045),B(v+n*g*.045),smoothstep(.05,-.05,d));c+=uCol*(g*.30+exp(-pow(d*30.,2.))*.35);}
  else if(uModo<3.5){float s=dot(v,normalize(vec2(1.,.42)));float w=.035*sin(v.y*7.+uT*5.)+.02*sin(v.y*15.-uT*4.);float x=s+w,h=mix(-.25,2.75,uK);float a=h-x,L=1.30;
   c=a<0.?A(v)*(1.-.55*exp(a*14.)):B(v)*(1.-.55*exp(-(a-L)*14.)*step(L,a));
-  if(a>0.&&a<L){float f=a*25.+1.1*sin(v.y*3.+uT*3.)+.7*sin(v.y*7.+a*5.);f+=.75*sin(f);float dx=cos(f)*.95+.40*cos(f*2.7+v.y*5.)+.22*cos(f*6.1-v.y*13.);vec3 n=normalize(vec3(-dx,.25*sin(v.y*9.+a*5.),1.15));vec3 l=normalize(vec3(.6,.5,.7));
+  if(a>0.&&a<L){float f=a*(uAsp>1.?34.:25.)+1.1*sin(v.y*3.+uT*3.)+.7*sin(v.y*7.+a*5.);f+=.75*sin(f);float dx=cos(f)*.95+.40*cos(f*2.7+v.y*5.)+.22*cos(f*6.1-v.y*13.);vec3 n=normalize(vec3(-dx,.25*sin(v.y*9.+a*5.),1.15));vec3 l=normalize(vec3(.6,.5,.7));
    float hue=smoothstep(.0,L,a+.08*sin(v.y*5.));vec3 k=mix(uCol,vec3(.80,.05,.30),smoothstep(.2,.55,hue));k=mix(k,vec3(.30,.10,.68),smoothstep(.62,.95,hue));
    vec2 t=v*vec2(1080.,1920.)/5.;float tr=.97+.03*sin(t.x*3.14)*sin(t.y*3.14);c=k*tr*(.16+.95*max(dot(n,l),0.))+vec3(1.,.95,.95)*pow(max(dot(n,normalize(l+vec3(0,0,1))),0.),26.)*.16;c*=mix(.6,1.,smoothstep(0.,.03,min(a,L-a)));}}
  else if(uModo<4.5){float h=mix(-.15,1.25,uK);float w=.045*sin(v.x*6.+uT*7.)+.025*sin(v.x*14.-uT*9.)+.05*(ns(vec2(v.x*9.,uT*3.))-.5)+.10*pow(ns(vec2(v.x*22.,uT*2.)),3.);float d=h+w-v.y;
@@ -419,7 +419,7 @@ const BEN = [
   { n: 5, c: [510, 1497], a: 'Poder enzimático', b: 'Triple acción', col: '#7fd0ff', rgb: [.25, .75, 1.5], nota: '' }];
 const GOLPES = [22.62, 23.16, 24.10];              // "frentes" · "acción" · "manchas"
 const hitTau = u => u <= 0 ? 0 : u < .40 ? .40 * Math.pow(u / .40, .85) : .40 + (u - .40) * .045;
-const cam = (p, dist, fov, sy, o = {}) => ({ pos: [p[0] + (o.dx || 0), p[1] + (o.dy || 0), .15 + dist], tgt: [p[0], p[1], .15], fov, roll: o.roll || 0, shift: [o.sx || 0, 1 - 2 * sy / H] });
+const cam = (p, dist, fov, sy, o = {}) => ({ pos: [p[0] + (o.dx || 0), p[1] + (o.dy || 0), .15 + dist], tgt: [p[0], p[1], .15], fov, roll: o.roll || 0, shift: VERT ? [0, 1 - 2 * sy / H] : [o.sx || 0, o.sy || 0] });
 const mezCam = (a, b, k) => ({ pos: V(a.pos, b.pos, k), tgt: V(a.tgt, b.tgt, k), fov: mix(a.fov, b.fov, k), roll: mix(a.roll, b.roll, k), shift: V(a.shift, b.shift, k) });
 const campana = (t, c, w) => Math.exp(-(((t - c) / w) ** 2));
 
@@ -439,7 +439,7 @@ function script(t, ts = t) {
     S.ic = [0, 1, 2, 3].map(i => { const q = u - .50 - i * .30; return q < 0 ? 0 : 1 * outCubic(q / .22) + .55 * Math.exp(-q * 6); }); S.stars = BEN.map((b, i) => [px(b.c[0] - (i === 3 ? 85 : i === 2 ? 87 : 78), b.c[1], .17), .13, .8 * campana(u, .58 + i * .30, .10)]);
   } else if (n < 6) {
     const B = BEN[n - 2], dv = d[n] - v[n], p = px(...B.c), i = n - 2; S.nota = sm(0, .35, u) * (1 - sm(L - .30, L - .05, u));
-    const macro = cam(p, 2.02 + .05 * Math.sin(u), 19.5, 800, { dx: mix(-.16, .10, clamp(u / dv)), dy: .06 }), full = cam([.02, .92, .15], n === 2 ? 6.15 : 6.35, 26, 705, { dx: mix(-.45, .35, clamp((u - dv) / (L - dv))), dy: .22 });
+    const macro = cam(p, 2.02 + .05 * Math.sin(u), 19.5, 800, { dx: mix(-.16, .10, clamp(u / dv)), dy: .06, sx: .30 }), full = cam([.02, .92, .15], VERT ? (n === 2 ? 6.15 : 6.35) : 4.75, 26, 705, { sx: n === 3 ? .45 : .36, sy: -.02, dx: mix(-.45, .35, clamp((u - dv) / (L - dv))), dy: .22 });
     S.rimL = B.rgb.map(q => q * .16); S.tint = B.rgb.map(q => q * .035); S.spot = [p[0] + .02, p[1], .17, 1]; S.ic = [0, 0, 0, 0]; S.glint = mix(-.35, .8, sm(.3, 1.1, u)); S.sweep = .25;
     if (n <= 3) {
       const m = inOut((u - dv + .15) / .95), w = u - dv; S.cam = mezCam(macro, full, m); S.focus = mix(1.9, 6.0, m); S.ap = mix(.06, .045, m); S.amb = mix(.13, .86, m); S.spec = mix(.6, 1, m); S.glow = mix(.55, 1.0, m); S.yaw = mix(-.05, .05, k); S.turn = mix(-.3, .5, k); S.spot[3] = 1 - m; S.ic[i] = m * .30; S.sweep = mix(.25, .8, m);
@@ -448,15 +448,15 @@ function script(t, ts = t) {
     } else if (us < dv - .12) { S.cam = macro; S.focus = 1.9; S.ap = .06; S.amb = .13; S.spec = .6; S.glow = .55; const z = clamp((u - dv + .62) / .5, 0, 1.15); if (z > 0) S.cam.pos[2] -= .75 * z ** 3; }
     else {
       const w = Math.max(0, u - dv + .12), Lw = L - dv + .12; S.tela = n; const q = outCubic(w / 1.6) * .7 + .3 * w / Lw;
-      if (n === 4) { S.cam = { pos: [mix(-1.4, .9, q), mix(-5.2, -7.0, q), mix(4.4, 7.4, q)], tgt: [0, .2, 0], fov: 31, roll: mix(.12, -.02, q), shift: [0, .22] }; S.ola = w < .55 ? 0 : 1.2 + 10.5 * sm(.55, 2.35, w); }
-      else { S.cam = { pos: [mix(1.2, -.8, q), mix(-9.5, -11, q), mix(12.5, 14.5, q)], tgt: [.2, .4, 0], fov: 31, roll: mix(-.08, .02, q), shift: [0, .22] }; S.golpes = GOLPES.map(g => t - g); }
+      if (n === 4) { S.cam = { pos: [mix(-1.4, .9, q), mix(-5.2, -7.0, q), mix(4.4, 7.4, q)], tgt: [0, .2, 0], fov: 31, roll: mix(.12, -.02, q), shift: VERT ? [0, .22] : [.30, .04] }; S.ola = w < .55 ? 0 : 1.2 + 10.5 * sm(.55, 2.35, w); }
+      else { S.cam = { pos: [mix(1.2, -.8, q), mix(-9.5, -11, q), mix(12.5, 14.5, q)], tgt: [.2, .4, 0], fov: 31, roll: mix(-.08, .02, q), shift: VERT ? [0, .22] : [.30, .04] }; S.golpes = GOLPES.map(g => t - g); }
       S.focus = Math.hypot(...sub(S.cam.tgt, S.cam.pos)) - .4; S.glow = .6;
     }
   } else {
     const e = outExpo(u / 1.5), dr = k, sh = Math.exp(-u * 7) * .014;
-    S.cam = { pos: [mix(.7, -.14, e) + mix(.10, -.12, dr) + sh * Math.sin(u * 71), mix(.45, .80, e) + sh * Math.cos(u * 63), mix(5.2, 8.6, e) - dr * .35], tgt: [0, .90, 0], fov: 26, roll: mix(-.05, 0, e), shift: [0, mix(.10, -.012, e)] };
+    S.cam = { pos: [mix(.7, -.14, e) + mix(.10, -.12, dr) + sh * Math.sin(u * 71), mix(.45, .80, e) + sh * Math.cos(u * 63), mix(5.2, VERT ? 8.6 : 6.15, e) - dr * .35], tgt: [0, .90, 0], fov: 26, roll: mix(-.05, 0, e), shift: VERT ? [0, mix(.10, -.012, e)] : [mix(.2, .42, e), mix(.06, -.04, e)] };
     S.yaw = mix(.18, -.03, e) - .05 * dr; S.turn = mix(1.1, -.15, outCubic(u / 2.4)) - .1 * dr; S.spec = 1.1; S.amb = mix(.7, 1.12, sm(0, .5, u)); S.glow = mix(.7, 1.35, sm(0, .7, u)); S.tint = [.03, .012, .05];
-    S.tau = hitTau(u); S.hit = Math.min(u, .3) + Math.max(0, u - .3) * .42; S.flash = .45 * Math.exp(-u * 20); S.glint = mix(-.7, 1.6, sm(1.35, 2.5, u)); S.ap = .05; S.focus = 8.1;
+    S.tau = hitTau(u); S.hit = Math.min(u, .3) + Math.max(0, u - .3) * .42; S.flash = .45 * Math.exp(-u * 20); S.glint = mix(-.7, 1.6, sm(1.35, 2.5, u)); S.ap = .05; S.focus = VERT ? 8.1 : 5.7;
     S.stars = [[px(590, 200), .26, .9 * campana(u, 1.15, .22)], [px(566, 984), .16, .8 * campana(u, 2.05, .2)]];
   }
   return S;
@@ -490,18 +490,18 @@ function nota(txt, x, y, max, size, alpha) {
   L.forEach((l, i) => ctx.fillText(l, x, y + i * size * 1.3)); ctx.restore();
 }
 function titles(t) {
-  const { v } = VOZ;
+  const { v } = VOZ, G = VERT ? { x: X, a: [1338, 48], b: [1424, 80], l: 1452, n: 1512, w: W - 2 * X } : { x: 120, a: [474, 54], b: [572, 92], l: 606, n: 672, w: 570 };
   for (const B of BEN) {
     const u = t - v[B.n], L = v[B.n + 1] - v[B.n]; if (u < 0 || u >= L) continue;
     const k = q => outCubic((u - q * CUADRO) / (12 * CUADRO)), al = 1 - sm(L - 9 * CUADRO, L - CUADRO, u);           // entra en 12 cuadros, sale en 8
-    line(B.a, X, 1338, 48, 300, '#fff', k(1), { alpha: al }); line(B.b, X - 3, 1424, 80, 800, '#fff', k(4), { track: -.02, alpha: al });
-    ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = B.col; ctx.fillRect(X, 1452, 190 * inOut((u - 8 * CUADRO) / (16 * CUADRO)), 6); ctx.restore();
-    nota(B.nota, X, 1512, W - 2 * X, 30, Math.min(al, sm(.4, .75, u)));
+    line(B.a, G.x, ...G.a, 300, '#fff', k(1), { alpha: al }); line(B.b, G.x - 3, ...G.b, 800, '#fff', k(4), { track: -.02, alpha: al });
+    ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = B.col; ctx.fillRect(G.x, G.l, 190 * inOut((u - 8 * CUADRO) / (16 * CUADRO)), 6); ctx.restore();
+    nota(B.nota, G.x, G.n, G.w, 30, Math.min(al, sm(.4, .75, u)));
   }
   const u = t - v[6]; if (u >= 0) {
-    const k = (at, n = 12) => outCubic((t - at) / (n * CUADRO)); drawLogo(W / 2, 347, 366, outExpo((u - .16) / .6), clamp((u - 1.5) / 1));
-    word(W / 2, 500, 312, k(26.32));
-    const q = k(26.5, 18); if (q > 0) { ctx.save(); ctx.translate(W / 2, 1492); ctx.scale(1, .165); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 560); g.addColorStop(0, `rgba(2,10,30,${.80 * q})`); g.addColorStop(.5, `rgba(2,10,30,${.62 * q})`); g.addColorStop(1, 'rgba(2,10,30,0)'); ctx.fillStyle = g; ctx.fillRect(-560, -560, 1120, 1120); ctx.restore(); } line('Detergente líquido 3000 ml', W / 2, 1482, 48, 300, '#fff', k(26.62), { align: 'center' }); line('Tu estilo, en otro nivel', W / 2, 1568, 80, 800, '#fff', k(26.96, 14), { align: 'center', track: -.025 });
+    const k = (at, n = 12) => outCubic((t - at) / (n * CUADRO)), hx = VERT ? W / 2 : 560, E = VERT ? [347, 366, 500, 312, 1492, 1482, 48, 1568, 80] : [335, 500, 545, 426, 725, 716, 54, 806, 78]; drawLogo(hx, E[0], E[1], outExpo((u - .16) / .6), clamp((u - 1.5) / 1));
+    word(hx, E[2], E[3], k(26.32));
+    const q = k(26.5, 18); if (q > 0) { ctx.save(); ctx.translate(hx, E[4]); ctx.scale(1, .165); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 560); g.addColorStop(0, `rgba(2,10,30,${.80 * q})`); g.addColorStop(.5, `rgba(2,10,30,${.62 * q})`); g.addColorStop(1, 'rgba(2,10,30,0)'); ctx.fillStyle = g; ctx.fillRect(-560, -560, 1120, 1120); ctx.restore(); } line('Detergente líquido 3000 ml', hx, E[5], E[6], 300, '#fff', k(26.62), { align: 'center' }); line('Tu estilo, en otro nivel', hx, E[7], E[8], 800, '#fff', k(26.96, 14), { align: 'center', track: -.025 });
   }
 }
 
@@ -536,10 +536,10 @@ function pinta(t, ts) {
     const bottle = mir => { gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
       pBottle({ ...base, uM: M, uMir: mir, uCol: T.col, uNrm: T.nrm, uMsk: T.msk, uLab: T.lab, uLabM: T.labm, uRimL: S.rimL, uRimR: S.rimR, uAmb: S.amb, uSpec: S.spec, uGlint: S.glint, uSweep: S.sweep, uSpot: S.spot, uIc: S.ic });
       gl.bindVertexArray(bottleVAO); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); };
-    const telas = mir => { if (S.telas <= 0) return; gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(bottleVAO); for (const q of TELAS) { const ph = q.b[0] + t * q.v * 1.5; pCloth({ ...base, uMir: mir, uB: [ph, q.b[1], mix(2.6, q.b[2], S.telas), q.b[3]], uK: [q.k[0], q.k[1], 0], uArc: 0, uCol: q.c, uSat: S.sat }); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); } gl.disable(gl.DEPTH_TEST); };
+    const telas = mir => { if (S.telas <= 0) return; gl.enable(gl.DEPTH_TEST); gl.bindVertexArray(bottleVAO); for (const q of TELAS) { const ph = q.b[0] + t * q.v * 1.5; pCloth({ ...base, uMir: mir, uB: [ph, q.b[1], mix(2.6, q.b[2] * (VERT ? 1 : .88), S.telas), q.b[3]], uK: [q.k[0], q.k[1], 0], uArc: 0, uCol: q.c, uSat: S.sat }); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); } gl.disable(gl.DEPTH_TEST); };
     buildSplash(S.tau);
     for (let i = 0; i < 90; i++) { const p = DR[i], capa = i % 3, d = dist * [mix(.32, .55, p.b), mix(.70, .92, p.b), mix(1.15, 1.7, p.b)][capa]; let nx = p.x * 2.4 - 1.2; const ny = wrap(p.y + t * (.035 + .05 * p.v) - S.cam.tgt[1] / (d * C.T * 2.4)) * 2.4 - 1.2; nx += .04 * Math.sin(t * .8 + p.p);
-      if (capa < 2 && Math.abs(nx) < .6) nx = Math.sign(nx || 1) * (.6 + Math.abs(nx) * .7); if (capa === 0 && ny < -.25 && S.n > 1) continue; if (S.telas && capa < 2) continue; add(at(nx, ny, d), p.s * [.62, .75, 1.2][capa] * dist / 2.4 * (hero ? .7 : 1), sm(.2, .9, t) * .9); }
+      const ex = nx - C.shift[0], lib = VERT ? .6 : .34; if (capa < 2 && Math.abs(ex) < lib) nx = C.shift[0] + Math.sign(ex || 1) * (lib + Math.abs(ex) * .7); if (capa === 0 && S.n > 1 && (VERT ? ny < -.25 : nx < .1)) continue; if (S.telas && capa < 2) continue; add(at(nx, ny, d), p.s * [.62, .75, 1.2][capa] * dist / 2.4 * (hero ? .7 : 1), sm(.2, .9, t) * .9); }
     if (hero) for (const b of BU) { const tau = S.tau, c = Math.cos(b.a), s = Math.sin(b.a) * (b.e < .3 ? 1 : -1), q = b.v * 1.25, y = (1.1 + 2.7 * b.e) * tau * 1.25 - 2.3 * tau * tau, x = c * (.45 + q * tau * 1.1), z = -Math.abs(s) * (.3 + q * tau) + (Math.abs(x) > .75 ? .6 * b.z : 0); if (y > 0) add([x, y, z], b.s * 1.25); }
     for (const m of MI) { if (m[0] * 7 % 1 > .42) continue; const z = dist * mix(.7, 1.7, m[2]), ny = wrap(m[1] + t * .02 * (1 + m[3]) - S.cam.tgt[1] / (z * C.T * 2.4)) * 2.4 - 1.2; mist.add(...at(m[0] * 2.4 - 1.2, ny, z), (.0016 + .004 * m[3] ** 3) * z / 1.6, 0, 0, 0, .42 * S.glow * (.35 + .65 * Math.sin(t * (1 + 2 * m[4]) + m[4] * 50) ** 2)); }
     if (S.lum > 0) MI.forEach((m, i) => { const a = m[0] * 6.28 + t * (.35 + .5 * m[4]), r = .55 + .75 * m[1], y = .05 + 1.95 * wrap(m[2] + t * .07 * (1 + m[3])), born = clamp(S.lum * 3 - y * 1.0); mist.add(Math.cos(a) * r, y, Math.sin(a) * r * .8, .006 + .020 * m[3] ** 3, 0, 0, 0, born * 1.9 * (.4 + .6 * Math.sin(t * 2.2 + i) ** 2)); });
@@ -550,7 +550,7 @@ function pinta(t, ts) {
     const water = layer => { if (S.tau <= 0) return; bind(Fd, [0, 0, 0, 0]); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); pField({ ...base, uLayer: [layer, 0] }); splash.draw(); gl.disable(gl.BLEND);
       bind(Fe); pBlur({ uT: t, uSc: Fd, uPx: [.45 / Fd.w, 0] }); full(); bind(Fd); pBlur({ uT: t, uSc: Fe, uPx: [0, .45 / Fd.h] }); full(); bind(Z); pWater({ ...base, uSc: A, uFd: Fd, uLum: 1 }); full(); swap(); };
     fog(-.55, 1.0); water(0); gl.bindFramebuffer(gl.FRAMEBUFFER, A.f); gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT); bottle(1); telas(1);
-    if (S.arco > 0) { gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(bottleVAO); for (const [f, r, y, inc] of [[0, 1.22, 1.0, .50], [2.4, 1.30, .72, -.42]]) { pCloth({ ...base, uMir: 1, uB: [f + t * 2.3, inc, r, y], uK: [4.2, .20, 0], uArc: 1, uCol: BEN[1].rgb, uGo: S.arco }); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); } gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.DEPTH_TEST); }
+    if (S.arco > 0) { gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.bindVertexArray(bottleVAO); for (const [f, r, y, inc] of (VERT ? [[0, 1.22, 1.0, .50], [2.4, 1.30, .72, -.42]] : [[0, 1.04, 1.0, .50], [2.4, 1.10, .72, -.42]])) { pCloth({ ...base, uMir: 1, uB: [f + t * 2.3, inc, r, y], uK: [4.2, .20, 0], uArc: 1, uCol: BEN[1].rgb, uGo: S.arco }); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); } gl.disable(gl.BLEND); gl.depthMask(true); gl.disable(gl.DEPTH_TEST); }
     water(1); fog(.50, .62);
     copy(); bind(A); gl.enable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.blendFunc(gl.ONE, gl.ONE); pMist(base); mist.draw(); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); pDrop({ ...base, uSc: Z, uFocus: S.focus, uAp: S.ap }); drops.draw(); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
   }
@@ -561,12 +561,12 @@ function pinta(t, ts) {
 }
 // c: corte, modo, inicio y fin respecto del corte, centro (0..1, y hacia arriba), color
 const PASOS = [
-  { c: VOZ.v[2], m: 1, a: -.12, b: .34, p: [.29, .50], k: [1, 1, 1] },
+  { c: VOZ.v[2], m: 1, a: -.12, b: .34, p: [.29, .50], h: [.64, .5], k: [1, 1, 1] },
   { c: VOZ.v[3], m: 2, a: -.14, b: .30, p: [-.15, .1], k: [1, .25, .62] },
   { c: VOZ.v[4], m: 3, a: -.22, b: .42, p: [0, 0], k: [.95, .50, .06] },
-  { c: VOZ.d[4] - .12, m: 5, a: -.14, b: .20, p: [.33, .58], k: [.2, .88, .77] },
+  { c: VOZ.d[4] - .12, m: 5, a: -.14, b: .20, p: [.33, .58], h: [.65, .5], k: [.2, .88, .77] },
   { c: VOZ.v[5], m: 2, a: -.14, b: .30, p: [-.15, .1], k: [.2, .88, .77] },
-  { c: VOZ.d[5] - .12, m: 5, a: -.14, b: .18, p: [.33, .58], k: [.5, .82, 1] },
+  { c: VOZ.d[5] - .12, m: 5, a: -.14, b: .18, p: [.33, .58], h: [.65, .5], k: [.5, .82, 1] },
   { c: VOZ.v[6], m: 4, a: -.20, b: .26, p: [0, 0], k: [1, 1, 1] }];
 const tomas = []; function toma(i) {
   if (!tomas[i]) { tomas[i] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tomas[i]); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }
@@ -574,7 +574,7 @@ const tomas = []; function toma(i) {
 }
 function render(t, alfa = 1) {
   t = clamp(t, 0, DUR - 1e-4); const P = PASOS.find(q => t > q.c + q.a && t < q.c + q.b);
-  if (P) { const k = (t - P.c - P.a) / (P.b - P.a); pinta(t, P.c - 1e-3); const A = toma(0); pinta(t, P.c + 1e-3); const B = toma(1); bind(null); pPaso({ uT: t, uA: A, uB: B, uK: k * k * (3 - 2 * k), uModo: P.m, uCol: P.k, uC: P.p }); full(); }
+  if (P) { const k = (t - P.c - P.a) / (P.b - P.a); pinta(t, P.c - 1e-3); const A = toma(0); pinta(t, P.c + 1e-3); const B = toma(1); bind(null); pPaso({ uT: t, uA: A, uB: B, uK: k * k * (3 - 2 * k), uModo: P.m, uCol: P.k, uC: VERT ? P.p : P.h || P.p, uAsp: W / H }); full(); }
   else pinta(t, t);
   ctx.globalAlpha = alfa; ctx.drawImage(glc, 0, 0); ctx.globalAlpha = 1;
 }
