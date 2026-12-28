@@ -1,0 +1,19 @@
+# Comercial Victory Premium · 10 s
+
+Hecho solo con código (WebGL2 + Canvas + audio sintetizado) a partir de `assets/referencia.jpg`.
+
+| Archivo | Uso |
+|---|---|
+| `dist/victory-premium-16x9.mp4` | TV / YouTube, 1920×1080, 30 fps |
+| `dist/victory-premium-9x16.mp4` | Reels / TikTok / Stories, 1080×1920, 30 fps |
+
+```bash
+pip install numpy scipy opencv-python-headless
+python3 preparar.py        # recorte, volumen, normales y logo
+python3 audio.py           # banda sonora
+node render.mjs 9x16       # requiere playwright y ffmpeg
+node render.mjs 16x9
+```
+
+El guion (cámara, luces, tiempos) está en `script(t)` y los textos en `BEN` y `titles(t)`, dentro de `escena.js`.
+Tipografía: Montserrat (SIL OFL, `assets/montserrat-OFL.txt`).
