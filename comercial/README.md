@@ -26,7 +26,7 @@ Tipografía: Montserrat (SIL OFL, `assets/montserrat-OFL.txt`).
 
 La versión de lanzamiento toma sus tiempos de `VOZ` (en `escena.js` y `audio_lanzamiento.py`), medidos sobre `assets/locucion.mp3`.
 
-## Lanzamiento de 30 s (en revisión)
+## Lanzamiento de 30 s
 
 `escena30.js` (se abre con `escena.html?v=30s`) usa `assets/locucion-30s.mp3`. El storyboard se genera así:
 
@@ -38,4 +38,4 @@ Sonido y vista previa (`dist/victory-premium-30s-vista-previa-9x16.mp4`, comprim
     python3 audio_30s.py
     V=30s VISTA=1 node render.mjs 9x16
 
-Sin `VISTA=1` se obtiene el final.
+Sin `VISTA=1` se obtiene el final: `dist/victory-premium-30s-9x16.mp4`.
