@@ -1,1 +1,2 @@
-dist/audio.wav
+dist/*.wav
+__pycache__/

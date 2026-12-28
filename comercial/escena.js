@@ -330,6 +330,10 @@ function script(t) {
     S.rimR = [.25, .75, 1.7].map(v => v * sm(0, .4, t)); S.rimL = [1.5, .22, .75].map(v => v * .8 * sm(.35, .9, t));
     S.glow = mix(.05, .5, sm(.2, 1.4, t)); S.glint = mix(-.4, 1.35, sm(.55, 1.45, t)); S.dark = sm(0, .22, t); S.ap = .035; S.focus = 2.2;
     S.stars = [[px(585, 195), .30, .9 * Math.sin(Math.PI * clamp((t - .95) / .5)) ** 2]];
+    if (LANZ) {
+      const q = inOut(k * .55 + .0) * .5 + k * .5; const yy = mix(1.74, 1.40, q), zz = mix(1.55, 2.75, outCubic(k));
+      S.cam = { pos: [mix(.50, -.22, q), yy + mix(.02, .10, q), zz], tgt: [-.03, yy - .02, .08], fov: 25, roll: mix(.12, -.015, e) }; S.focus = zz - .2;
+    }
   } else if (t < 3) {                              // logo: empuje de camara con destello
     const u = t - 1.5, k = u / 1.5, e = outExpo(k * 1.1) * .8 + k * .2;
     const c = px(465, 1010);
@@ -356,6 +360,31 @@ function script(t) {
     S.tau = hitTau(u); S.hit = Math.min(u, .3) + Math.max(0, u - .3) * .42; S.flash = .5 * Math.exp(-u * 20); S.glint = mix(-.7, 1.6, sm(1.35, 2.35, u)); S.ap = .05; S.focus = T.z - .2;
     S.stars = [[px(590, 200), .30, .8 * Math.sin(Math.PI * clamp((u - .95) / .7)) ** 2], [px(566, 984), .20, .8 * Math.sin(Math.PI * clamp((u - 1.75) / .6)) ** 2]];
     
+  }
+  return S;
+}
+
+// En la version con locucion no hay cortes: cada cambio de escena es un barrido de camara de medio segundo.
+const CORTES = [1, 2, 6], ANTES = .20, DESP = .34;
+function mezcla(a, b, k) {
+  if (Array.isArray(a) && Array.isArray(b) && typeof a[0] === 'number') return a.map((v, i) => mix(v, b[i], k));
+  return typeof a === 'number' && typeof b === 'number' ? mix(a, b, k) : k < .5 ? a : b;
+}
+function guion(real) {
+  if (!LANZ) return script(real);
+  const S = script(aBase(real)); S.nota = sm(5.0, 5.25, real) * (1 - sm(8.75, 8.95, real));
+  for (const c of CORTES) {
+    const x = VOZ[c]; if (real < x - ANTES || real > x + DESP) continue;
+    const A = real < x ? S : script(BASE[c] - 1e-3), B = real < x ? script(BASE[c] + 1e-3) : S, k = inOut((real - x + ANTES) / (ANTES + DESP)), M = { ...S };
+    for (const q of ['yaw', 'amb', 'turn', 'spec', 'rimL', 'rimR', 'glow', 'tint', 'focus', 'ap']) M[q] = mezcla(A[q], B[q], k);
+    M.cam = {}; const sa = A.cam.shift || [0, 0], sb = B.cam.shift || [0, 0];
+    for (const q of ['pos', 'tgt', 'fov', 'roll']) M.cam[q] = mezcla(A.cam[q], B.cam[q], k);
+    M.cam.shift = mezcla(sa, sb, k); M.cam.pos[2] += (c === 6 ? 0 : -.22) * Math.sin(Math.PI * k);
+    const ga = A.grad[3], gb = B.grad[3], g = ga < gb ? A.grad : B.grad; M.grad = [g[0], g[1], g[2], mix(ga, gb, k)];
+    const sp = A.spot[3] ? A.spot : B.spot; M.spot = [sp[0], sp[1], sp[2], mix(A.spot[3], B.spot[3], k)];
+    M.stars = [...S.stars, [sp[3] || c === 1 ? [M.cam.tgt[0], M.cam.tgt[1] + .06, .17] : [0, 1, .17], .55, .55 * Math.exp(-(((real - x) / .10) ** 2))]];
+    M.flash = (c === 6 ? .42 : .22) * Math.exp(-(((real - x - .02) / (real < x ? .05 : .11)) ** 2));
+    return M;
   }
   return S;
 }
@@ -428,8 +457,8 @@ function nota(txt, x, yb, max, size, alpha) {
 
 // ---------- fotograma ----------
 let T = {}, R0, R1, Rm, Fd, Fe, B = [];
-function render(t) {
-  t = clamp(t, 0, DUR - 1e-4); const real = t; if (LANZ) t = aBase(t); const S = script(t), C = camera(S.cam), base = { uT: t, uVP: C.vp, uCam: C.pos, uF: C.f, uR: C.r, uU: C.u, uTurn: S.turn, uRes: [W, H] };
+function render(t, alfa = 1, rot = true) {
+  t = clamp(t, 0, DUR - 1e-4); const real = t, S = guion(real); if (LANZ) t = aBase(t); const C = camera(S.cam), base = { uT: t, uVP: C.vp, uCam: C.pos, uF: C.f, uR: C.r, uU: C.u, uTurn: S.turn, uRes: [W, H] };
   const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), M = new Float32Array([cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]);
   const bottle = mir => {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -444,7 +473,7 @@ function render(t) {
   const ND = hero ? 70 : 60;
   for (let i = 0; i < ND; i++) {
     const p = DR[i]; const front = p.z > .62; const d = front ? dist * mix(.35, .78, p.b) : dist * mix(1.12, 1.6, p.b);
-    let nx = p.x * 2.4 - 1.2, ny = wrap(p.y + t * (.03 + .05 * p.v)) * 2.4 - 1.2; nx += .04 * Math.sin(t * .8 + p.p);
+    let nx = p.x * 2.4 - 1.2, ny = wrap(p.y + t * (.03 + .05 * p.v) - (LANZ ? S.cam.tgt[1] / (d * C.T * 2.4) : 0)) * 2.4 - 1.2; nx += .04 * Math.sin(t * .8 + p.p);
     if (front && Math.abs(nx) < .55) nx = Math.sign(nx || 1) * (.55 + Math.abs(nx) * .8);        // nunca tapan la etiqueta
     if (front && t >= 3 && !VERT && nx < .2) continue;
     if (front && t >= 3 && VERT && ny > .1 && !hero) continue;
@@ -455,7 +484,7 @@ function render(t) {
     if (Math.abs(nx) < (VERT ? .80 : .42) && Math.abs(ny) < (VERT ? .3 : .62)) continue; add(at(nx, ny, dist * mix(.55, .97, b.z)), b.s * .8, sm(0, .06, S.burst) * (1 - sm(1.3, 1.5, S.burst) * .3));
   }
   if (hero) { const tau = S.tau; for (const b of BU) { const c = Math.cos(b.a), s = Math.sin(b.a) * (b.e < .3 ? 1 : -1); const v = b.v * 1.25, y = (1.1 + 2.7 * b.e) * tau * 1.25 - 2.3 * tau * tau, x = c * (.45 + v * tau * 1.1), z = -Math.abs(s) * (.3 + v * tau) + (Math.abs(x) > .75 ? .6 * b.z : 0); if (y > 0) add([x, y, z], b.s * 1.25); } }
-  for (const m of MI) { if (m[0] * 7 % 1 > .42) continue; const z = dist * mix(.7, 1.7, m[2]); const nx = m[0] * 2.4 - 1.2, ny = wrap(m[1] + t * .02 * (1 + m[3])) * 2.4 - 1.2; const p = at(nx, ny, z); mist.add(...p, (.0016 + .004 * m[3] ** 3) * z / 1.6, 0, 0, 0, 0.42 * S.glow * (.35 + .65 * Math.sin(t * (1 + 2 * m[4]) + m[4] * 50) ** 2)); }
+  for (const m of MI) { if (m[0] * 7 % 1 > .42) continue; const z = dist * mix(.7, 1.7, m[2]); const nx = m[0] * 2.4 - 1.2, ny = wrap(m[1] + t * .02 * (1 + m[3]) - (LANZ ? S.cam.tgt[1] / (z * C.T * 2.4) : 0)) * 2.4 - 1.2; const p = at(nx, ny, z); mist.add(...p, (.0016 + .004 * m[3] ** 3) * z / 1.6, 0, 0, 0, 0.42 * S.glow * (.35 + .65 * Math.sin(t * (1 + 2 * m[4]) + m[4] * 50) ** 2)); }
   drops.upload(); mist.upload();
 
   bind(Rm, [0, 0, 0, 0]); if (C.pos[1] < 1.2 || hero) bottle(-1);
@@ -475,8 +504,14 @@ function render(t) {
   // bloom
   let src = A; B.forEach((b, i) => { bind(b[0]); pDown({ uT: t, uSc: src, uPx: [.5 / b[0].w, .5 / b[0].h], uTh: i ? 0 : .75 }); full(); bind(b[1]); pBlur({ uT: t, uSc: b[0], uPx: [1 / b[0].w, 0] }); full(); bind(b[0]); pBlur({ uT: t, uSc: b[1], uPx: [0, 1 / b[0].h] }); full(); src = b[0]; });
   const st = new Float32Array(16); S.stars.forEach(([p, s, k], i) => { const w = [p[0] * cy + p[2] * sy, p[1], -p[0] * sy + p[2] * cy], q = project(C, w); st.set([q[0] * .5 + .5, q[1] * .5 + .5, s, k], i * 4); });
-  bind(null); pPost({ uT: t, uSc: A, uB0: B[0][0], uB1: B[1][0], uB2: B[2][0], uRes: [W, H], uExp: S.exp, uFlash: S.flash, uDark: S.dark, uAb: .004, 'uS[0]': st, uGrad: S.grad, uNote: VERT && t >= 3 && t < 6 ? 1 : 0 }); full();
-  ctx.globalAlpha = 1; ctx.drawImage(glc, 0, 0); titles(t, real);
+  bind(null); pPost({ uT: t, uSc: A, uB0: B[0][0], uB1: B[1][0], uB2: B[2][0], uRes: [W, H], uExp: S.exp, uFlash: S.flash, uDark: S.dark, uAb: .004, 'uS[0]': st, uGrad: S.grad, uNote: VERT ? (LANZ ? S.nota : t >= 3 && t < 6 ? 1 : 0) : 0 }); full();
+  ctx.globalAlpha = alfa; ctx.drawImage(glc, 0, 0); ctx.globalAlpha = 1; if (rot) titles(t, real);
+}
+// obturador de 180 grados: promedia varios instantes cuando la camara va rapida
+const RAPIDO = [[2.70, 3.30], [4.82, 5.40], [6.36, 7.0], [7.63, 8.25], [8.87, 9.5], [10.22, 10.95]];
+function cuadro(t) {
+  if (!LANZ || !RAPIDO.some(([a, b]) => t > a && t < b)) return render(t);
+  const n = CORTES.some(c => Math.abs(t - VOZ[c] - .06) < .2) ? 18 : 7; for (let i = 0; i < n; i++) render(t + ((i + .5) / n - .5) / 60, 1 / (i + 1), i === n - 1);
 }
 
 (async () => {
@@ -484,7 +519,7 @@ function render(t) {
   logo = l; premium = pr; T = { lab: texture(e, true), labm: texture(em), col: texture(c, true), nrm: texture(n), msk: texture(m) };
   R0 = fbo(W, H, true); R1 = fbo(W, H, R0.tex.depth); Rm = fbo(W >> 1, H >> 1, true); Fd = fbo(W >> 1, H >> 1); Fe = fbo(W >> 1, H >> 1); B = [4, 8, 16].map(k => [fbo(W / k | 0, H / k | 0), fbo(W / k | 0, H / k | 0)]);
   await Promise.all([300, 500, 800].map(w => document.fonts.load(`${w} 40px M`, 'áQ®')));
-  window.frame = async (t, type = 'image/jpeg', q = .97) => { render(t); const b = await new Promise(r => out.toBlob(r, type, q)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+  window.frame = async (t, type = 'image/jpeg', q = .97) => { cuadro(t); const b = await new Promise(r => out.toBlob(r, type, q)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
   window.ready = true;
   if (!Q.has('export')) { const t0 = performance.now(); const loop = () => { render((performance.now() - t0) / 1000 % DUR); requestAnimationFrame(loop); }; loop(); }
 })().catch(e => { window.err = String(e.stack || e); throw e; });
