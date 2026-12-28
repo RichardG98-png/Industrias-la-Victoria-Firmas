@@ -144,13 +144,19 @@ const pBottle = prog(`
 in vec2 aP;uniform sampler2D uNrm;uniform mat4 uVP,uM;uniform float uMir;out vec2 uv;out vec3 wp;
 void main(){uv=aP;float z=textureLod(uNrm,aP,2.).b*.17;vec3 p=vec3((aP.x*1194.-590.)/1000.,(1885.-aP.y*2000.)/1000.,z);
  vec4 w=uM*vec4(p,1.);wp=w.xyz;w.y*=uMir;gl_Position=uVP*w;}`, `
-in vec2 uv;in vec3 wp;out vec4 o;uniform sampler2D uCol,uNrm,uMsk;uniform mat4 uM;uniform vec3 uCam,uRimL,uRimR;uniform float uAmb,uTurn,uSpec,uGlint,uSweep;uniform vec4 uSpot;
+in vec2 uv;in vec3 wp;out vec4 o;uniform sampler2D uCol,uNrm,uMsk,uLab,uLabM;uniform mat4 uM;uniform vec3 uCam,uRimL,uRimR;uniform float uAmb,uTurn,uSpec,uGlint,uSweep;uniform vec4 uSpot;
 void main(){
   vec4 k=texture(uMsk,uv);float a=k.r;if(a<.02)discard;
-  vec3 base=texture(uCol,uv).rgb;vec3 nm=texture(uNrm,uv).rgb;vec2 xy=(nm.rg*255.-128.)/127.;
+  vec3 base=texture(uCol,uv).rgb;
+  // etiqueta del arte original, a 4x la resolucion de la foto
+  vec2 lu=(uv*vec2(1194.,2000.)-vec2(200.,600.))/vec2(544.,1072.);if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)base=mix(base,texture(uLab,lu,-.4).rgb,texture(uLabM,lu).r);vec3 nm=texture(uNrm,uv).rgb;vec2 xy=(nm.rg*255.-128.)/127.;
   float lab=k.g,cap=k.b;
   vec3 N=vec3(xy,sqrt(max(1.-dot(xy,xy),.02)));
   vec3 Nl=normalize(mix(N,vec3(xy*.45,1.),lab));
+  // micrograno de polietileno soplado; se desvanece de lejos para no centellear
+  vec2 gp=uv*vec2(1194.,2000.)*.85;float fade=(1.-smoothstep(.45,1.3,length(fwidth(gp))))*(1.-lab)*(1.-cap);
+  float g0=ns(gp);vec2 gr=vec2(ns(gp+vec2(.5,0.))-g0,ns(gp+vec2(0.,.5))-g0);Nl=normalize(Nl+vec3(gr*.085*fade,0.));
+  float bodyM=(1.-lab)*(1.-cap);
   Nl=normalize(mat3(uM)*Nl);N=normalize(mat3(uM)*N);
   vec3 Vv=normalize(uCam-wp);vec3 R=reflect(-Vv,Nl);
   float fr=pow(1.-clamp(dot(N,Vv),0.,1.),3.);
@@ -160,6 +166,12 @@ void main(){
   vec3 c=base*lit*mix(1.,1.06,lab);
   vec3 env=studio(R,uTurn);
   float gloss=mix(mix(.10,.012,lab),.42,cap);
+  // dos capas: piel satinada (brillo ancho) y barniz fino en angulo rasante
+  vec3 Hs=normalize(normalize(vec3(sin(1.05-uTurn),.25,cos(1.05-uTurn)))+Vv);
+  float sheen=pow(max(dot(Nl,Hs),0.),14.);
+  c+=bodyM*uSpec*(vec3(.30,.55,.95)*sheen*.075);
+  // translucidez: la pared delgada deja pasar algo de luz hacia el contorno
+  c+=bodyM*base*vec3(.5,.9,1.25)*pow(1.-clamp(dot(N,Vv),0.,1.),2.)*.55*lit;
   vec3 tint=mix(vec3(1),vec3(1.,.70,.33),cap);
   c+=env*tint*(gloss+fr*.22*(1.-lab))*uSpec;
   c+=(uRimL*smoothstep(.45,1.,-N.x)*.6+uRimR*smoothstep(.3,1.,N.x))*fr*.9*(1.-lab)*mix(vec3(1),vec3(1.2,.85,.5),cap);
@@ -222,11 +234,12 @@ void main(){vec3 c=vec3(0);for(int i=0;i<4;i++){vec2 d=vec2(i&1,i>>1)*2.-1.;vec3
 const pBlur = prog(FS_V, `in vec2 v;out vec4 o;uniform sampler2D uSc;uniform vec2 uPx;
 void main(){vec3 c=vec3(0);float w=0.;for(int i=-7;i<=7;i++){float g=exp(-float(i*i)/18.);c+=texture(uSc,v+uPx*float(i)).rgb*g;w+=g;}o=vec4(c/w,1);}`);
 const pPost = prog(FS_V, `
-in vec2 v;out vec4 o;uniform sampler2D uSc,uB0,uB1,uB2;uniform vec2 uRes;uniform float uExp,uFlash,uDark,uAb;uniform vec4 uS[4];uniform vec4 uGrad;
+in vec2 v;out vec4 o;uniform sampler2D uSc,uB0,uB1,uB2;uniform vec2 uRes;uniform float uExp,uFlash,uDark,uAb;uniform vec4 uS[4];uniform vec4 uGrad;uniform float uNote;
 vec3 enc(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
 void main(){
   vec2 p=v-.5;vec2 ab=p*dot(p,p)*uAb;vec3 c=vec3(texture(uSc,v-ab).r,texture(uSc,v).g,texture(uSc,v+ab).b);
   c*=mix(1.,uGrad.w,smoothstep(uGrad.x,uGrad.y,mix(v.y,1.-v.x,uGrad.z)));   // zona tranquila para el texto
+  c*=1.-uNote*.86*smoothstep(.29,.235,v.y);
   c+=texture(uB0,v).rgb*.16+texture(uB1,v).rgb*.14+texture(uB2,v).rgb*.14;
   for(int i=0;i<4;i++){vec4 s=uS[i];if(s.w<=0.)continue;vec2 d=(v-s.xy)*uRes/uRes.y/s.z;float r=length(d);
     float st=exp(-abs(d.y)*90.)*exp(-abs(d.x)*7.)+exp(-abs(d.x)*90.)*exp(-abs(d.y)*9.);vec2 e=vec2(d.x+d.y,d.x-d.y)*.707;
@@ -298,7 +311,7 @@ const MI = (() => { const r = rng(21); return Array.from({ length: 420 }, () => 
 // 0.0 apertura · 1.5 logo · 3.0/4.0/5.0/6.0 beneficios · 7.0 impacto y cierre
 const BEN = [
   { t: 3, c: [385, 1204], a: 'Control de', b: 'Olores*', col: '#ff4f9a' },
-  { t: 4, c: [392, 1300], a: 'Protección', b: 'Color', col: '#ffb02e' },
+  { t: 4, c: [392, 1300], a: 'Protección', b: 'Color**', col: '#ffb02e' },
   { t: 5, c: [440, 1402], a: 'Poder', b: 'Antibacterial***', col: '#3fe0c0' },
   { t: 6, c: [510, 1497], a: 'Poder enzimático', b: 'Triple acción', col: '#7fd0ff' }];
 const hitTau = u => u <= 0 ? 0 : u < .36 ? .40 * Math.pow(u / .36, .85) : .40 + (u - .36) * .062;
@@ -344,7 +357,7 @@ function script(t) {
 }
 
 // ---------- rotulos ----------
-let logo;
+let logo, premium;
 const F = (w, s) => `${w} ${s}px M`;
 function line(txt, x, y, size, weight, color, k, { align = 'left', track = 0, alpha = 1 } = {}) {
   if (k <= 0 || alpha <= 0) return; ctx.save(); ctx.font = F(weight, size); ctx.letterSpacing = track * size + 'px'; ctx.textAlign = align;
@@ -360,7 +373,6 @@ function drawLogo(x, y, w, k, sheen) {           // x,y = centro
 const lc = new OffscreenCanvas(1, 1);
 function sheenLogo(p) {
   lc.width = logo.width; lc.height = logo.height; const c = lc.getContext('2d'); c.drawImage(logo, 0, 0);
-  c.fillStyle = '#fff'; c.font = F(800, 62); c.textAlign = 'center'; c.fillText('®', logo.width * .906, 128);
   c.globalCompositeOperation = 'source-atop'; const x = mix(-500, logo.width + 500, p), g = c.createLinearGradient(x - 170, 0, x + 170, 110);
   g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, logo.width, logo.height); return lc;
 }
@@ -372,26 +384,37 @@ function titles(t) {
     const w = ctx.measureText(B.b).width; ctx.letterSpacing = '0px'; if (w > max) size *= max / w;
     line(B.a, x, y - size * 1.02, VERT ? 66 : 58, 300, '#fff', kIn(.08), { alpha: al });
     line(B.b, x - size * .04, y, size, 800, '#fff', kIn(.14), { track: -.025, alpha: al });
+    nota(NOTAS[i], x, VERT ? 1660 : 990, VERT ? W - 192 : 600, VERT ? 26 : 20, Math.min(al, sm(.05, .2, u)));
     ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = B.col; ctx.fillRect(x, y + 46, (VERT ? 190 : 170) * outExpo((u - .2) / .6), 8); ctx.restore();
   }
   if (t >= 7) {
     const u = t - 7, k = d => outExpo((u - d) / .8), she = clamp((u - 1.5) / .9);
     if (VERT) {
       drawLogo(W / 2, 262, 500, outExpo((u - .45) / .6), she);
-      silver('PREMIUM', W / 2, 462, 74, k(.62), 'center');
+      word(W / 2, 478, 430, k(.62), true);
       line('Detergente líquido', W / 2, 1716, 46, 300, '#fff', k(.95), { align: 'center' });
       line('3000 ml', W / 2, 1812, 96, 800, '#fff', k(1.08), { align: 'center', track: -.02 });
     } else {
       const x = 150; drawLogo(x + 330, 350, 660, outExpo((u - .45) / .6), she);
-      silver('PREMIUM', x + 8, 625, 112, k(.62), 'left');
+      word(x, 640, 660, k(.62));
       line('Detergente líquido', x + 8, 730, 50, 300, '#fff', k(.95));
       line('3000 ml', x + 4, 850, 104, 800, '#fff', k(1.08), { track: -.02 });
     }
   }
 }
-function silver(txt, x, y, size, k, align) {
-  const g = ctx.createLinearGradient(0, y - size * .75, 0, y); g.addColorStop(0, '#ffffff'); g.addColorStop(.48, '#cfd6de'); g.addColorStop(.52, '#aab4c0'); g.addColorStop(1, '#f4f7fa');
-  line(txt, x, y, size, 800, g, k, { align, track: .06 });
+function word(x, y, w, k, center) {               // PREMIUM del arte original; y = linea base
+  if (k <= 0) return; const h = w * premium.height / premium.width; ctx.save(); ctx.beginPath(); ctx.rect(0, y - h * 1.1, W, h * 1.3); ctx.clip();
+  ctx.shadowColor = 'rgba(0,8,30,.5)'; ctx.shadowBlur = 18; ctx.drawImage(premium, x - (center ? w / 2 : 0), y - h + (1 - k) * h * 1.3, w, h); ctx.restore();
+}
+// notas legales, literales de la contraetiqueta aprobada
+const NOTAS = [
+  '*Fragancia con tecnología que neutraliza el olor a ropa húmeda y sudor.',
+  '**Contiene polímero que inhibe transferencia de color de las prendas en el proceso de lavado.',
+  '***Testeado sobre los siguientes microorganismos, reduce riesgo de contaminación, eliminando el 99,9 % de las bacterias (Staphylococcus aureus, Escherichia coli, Pseudomona aeruginosa, Salmonella choleraesuis). Para efecto antibacterial, disuelva 20 mL de detergente líquido por litro de agua, sumerja la ropa, agítela y déjela en remojo durante 45 minutos, enjuague, escurra y deje secar.', ''];
+function nota(txt, x, yb, max, size, alpha) {
+  if (!txt || alpha <= 0) return; ctx.save(); ctx.font = F(500, size); ctx.globalAlpha = alpha; ctx.fillStyle = '#e8eef8'; ctx.shadowColor = 'rgba(0,4,16,.95)'; ctx.shadowBlur = 8;
+  const L = ['']; for (const w of txt.split(' ')) { const t = L.at(-1) ? L.at(-1) + ' ' + w : w; if (ctx.measureText(t).width > max) L.push(w); else L[L.length - 1] = t; }
+  L.forEach((l, i) => ctx.fillText(l, x, yb - (L.length - 1 - i) * size * 1.32)); ctx.restore();
 }
 
 // ---------- fotograma ----------
@@ -401,7 +424,7 @@ function render(t) {
   const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), M = new Float32Array([cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]);
   const bottle = mir => {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    pBottle({ ...base, uM: M, uMir: mir, uCol: T.col, uNrm: T.nrm, uMsk: T.msk, uRimL: S.rimL, uRimR: S.rimR, uAmb: S.amb, uSpec: S.spec, uGlint: S.glint, uSweep: S.sweep, uSpot: S.spot });
+    pBottle({ ...base, uM: M, uMir: mir, uCol: T.col, uNrm: T.nrm, uMsk: T.msk, uLab: T.lab, uLabM: T.labm, uRimL: S.rimL, uRimR: S.rimR, uAmb: S.amb, uSpec: S.spec, uGlint: S.glint, uSweep: S.sweep, uSpot: S.spot });
     gl.bindVertexArray(bottleVAO); gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_INT, 0); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   };
   buildSplash(S.tau);
@@ -443,13 +466,13 @@ function render(t) {
   // bloom
   let src = A; B.forEach((b, i) => { bind(b[0]); pDown({ uT: t, uSc: src, uPx: [.5 / b[0].w, .5 / b[0].h], uTh: i ? 0 : .75 }); full(); bind(b[1]); pBlur({ uT: t, uSc: b[0], uPx: [1 / b[0].w, 0] }); full(); bind(b[0]); pBlur({ uT: t, uSc: b[1], uPx: [0, 1 / b[0].h] }); full(); src = b[0]; });
   const st = new Float32Array(16); S.stars.forEach(([p, s, k], i) => { const w = [p[0] * cy + p[2] * sy, p[1], -p[0] * sy + p[2] * cy], q = project(C, w); st.set([q[0] * .5 + .5, q[1] * .5 + .5, s, k], i * 4); });
-  bind(null); pPost({ uT: t, uSc: A, uB0: B[0][0], uB1: B[1][0], uB2: B[2][0], uRes: [W, H], uExp: S.exp, uFlash: S.flash, uDark: S.dark, uAb: .004, 'uS[0]': st, uGrad: S.grad }); full();
+  bind(null); pPost({ uT: t, uSc: A, uB0: B[0][0], uB1: B[1][0], uB2: B[2][0], uRes: [W, H], uExp: S.exp, uFlash: S.flash, uDark: S.dark, uAb: .004, 'uS[0]': st, uGrad: S.grad, uNote: VERT && t >= 3 && t < 6 ? 1 : 0 }); full();
   ctx.globalAlpha = 1; ctx.drawImage(glc, 0, 0); titles(t);
 }
 
 (async () => {
-  const [c, n, m, l] = await Promise.all(['color.jpg', 'normales.png', 'mascaras.png', 'logo.png'].map(f => loadImg('assets/' + f)));
-  logo = l; T = { col: texture(c, true), nrm: texture(n), msk: texture(m) };
+  const [c, n, m, l, e, em, pr] = await Promise.all(['color.jpg', 'normales.png', 'mascaras.png', 'logo.png', 'etiqueta.jpg', 'etiqueta-mascara.png', 'premium.png'].map(f => loadImg('assets/' + f)));
+  logo = l; premium = pr; T = { lab: texture(e, true), labm: texture(em), col: texture(c, true), nrm: texture(n), msk: texture(m) };
   R0 = fbo(W, H, true); R1 = fbo(W, H, R0.tex.depth); Rm = fbo(W >> 1, H >> 1, true); Fd = fbo(W >> 1, H >> 1); Fe = fbo(W >> 1, H >> 1); B = [4, 8, 16].map(k => [fbo(W / k | 0, H / k | 0), fbo(W / k | 0, H / k | 0)]);
   await Promise.all([300, 500, 800].map(w => document.fonts.load(`${w} 40px M`, 'áQ®')));
   window.frame = async (t, type = 'image/jpeg', q = .97) => { render(t); const b = await new Promise(r => out.toBlob(r, type, q)); const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };

@@ -37,6 +37,48 @@ ys, xs = np.nonzero(inner)
 lut = np.zeros((lab.max() + 1, 3), np.uint8)
 lut[lab[ys, xs]] = im[ys, xs]
 bleed = np.where(inner[..., None] > 0, im, lut[lab])
+
+# --- Plastico: quita las arrugas tipo cuero de la foto solo en el cuerpo azul.
+# Suaviza a lo largo de cada brillo o arista (nunca a traves), asi los relieves del molde se conservan.
+lm0 = np.zeros((h, w), np.uint8); cv2.fillPoly(lm0, [label], 1)
+capb = cv2.dilate(((hsv[..., 0] < 40) & (np.arange(h)[:, None] < 385) & (b > 0)).astype(np.uint8), np.ones((9, 9)))
+valid = ((cv2.dilate(lm0, np.ones((11, 11))) == 0) & (capb == 0) & (b > 0)).astype(np.float32)
+g = cv2.GaussianBlur(cv2.cvtColor(bleed, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 2)
+gx, gy = cv2.Sobel(g, cv2.CV_32F, 1, 0), cv2.Sobel(g, cv2.CV_32F, 0, 1)
+E, Fm, G = (cv2.GaussianBlur(q * valid, (0, 0), 9) for q in (gx * gx, gx * gy, gy * gy))
+ang = .5 * np.arctan2(2 * Fm, E - G) + np.pi / 2
+tx, ty = np.cos(ang).astype(np.float32), np.sin(ang).astype(np.float32)
+Y, X = np.mgrid[0:h, 0:w].astype(np.float32)
+body = bleed.astype(np.float32)
+at = lambda q, x, y: cv2.remap(q, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+for largo, sig in ((44, 17.), (30, 12.)):
+    acc = body * valid[..., None]; ws = valid.copy()
+    for sgn in (1, -1):
+        x_, y_, dx, dy = X.copy(), Y.copy(), tx * sgn, ty * sgn
+        for i in range(1, largo):
+            x_ += dx; y_ += dy; nx, ny = at(tx, x_, y_), at(ty, x_, y_)
+            f_ = np.where(nx * dx + ny * dy < 0, -1, 1).astype(np.float32); dx, dy = nx * f_, ny * f_
+            wg = np.exp(-i * i / (2 * sig * sig)) * at(valid, x_, y_); acc += at(body, x_, y_) * wg[..., None]; ws += wg
+    body = np.where(ws[..., None] > .05, acc / np.maximum(ws, .05)[..., None], body)
+    # en las zonas planas, ademas, desenfoque normal
+    mag = cv2.GaussianBlur(np.hypot(gx, gy), (0, 0), 5); flat = np.exp(-(mag / 16) ** 2)[..., None]
+    vb = cv2.GaussianBlur(valid, (0, 0), 6)[..., None]; soft_ = cv2.GaussianBlur(body * valid[..., None], (0, 0), 6) / np.maximum(vb, .05)
+    body = body * (1 - flat) + soft_ * flat
+keep = np.zeros((h, w), np.float32)
+for cx, cy in ((260, 805), (212, 950), (180, 1092), (162, 1230), (160, 1365), (172, 1505)): cv2.circle(keep, (cx, cy), 24, 1., -1)
+# aristas del panel en relieve de la base: se siguen sobre la foto para no borrarlas
+from scipy.interpolate import PchipInterpolator
+zona = np.zeros((h, w), np.float32)
+for pts in ([[285,1664],[330,1715],[400,1752],[480,1776],[560,1786],[640,1782],[720,1758],[800,1716],[872,1670]],
+            [[285,1662],[350,1680],[420,1684],[500,1674],[580,1645],[660,1598],[742,1534]],
+            [[742,1534],[770,1580],[805,1622],[840,1652],[872,1670]]):
+    q = np.array(pts); xs_ = np.arange(q[0, 0], q[-1, 0] + 1)
+    cv2.polylines(zona, [np.column_stack([xs_, PchipInterpolator(q[:, 0], q[:, 1])(xs_)]).round().astype(np.int32)], False, 1., 26)
+keep = np.maximum(keep, cv2.GaussianBlur(zona, (0, 0), 3))
+mk = (cv2.GaussianBlur(cv2.erode(np.where(b > 0, valid, 1).astype(np.float32), np.ones((5, 5))), (0, 0), 1.5) * (1 - cv2.GaussianBlur(keep, (0, 0), 5)))[..., None]
+bleed = np.clip(bleed * (1 - mk) + body * mk, 0, 255).astype(np.uint8)
+lut[lab[ys, xs]] = bleed[ys, xs]
+bleed = np.where(inner[..., None] > 0, bleed, lut[lab])      # vuelve a extender el color bajo el borde
 big = cv2.resize(bleed, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
 big = cv2.addWeighted(big, 1.55, cv2.GaussianBlur(big, (0, 0), 2.2), -0.55, 0)
 a = cv2.resize(b.astype(np.float32), None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
@@ -71,24 +113,3 @@ rg = np.clip(nrm[..., :2] * 127 + 128 + dz, 0, 255)
 cv2.imwrite(str(A / 'normales.png'), np.dstack([z * 255, rg[..., 1], rg[..., 0]]).round().astype(np.uint8))
 sm = lambda q: cv2.resize(q, (2 * w, 2 * h), interpolation=cv2.INTER_CUBIC)
 cv2.imwrite(str(A / 'mascaras.png'), (np.clip(np.dstack([sm(cap), sm(lm), a]), 0, 1) * 255).astype(np.uint8))
-
-# --- 3. Logo original de la etiqueta, extraido y ampliado x6 ----------------
-x0, y0, x1, y1 = 336, 966, 586, 1096; f = 6
-L = cv2.resize(im[y0:y1, x0:x1], None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC).astype(np.float32)
-L = cv2.GaussianBlur(L, (0, 0), 2)
-red = np.clip((L[..., 2] - np.maximum(L[..., 0], L[..., 1]) - 70) / 60, 0, 1)
-hard = (red > .5).astype(np.uint8)
-_, l, st, _ = cv2.connectedComponentsWithStats(hard); hard = (l == 1 + st[1:, 4].argmax()).astype(np.uint8)
-hard = cv2.morphologyEx(cv2.copyMakeBorder(hard, 80, 80, 80, 80, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE,
-                        cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (71, 71)))[80:-80, 80:-80].copy()
-cs, _ = cv2.findContours(hard, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-plate = np.zeros_like(hard); cv2.drawContours(plate, cs, -1, 1, -1)
-plate = (cv2.GaussianBlur(plate.astype(np.float32), (0, 0), 9) > .5).astype(np.uint8)
-soft = lambda q, t=.5: np.clip((cv2.GaussianBlur(q.astype(np.float32), (0, 0), 2.5) - t) / .22 + .5, 0, 1)
-P = soft(plate); O = soft(cv2.dilate(plate, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))))
-W = np.clip((np.minimum(L[..., 0], L[..., 1]) - 135) / 40, 0, 1)
-W[60:150, 1300:1410] = 0                          # la (R) es ilegible a esta escala: se redibuja en escena.js
-col = np.median(im[y0:y1, x0:x1].reshape(-1, 3)[(red[::f, ::f] > .99).ravel()], axis=0)
-rgb = col * (1 - W[..., None]) + 255. * W[..., None]
-rgb = rgb * P[..., None] + 238. * (1 - P[..., None])
-cv2.imwrite(str(A / 'logo.png'), np.dstack([rgb, O * 255]).astype(np.uint8))

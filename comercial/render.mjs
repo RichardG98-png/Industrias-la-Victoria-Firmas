@@ -2,7 +2,7 @@
 // node render.mjs 9x16 --fotos 0.5,2,7.5 carpeta  -> fotogramas sueltos
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const root = import.meta.dirname, fmt = process.argv[2] || '9x16', FPS = 30, N = 300, WORKERS = 4;
+const root = import.meta.dirname, fmt = process.argv[2] || '9x16', FPS = 30, N = 300, WORKERS = +(process.env.WORKERS || 4);
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(root, path.normalize(decodeURIComponent(q.url.split('?')[0]))); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': mime[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0, '127.0.0.1');
 await new Promise(r => srv.once('listening', r));
