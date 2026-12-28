@@ -39,12 +39,12 @@ if __name__ == '__main__':
     m = [x for x, y in cv2.BFMatcher().knnMatch(d1, d2, k=2) if x.distance < .72 * y.distance]
     M, ok = cv2.estimateAffine2D(np.float32([k1[x.queryIdx].pt for x in m]) * 4, np.float32([k2[x.trainIdx].pt for x in m]) / 2, ransacReprojThreshold=2)
     print('puntos alineados', int(ok.sum()))
-    x0, y0, w, h = 200, 600, 544, 1072; f = 4                                 # recorte sobre la foto, x4
+    x0, y0, w, h = 200, 576, 544, 1096; f = 4                                 # recorte sobre la foto, x4
     M4 = M.copy(); M4[:, 2] -= (x0, y0); M4 *= f
     lab = cv2.warpAffine(hi, M4, (w * f, h * f), flags=cv2.INTER_LANCZOS4)
     die = max((q for q in D if q['type'] == 's' and q['rect'].height > 500), key=lambda q: q['rect'].height)
     dm = draw([{**die, 'type': 'f', 'width': 0}], 8, fz.Rect(200, 45, 490, 620), True)[..., 3]
-    dm = cv2.warpAffine(dm, M4, (w * f, h * f)); inner = cv2.erode((dm > 127).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (29, 29)))
+    dm = cv2.warpAffine(dm, M4, (w * f, h * f)); inner = cv2.erode((dm > 127).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
     # la linea roja de troquel queda fuera; el color se iguala al de la foto (el PDF advierte que no es muestra de color)
     small = cv2.resize(lab, (w, h), interpolation=cv2.INTER_AREA); P = ph[y0:y0 + h, x0:x0 + w]; mk = cv2.erode(cv2.resize(inner, (w, h), interpolation=cv2.INTER_AREA), np.ones((9, 9))) > 0
     g = lambda q: cv2.GaussianBlur(q, (0, 0), 2.5).astype(np.float32) / 255

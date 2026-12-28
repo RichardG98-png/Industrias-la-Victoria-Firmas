@@ -153,7 +153,7 @@ void main(){
   vec4 k=texture(uMsk,uv);float a=k.r;if(a<.02)discard;
   vec3 base=texture(uCol,uv).rgb;
   // etiqueta del arte original, a 4x la resolucion de la foto
-  vec2 lu=(uv*vec2(1194.,2000.)-vec2(200.,600.))/vec2(544.,1072.);if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)base=mix(base,texture(uLab,lu,-.4).rgb,texture(uLabM,lu).r);vec3 nm=texture(uNrm,uv).rgb;vec2 xy=(nm.rg*255.-128.)/127.;
+  vec2 lu=(uv*vec2(1194.,2000.)-vec2(200.,576.))/vec2(544.,1096.);if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)base=mix(base,texture(uLab,lu,-.4).rgb,texture(uLabM,lu).r);vec3 nm=texture(uNrm,uv).rgb;vec2 xy=(nm.rg*255.-128.)/127.;
   float lab=k.g,cap=k.b;
   vec3 N=vec3(xy,sqrt(max(1.-dot(xy,xy),.02)));
   vec3 Nl=normalize(mix(N,vec3(xy*.45,1.),lab));
