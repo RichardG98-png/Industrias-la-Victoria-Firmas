@@ -25,3 +25,12 @@ El guion (cámara, luces, tiempos) está en `script(t)` y los textos en `BEN`, `
 Tipografía: Montserrat (SIL OFL, `assets/montserrat-OFL.txt`).
 
 La versión de lanzamiento toma sus tiempos de `VOZ` (en `escena.js` y `audio_lanzamiento.py`), medidos sobre `assets/locucion.mp3`.
+
+## Lanzamiento de 30 s (en revisión)
+
+`escena30.js` (se abre con `escena.html?v=30s`) usa `assets/locucion-30s.mp3`. El storyboard se genera así:
+
+    V=30s node render.mjs 9x16 --fotos $(node storyboard.mjs --tiempos) <carpeta>
+    node storyboard.mjs <carpeta> muestras/storyboard-30s.jpg
+
+Faltan la mezcla de audio y el render de vídeo, que esperan la aprobación del storyboard.
