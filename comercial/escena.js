@@ -423,8 +423,8 @@ function titles(t, real) {
   if (t >= 7) {
     const u = t - 7, k = d => outExpo((u - d) / .8), she = clamp((u - 1.5) / .9);
     if (VERT) {
-      drawLogo(W / 2, 262, 500, outExpo((u - .45) / .6), she);
-      word(W / 2, 478, 430, k(.62), true);
+      drawLogo(W / 2, 262, 500, outExpo((u - (LANZ ? .16 : .45)) / .6), she);
+      word(W / 2, 478, 430, k(LANZ ? .34 : .62), true);
       if (LANZ) {
         line('Detergente líquido 3000 ml', W / 2, 1728, 46, 500, '#fff', k(.55), { align: 'center' });
         line('Tu estilo, en otro nivel', W / 2, 1822, 74, 800, '#fff', outExpo((real - T_LEMA) / .8), { align: 'center', track: -.02 });
