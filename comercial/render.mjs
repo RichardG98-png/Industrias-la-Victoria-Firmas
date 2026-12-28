@@ -9,7 +9,7 @@ await new Promise(r => srv.once('listening', r));
 const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 async function open() {
   const b = await chromium.launch({ args }), p = await b.newPage(); p.on('console', m => m.type() === 'error' && console.error(m.text()));
-  await p.goto(`http://127.0.0.1:${srv.address().port}/escena.html?f=${fmt}&export`); await p.waitForFunction('window.ready||window.err', null, { timeout: 120000 });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/escena.html?f=${fmt}&export${process.env.V ? '&v=' + process.env.V : ''}`); await p.waitForFunction('window.ready||window.err', null, { timeout: 120000 });
   const e = await p.evaluate('window.err'); if (e) throw new Error(e); return { b, shot: async t => Buffer.from(await p.evaluate(t => window.frame(t), t), 'base64') };
 }
 if (process.argv[3] === '--fotos') {

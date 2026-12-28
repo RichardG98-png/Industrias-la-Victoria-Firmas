@@ -3,7 +3,11 @@
 const Q = new URLSearchParams(location.search);
 const VERT = (Q.get('f') || '9x16') === '9x16';
 const [W, H] = VERT ? [1080, 1920] : [1920, 1080];
-export const DUR = 10;
+// ?v=lanzamiento: version con locucion. Tiempos medidos en el MP3 (s); el cierre es la voz (13.14) + 1 s.
+const LANZ = Q.get('v') === 'lanzamiento';
+const VOZ = [0, 2.92, 5.04, 6.37, 7.64, 8.88, 10.43, 14.14], BASE = [0, 1.5, 3, 4, 5, 6, 7, 10], T_LEMA = 11.51;
+const aBase = t => { let i = 0; while (i < 6 && t >= VOZ[i + 1]) i++; return BASE[i] + (t - VOZ[i]) / (VOZ[i + 1] - VOZ[i]) * (BASE[i + 1] - BASE[i]); };
+export const DUR = LANZ ? 14.14 : 10;
 
 const out = document.getElementById('out'); out.width = W; out.height = H;
 const ctx = out.getContext('2d');
@@ -376,7 +380,7 @@ function sheenLogo(p) {
   c.globalCompositeOperation = 'source-atop'; const x = mix(-500, logo.width + 500, p), g = c.createLinearGradient(x - 170, 0, x + 170, 110);
   g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(0, 0, logo.width, logo.height); return lc;
 }
-function titles(t) {
+function titles(t, real) {
   if (t >= 3 && t < 7) {
     const i = Math.min(3, Math.floor(t - 3)), B = BEN[i], u = t - 3 - i, kIn = d => outExpo((u - d) / .5), al = 1 - sm(.90, .99, u);
     const x = VERT ? 96 : 130, y = VERT ? 520 : 520;
@@ -392,8 +396,13 @@ function titles(t) {
     if (VERT) {
       drawLogo(W / 2, 262, 500, outExpo((u - .45) / .6), she);
       word(W / 2, 478, 430, k(.62), true);
-      line('Detergente líquido', W / 2, 1716, 46, 300, '#fff', k(.95), { align: 'center' });
-      line('3000 ml', W / 2, 1812, 96, 800, '#fff', k(1.08), { align: 'center', track: -.02 });
+      if (LANZ) {
+        line('Detergente líquido 3000 ml', W / 2, 1728, 46, 500, '#fff', k(.55), { align: 'center' });
+        line('Tu estilo, en otro nivel', W / 2, 1822, 74, 800, '#fff', outExpo((real - T_LEMA) / .8), { align: 'center', track: -.02 });
+      } else {
+        line('Detergente líquido', W / 2, 1716, 46, 300, '#fff', k(.95), { align: 'center' });
+        line('3000 ml', W / 2, 1812, 96, 800, '#fff', k(1.08), { align: 'center', track: -.02 });
+      }
     } else {
       const x = 150; drawLogo(x + 330, 350, 660, outExpo((u - .45) / .6), she);
       word(x, 640, 660, k(.62));
@@ -420,7 +429,7 @@ function nota(txt, x, yb, max, size, alpha) {
 // ---------- fotograma ----------
 let T = {}, R0, R1, Rm, Fd, Fe, B = [];
 function render(t) {
-  t = clamp(t, 0, DUR - 1e-4); const S = script(t), C = camera(S.cam), base = { uT: t, uVP: C.vp, uCam: C.pos, uF: C.f, uR: C.r, uU: C.u, uTurn: S.turn, uRes: [W, H] };
+  t = clamp(t, 0, DUR - 1e-4); const real = t; if (LANZ) t = aBase(t); const S = script(t), C = camera(S.cam), base = { uT: t, uVP: C.vp, uCam: C.pos, uF: C.f, uR: C.r, uU: C.u, uTurn: S.turn, uRes: [W, H] };
   const cy = Math.cos(S.yaw), sy = Math.sin(S.yaw), M = new Float32Array([cy, 0, -sy, 0, 0, 1, 0, 0, sy, 0, cy, 0, 0, 0, 0, 1]);
   const bottle = mir => {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -467,7 +476,7 @@ function render(t) {
   let src = A; B.forEach((b, i) => { bind(b[0]); pDown({ uT: t, uSc: src, uPx: [.5 / b[0].w, .5 / b[0].h], uTh: i ? 0 : .75 }); full(); bind(b[1]); pBlur({ uT: t, uSc: b[0], uPx: [1 / b[0].w, 0] }); full(); bind(b[0]); pBlur({ uT: t, uSc: b[1], uPx: [0, 1 / b[0].h] }); full(); src = b[0]; });
   const st = new Float32Array(16); S.stars.forEach(([p, s, k], i) => { const w = [p[0] * cy + p[2] * sy, p[1], -p[0] * sy + p[2] * cy], q = project(C, w); st.set([q[0] * .5 + .5, q[1] * .5 + .5, s, k], i * 4); });
   bind(null); pPost({ uT: t, uSc: A, uB0: B[0][0], uB1: B[1][0], uB2: B[2][0], uRes: [W, H], uExp: S.exp, uFlash: S.flash, uDark: S.dark, uAb: .004, 'uS[0]': st, uGrad: S.grad, uNote: VERT && t >= 3 && t < 6 ? 1 : 0 }); full();
-  ctx.globalAlpha = 1; ctx.drawImage(glc, 0, 0); titles(t);
+  ctx.globalAlpha = 1; ctx.drawImage(glc, 0, 0); titles(t, real);
 }
 
 (async () => {
