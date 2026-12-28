@@ -61,4 +61,4 @@ def encode(d,wav,dst,sz,crf):
 if __name__=='__main__':
     if sys.argv[1]=='t':
         for f in map(int,sys.argv[2:]):cv2.imwrite(f'an/c{f:03d}.jpg',frame(f,cv2.imread(f'an/t{f:03d}.png')))
-    else:encode(*sys.argv[1:4],int(sys.argv[4]),float(sys.argv[5]))
+    else:encode(*sys.argv[2:5],int(sys.argv[5]),float(sys.argv[6]))
