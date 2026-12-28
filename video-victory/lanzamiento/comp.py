@@ -40,7 +40,7 @@ def comp(f,im):
     lc,la=np.zeros((H,W,3),np.float32),np.zeros((H,W,1),np.float32);lay=(lc,la)
     for a,b,t1,t2,sup,col in T:
         if a-2<=f<=b+3:
-            out=np.clip((b+2-f)/6,0,1);sh=np.exp(-((yy-430)/230)**4)[...,None]*.86*min(1,(f-a+2)/5)*out;x*=1-sh
+            out=np.clip((b-1-f)/5,0,1) if b<311 else np.clip((b+1-f)/5,0,1);sh=np.exp(-((yy-430)/230)**4)[...,None]*.86*min(1,(f-a+2)/5)*out;x*=1-sh
             y0=int(-26*(1-out));p1,p2,p3=eo((f-a+1)/11),eo((f-a-1)/13),eo((f-a-3)/16)
             size=126 if len(t2)<9 else 112
             line(lay,(90,372+y0),t1,font(TH,62),p1,out);w2=line(lay,(86,372+y0+size+4),t2,font(BD,size),p2,out,sup=sup or None)
@@ -51,8 +51,8 @@ def comp(f,im):
                 c=np.array(col[::-1],np.float32)/255;x=1-(1-x)*(1-np.clip(((gl+tip)*out)[...,None]*c,0,1));aa=(g*out)[...,None];x=x*(1-aa)+c*aa
     if f>=313:
         x*=1-(np.exp(-((yy-1790)/190)**2)*.62*min(1,(f-313)/12))[...,None]
-        p=eo((f-313)/16);sc=(1.18-.18*p)*470/logo.shape[1];l=cv2.resize(logo,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)
-        h_,w_=l.shape[:2];x0=(W-w_)//2+6;y0=88+(248-h_)//2;a=l[...,3:]*min(1,(f-312)/6)
+        p=eo((f-317)/15);sc=(1.18-.18*p)*470/logo.shape[1];l=cv2.resize(logo,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA)
+        h_,w_=l.shape[:2];x0=(W-w_)//2+6;y0=88+(248-h_)//2;a=l[...,3:]*np.clip((f-316)/5,0,1)
         lx=(np.arange(w_)[None,:]+.5*np.arange(h_)[:,None])/w_;sw=np.exp(-((lx-(f-338)/26*1.7)/.10)**2)[...,None]*.45
         pd=min(90,y0);halo=cv2.GaussianBlur(cv2.copyMakeBorder(a[...,0],pd,pd,pd,pd,cv2.BORDER_CONSTANT),(0,0),30)[...,None]
         s=(slice(y0-pd,y0+h_+pd),slice(x0-pd,x0+w_+pd));x[s]=x[s]*(1-.42*halo)
