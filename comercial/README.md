@@ -33,4 +33,9 @@ La versión de lanzamiento toma sus tiempos de `VOZ` (en `escena.js` y `audio_la
     V=30s node render.mjs 9x16 --fotos $(node storyboard.mjs --tiempos) <carpeta>
     node storyboard.mjs <carpeta> muestras/storyboard-30s.jpg
 
-Faltan la mezcla de audio y el render de vídeo, que esperan la aprobación del storyboard.
+Sonido y vista previa (`dist/victory-premium-30s-vista-previa-9x16.mp4`, comprimida para revisión):
+
+    python3 audio_30s.py
+    V=30s VISTA=1 node render.mjs 9x16
+
+Sin `VISTA=1` se obtiene el final.
