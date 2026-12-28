@@ -44,7 +44,7 @@ if __name__ == '__main__':
     lab = cv2.warpAffine(hi, M4, (w * f, h * f), flags=cv2.INTER_LANCZOS4)
     die = max((q for q in D if q['type'] == 's' and q['rect'].height > 500), key=lambda q: q['rect'].height)
     dm = draw([{**die, 'type': 'f', 'width': 0}], 8, fz.Rect(200, 45, 490, 620), True)[..., 3]
-    dm = cv2.warpAffine(dm, M4, (w * f, h * f)); inner = cv2.erode((dm > 127).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
+    dm = cv2.warpAffine(dm, M4, (w * f, h * f)); inner = cv2.erode((dm > 127).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (27, 27)))
     # la linea roja de troquel queda fuera; el color se iguala al de la foto (el PDF advierte que no es muestra de color)
     small = cv2.resize(lab, (w, h), interpolation=cv2.INTER_AREA); P = ph[y0:y0 + h, x0:x0 + w]; mk = cv2.erode(cv2.resize(inner, (w, h), interpolation=cv2.INTER_AREA), np.ones((9, 9))) > 0
     g = lambda q: cv2.GaussianBlur(q, (0, 0), 2.5).astype(np.float32) / 255
