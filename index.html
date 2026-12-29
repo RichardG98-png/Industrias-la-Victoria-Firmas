@@ -22,6 +22,9 @@
   <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-formula" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.8 18.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9.5V3M7.3 15h9.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-portafolio" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-materia" viewBox="0 0 24 24"><path d="M12 3.5s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11zM9.2 14.8a2.9 2.9 0 0 0 2.6 2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17" cy="7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 9.2h3.1V20H4.5zM6 4a1.8 1.8 0 1 1 0 3.6A1.8 1.8 0 0 1 6 4m3.6 5.2h3v1.5c.5-.9 1.6-1.8 3.2-1.8 3.2 0 3.9 2.1 3.9 4.9V20h-3.1v-5.5c0-1.3 0-3-1.9-3s-2 1.4-2 2.9V20H9.6z"/></symbol>
@@ -146,8 +149,10 @@
     </div>
   </div>
   <div class="envase">
+    <i class="burbuja"></i><i class="burbuja"></i><i class="burbuja"></i><i class="burbuja"></i>
     <img src="assets/img/envase.webp" width="1459" height="1055" alt="Una mano sostiene un envase con la etiqueta de tu marca" loading="lazy">
     <svg viewBox="0 0 1459 1055" aria-hidden="true">
+      <linearGradient id="g-etiqueta" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7DFF"/><stop offset=".5" stop-color="#172BDE"/><stop offset="1" stop-color="#0B1570"/></linearGradient>
       <path class="etiqueta" d="M124 556 Q256 566 390 556 L404 868 Q258 880 110 868 Z"/>
       <path class="etiqueta__gota" d="M238 636V616a20 20 0 1 1 20 20z"/>
       <g class="etiqueta__nombre" data-etiqueta><text x="257" y="738">Tu marca</text></g>
@@ -156,9 +161,9 @@
     </svg>
   </div>
   <ul class="maquila__oferta" aria-label="Lo que ofrecemos">
-    <li>Fórmulas a la medida</li>
-    <li>Portafolio listo para tu marca</li>
-    <li>Materias primas a tu necesidad</li>
+    <li><span class="gota" aria-hidden="true"><svg><use href="#i-formula"/></svg></span>Fórmulas a la medida</li>
+    <li><span class="gota" aria-hidden="true"><svg><use href="#i-portafolio"/></svg></span>Portafolio listo para tu marca</li>
+    <li><span class="gota" aria-hidden="true"><svg><use href="#i-materia"/></svg></span>Materias primas a tu necesidad</li>
   </ul>
 </section>
 
