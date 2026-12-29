@@ -68,13 +68,13 @@
 <!-- ============ La empresa ============ -->
 <section class="empresa" id="empresa" aria-labelledby="t-empresa">
   <div class="empresa__texto">
-    <h2 id="t-empresa">Más de 5 plantas al servicio de tu marca</h2>
-    <p class="entrada">Contamos con infraestructura, tecnología y líneas de producción preparadas para impulsar tus proyectos y hacer crecer tu marca.</p>
-    <a class="enlace" href="#" data-pendiente>Conocer la empresa <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    <h2 id="t-empresa" data-entra="titular">Más de 5 plantas al servicio de tu marca</h2>
+    <p class="entrada" data-entra="leve">Contamos con infraestructura, tecnología y líneas de producción preparadas para impulsar tus proyectos y hacer crecer tu marca.</p>
+    <a class="enlace" href="#" data-pendiente data-entra="leve">Conocer la empresa <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
   </div>
   <div class="foto empresa__sede"><img src="assets/img/sede.webp" width="1800" height="1450" alt="Sede de Industrias La Victoria, con su torre de color aqua" loading="lazy"></div>
   <div class="foto empresa__planta"><img src="assets/img/planta.webp" width="1400" height="788" alt="Líneas de empaque en una de nuestras plantas" loading="lazy"></div>
-  <dl class="empresa__datos">
+  <dl class="empresa__datos" data-entra="cortina">
     <div><dt>Año de inicio</dt><dd>2002</dd></div>
     <div><dt>Marcas propias</dt><dd>5</dd></div>
     <div><dt>Caldas, Colombia</dt><dd>Chinchiná</dd></div>
@@ -83,7 +83,7 @@
 
 <!-- ============ Productos ============ -->
 <section class="productos" id="productos" aria-labelledby="t-productos">
-  <h2 id="t-productos">Productos para el día a día de los hogares</h2>
+  <h2 id="t-productos" data-entra="titular">Productos para el día a día de los hogares</h2>
   <ul class="lineas" data-lineas>
     <li class="linea es-activa">
       <img class="linea__fondo" src="assets/img/ropa.webp" width="1600" height="1070" alt="" loading="lazy">
@@ -121,29 +121,29 @@
 <!-- ============ Marcas ============ -->
 <section class="marcas" id="marcas" aria-labelledby="t-marcas">
   <div class="marcas__titulo">
-    <h2 id="t-marcas">Nuestras marcas</h2>
-    <p class="entrada">Llegan a los hogares colombianos.</p>
+    <h2 id="t-marcas" data-entra="titular">Nuestras marcas</h2>
+    <p class="entrada" data-entra="leve">Llegan a los hogares colombianos.</p>
   </div>
   <!-- --c: color con el que se llena cada marca -->
   <ul class="marcas__fila">
-    <li style="--c:#E01A14"><img src="assets/img/marca-victory.png" width="360" height="185" alt=""><span>Victory</span></li>
-    <li style="--c:#221A5E"><img src="assets/img/marca-arras.png" width="360" height="107" alt=""><span>Arras</span></li>
-    <li style="--c:#1F3F9E"><img src="assets/img/marca-bow.png" width="360" height="184" alt=""><span>Bow</span></li>
-    <li style="--c:#4A2A8C"><img src="assets/img/marca-rioka.png" width="360" height="208" alt=""><span>Rio Ka</span></li>
-    <li style="--c:#D9300A"><img src="assets/img/marca-supermatic.png" width="216" height="129" alt=""><span>SuperMatic</span></li>
+    <li data-entra="llena" style="--c:#E01A14"><img src="assets/img/marca-victory.png" width="360" height="185" alt=""><span>Victory</span></li>
+    <li data-entra="llena" style="--c:#221A5E"><img src="assets/img/marca-arras.png" width="360" height="107" alt=""><span>Arras</span></li>
+    <li data-entra="llena" style="--c:#1F3F9E"><img src="assets/img/marca-bow.png" width="360" height="184" alt=""><span>Bow</span></li>
+    <li data-entra="llena" style="--c:#4A2A8C"><img src="assets/img/marca-rioka.png" width="360" height="208" alt=""><span>Rio Ka</span></li>
+    <li data-entra="llena" style="--c:#D9300A"><img src="assets/img/marca-supermatic.png" width="216" height="129" alt=""><span>SuperMatic</span></li>
   </ul>
 </section>
 
 <!-- ============ Maquila ============ -->
 <section class="maquila" id="maquila" aria-labelledby="t-maquila">
   <div class="maquila__texto">
-    <h2 id="t-maquila">Fabricamos y desarrollamos productos para tu marca</h2>
-    <p class="entrada">Tu aliado estratégico en maquila.</p>
-    <div class="campo">
+    <h2 id="t-maquila" data-entra="titular">Fabricamos y desarrollamos productos para tu marca</h2>
+    <p class="entrada" data-entra="leve">Tu aliado estratégico en maquila.</p>
+    <div class="campo" data-entra="leve">
       <label for="tu-marca">Escribe el nombre de tu marca y mírala en el envase</label>
       <input id="tu-marca" type="text" maxlength="18" autocomplete="off" spellcheck="false" value="Tu marca">
     </div>
-    <div class="acciones">
+    <div class="acciones" data-entra="leve">
       <a class="boton boton--rojo" href="#contacto">Contacto comercial</a>
       <a class="enlace" href="#" data-pendiente>Conocer la maquila <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
     </div>
@@ -161,30 +161,30 @@
     </svg>
   </div>
   <ul class="maquila__oferta" aria-label="Lo que ofrecemos">
-    <li><span class="gota" aria-hidden="true"><svg><use href="#i-formula"/></svg></span>Fórmulas a la medida</li>
-    <li><span class="gota" aria-hidden="true"><svg><use href="#i-portafolio"/></svg></span>Portafolio listo para tu marca</li>
-    <li><span class="gota" aria-hidden="true"><svg><use href="#i-materia"/></svg></span>Materias primas a tu necesidad</li>
+    <li data-entra="sube"><span class="gota" aria-hidden="true"><svg><use href="#i-formula"/></svg></span>Fórmulas a la medida</li>
+    <li data-entra="sube"><span class="gota" aria-hidden="true"><svg><use href="#i-portafolio"/></svg></span>Portafolio listo para tu marca</li>
+    <li data-entra="sube"><span class="gota" aria-hidden="true"><svg><use href="#i-materia"/></svg></span>Materias primas a tu necesidad</li>
   </ul>
 </section>
 
 <!-- ============ Clientes ============ -->
 <section class="clientes" aria-labelledby="t-clientes">
-  <h2 id="t-clientes">Ya confiaron en nosotros</h2>
+  <h2 id="t-clientes" data-entra="titular">Ya confiaron en nosotros</h2>
   <ul>
-    <li><img style="height:76px" src="assets/img/cliente-d1.webp" width="140" height="140" alt="Tiendas D1" loading="lazy"></li>
-    <li><img style="height:80px" src="assets/img/cliente-exito.webp" width="140" height="140" alt="Éxito" loading="lazy"></li>
-    <li><img style="height:58px" src="assets/img/cliente-favorita.webp" width="320" height="113" alt="Corporación Favorita" loading="lazy"></li>
-    <li><img style="height:50px" src="assets/img/cliente-aje.webp" width="320" height="116" alt="AJE" loading="lazy"></li>
-    <li><img style="height:72px" src="assets/img/cliente-3a.webp" width="256" height="140" alt="3A Hard Discount" loading="lazy"></li>
-    <li><img style="height:38px" src="assets/img/cliente-makro.webp" width="320" height="80" alt="Makro" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:76px" src="assets/img/cliente-d1.webp" width="140" height="140" alt="Tiendas D1" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:80px" src="assets/img/cliente-exito.webp" width="140" height="140" alt="Éxito" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:58px" src="assets/img/cliente-favorita.webp" width="320" height="113" alt="Corporación Favorita" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:50px" src="assets/img/cliente-aje.webp" width="320" height="116" alt="AJE" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:72px" src="assets/img/cliente-3a.webp" width="256" height="140" alt="3A Hard Discount" loading="lazy"></li>
+    <li><img data-entra="leve" style="height:38px" src="assets/img/cliente-makro.webp" width="320" height="80" alt="Makro" loading="lazy"></li>
   </ul>
 </section>
 
 <!-- ============ Novedades ============ -->
 <section class="novedades" id="novedades" aria-labelledby="t-novedades">
   <div class="novedades__titulo">
-    <h2 id="t-novedades">Novedades</h2>
-    <a class="enlace" href="#" data-pendiente>Ver todas las novedades <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    <h2 id="t-novedades" data-entra="titular">Novedades</h2>
+    <a class="enlace" href="#" data-pendiente data-entra="leve">Ver todas las novedades <svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
   </div>
   <div class="filtros" role="group" aria-label="Filtrar novedades por categoría">
     <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
@@ -196,7 +196,7 @@
   </div>
   <!-- Contenido de ejemplo: reemplazar por publicaciones reales y borrar la nota .novedades__nota -->
   <ul class="notas" data-novedades>
-    <li class="nota es-principal" data-cat="actualidad">
+    <li class="nota es-principal" data-entra="sube" data-cat="actualidad">
       <div class="foto"><img src="assets/img/nov-pedido.webp" width="1500" height="1000" alt="" loading="lazy"></div>
       <div class="nota__texto">
         <p class="nota__meta">Actualidad <time datetime="2026-12-10">10 dic 2026</time></p>
@@ -204,7 +204,7 @@
         <p>Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p>
       </div>
     </li>
-    <li class="nota" data-cat="tips">
+    <li class="nota" data-entra="derecha" data-cat="tips">
       <div class="foto"><img src="assets/img/nov-ropa.webp" width="900" height="600" alt="" loading="lazy"></div>
       <div class="nota__texto">
         <p class="nota__meta">Tips <time datetime="2026-12-03">3 dic 2026</time></p>
@@ -212,7 +212,7 @@
         <p>Separa por colores, dosifica bien el detergente y sigue las etiquetas: pequeños cambios que cuidan tus prendas.</p>
       </div>
     </li>
-    <li class="nota" data-cat="oportunidades">
+    <li class="nota" data-entra="derecha" data-cat="oportunidades">
       <div class="foto"><img src="assets/img/nov-equipo.webp" width="900" height="599" alt="" loading="lazy"></div>
       <div class="nota__texto">
         <p class="nota__meta">Oportunidades <time datetime="2026-11-26">26 nov 2026</time></p>
@@ -220,7 +220,7 @@
         <p>En este espacio encontrarás las ofertas laborales vigentes y los pasos para postularte.</p>
       </div>
     </li>
-    <li class="nota" data-cat="marcas">
+    <li class="nota" data-entra="derecha" data-cat="marcas">
       <div class="foto"><img src="assets/img/nov-marcas.webp" width="900" height="675" alt="" loading="lazy"></div>
       <div class="nota__texto">
         <p class="nota__meta">Nuestras marcas <time datetime="2026-11-18">18 nov 2026</time></p>
@@ -228,7 +228,7 @@
         <p>Aquí compartiremos nuevos productos y presentaciones de Victory, Arras, Bow, Rio Ka y SuperMatic.</p>
       </div>
     </li>
-    <li class="nota" data-cat="innovacion">
+    <li class="nota" data-entra="derecha" data-cat="innovacion">
       <div class="foto"><img src="assets/img/nov-formula.webp" width="900" height="600" alt="" loading="lazy"></div>
       <div class="nota__texto">
         <p class="nota__meta">Innovación <time datetime="2026-11-05">5 nov 2026</time></p>
@@ -242,19 +242,19 @@
 
 <!-- ============ Contacto ============ -->
 <section class="contacto" id="contacto" aria-labelledby="t-contacto">
-  <h2 id="t-contacto">Trabajemos juntos</h2>
+  <h2 id="t-contacto" data-entra="titular">Trabajemos juntos</h2>
   <ul class="vias" data-vias>
     <li class="es-activa">
       <div class="foto"><img src="assets/img/contacto-comercial.webp" width="1000" height="1194" alt="" loading="lazy"></div>
-      <a href="#" data-pendiente><strong>Contacto comercial</strong><span>Cotiza un producto o consulta por maquila.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
+      <a href="#" data-pendiente data-entra="derecha"><strong>Contacto comercial</strong><span>Cotiza un producto o consulta por maquila.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
     </li>
     <li id="trabaja">
       <div class="foto"><img src="assets/img/equipo.webp" width="1000" height="1041" alt="" loading="lazy"></div>
-      <a href="#" data-pendiente><strong>Trabaja con nosotros</strong><span>Conoce las vacantes y súmate al equipo.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
+      <a href="#" data-pendiente data-entra="derecha"><strong>Trabaja con nosotros</strong><span>Conoce las vacantes y súmate al equipo.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
     </li>
     <li>
       <div class="foto"><img src="assets/img/escucha.webp" width="1000" height="1194" alt="" loading="lazy"></div>
-      <a href="#" data-pendiente><strong>Queremos escucharte</strong><span>Envíanos tus preguntas, sugerencias o reclamos.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
+      <a href="#" data-pendiente data-entra="derecha"><strong>Queremos escucharte</strong><span>Envíanos tus preguntas, sugerencias o reclamos.</span><i class="gota" aria-hidden="true"><svg><use href="#i-flecha"/></svg></i></a>
     </li>
   </ul>
 </section>
@@ -263,8 +263,8 @@
 <section class="cierre" aria-labelledby="t-cierre">
   <img src="assets/img/espuma.webp" width="1800" height="1200" alt="" loading="lazy">
   <div>
-    <h2 id="t-cierre">¿Tienes un proyecto para tu marca?</h2>
-    <div class="acciones">
+    <h2 id="t-cierre" data-entra="titular">¿Tienes un proyecto para tu marca?</h2>
+    <div class="acciones" data-entra="leve">
       <a class="boton boton--rojo" href="#contacto">Contáctanos</a>
       <a class="boton boton--linea" href="#maquila">Conocer la maquila</a>
     </div>
