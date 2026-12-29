@@ -26,7 +26,8 @@ def bundle(L_,R_,nf,ply=3,rnd=RK_):
 def hairs(cur,rad,mt,name):
     n=len(cur);m_=len(cur[0]);h=bpy.data.hair_curves.new(name);h.add_curves([m_]*n);h.position_data.foreach_set('vector',np.asarray(cur,np.float32).ravel());at=h.attributes.get('radius') or h.attributes.new('radius','FLOAT','POINT');at.data.foreach_set('value',np.full(n*m_,rad,np.float32));h.materials.append(mt);return link(bpy.data.objects.new(name,h))
 KNO=[]
-if not globals().get('NOKNIT'):
+import os
+if not os.environ.get('NOKNIT'):
     cu=[]
     for row in range(-9,16):cu+=bundle(yarn(8,row),.062,150)
     KNO=[hairs(cu,.00165,KM,'knit')]
