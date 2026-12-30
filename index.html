@@ -2,16 +2,19 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Industrias La Victoria S.A.S.</title>
 <meta name="description" content="Industria colombiana de productos de aseo para el hogar y cuidado personal desde 2002. Marcas propias y maquila para terceros en Chinchiná, Caldas.">
-<meta name="theme-color" content="#1F33DB">
+<meta name="theme-color" content="#dbe8fe">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:title" content="Industrias La Victoria S.A.S.">
 <meta property="og:description" content="Industria colombiana que cuida los hogares. Marcas propias y maquila para tu marca.">
-<meta property="og:image" content="assets/img/escena-portada.webp">
+<meta property="og:image" content="assets/img/portada.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23172BDE'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' d='M10 12v12h4c5 0 8-3 8-8V8'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/figtree.woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio:1001/1000)" imagesrcset="assets/img/portada-1280.avif 1280w, assets/img/portada-1920.avif 1920w, assets/img/portada-2560.avif 2560w" imagesizes="max(100vw, 178vh)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio:1/1)" imagesrcset="assets/img/portada-m-800.avif 800w, assets/img/portada-m-1560.avif 1560w" imagesizes="max(100vw, 72vh)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/estilos.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -24,258 +27,133 @@
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 9.2h3.1V20H4.5zM6 4a1.8 1.8 0 1 1 0 3.6A1.8 1.8 0 0 1 6 4m3.6 5.2h3v1.5c.5-.9 1.6-1.8 3.2-1.8 3.2 0 3.9 2.1 3.9 4.9V20h-3.1v-5.5c0-1.3 0-3-1.9-3s-2 1.4-2 2.9V20H9.6z"/></symbol>
 </svg>
-
 <header class="cab" id="cab">
-  <div class="cab-in marco">
+  <div class="cab-in">
     <a class="cab-logo" href="#inicio" aria-label="Industrias La Victoria, inicio"><svg viewBox="0 0 389 102" aria-hidden="true"><use href="#logo"/></svg></a>
     <button class="cab-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menú</span><i aria-hidden="true"></i></button>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <ul>
-        <li><a href="#empresa">La empresa</a></li>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#marcas">Marcas</a></li>
-        <li><a href="#maquila">Maquila</a></li>
-        <li><a href="#novedades">Novedades</a></li>
-        <li><a href="#contacto">Trabaja con nosotros</a></li>
-      </ul>
-      <a class="btn btn-cab" href="#contacto">Contáctanos</a>
-    </nav>
+    <nav class="menu" id="menu" aria-label="Principal"><ul><li><a href="#empresa">La empresa</a></li><li><a href="#productos">Productos</a></li><li><a href="#marcas">Marcas</a></li><li><a href="#maquila">Maquila</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#" data-pendiente>Trabaja con nosotros</a></li></ul><a class="btn" href="#contacto">Contáctanos</a></nav>
   </div>
 </header>
-
 <main id="contenido">
 
-<!-- Portada -->
 <section class="portada" id="inicio">
-  <picture class="portada-img">
-    <source media="(max-width:900px)" srcset="assets/img/escena-portada-m.webp" width="1080" height="1534">
-    <img src="assets/img/escena-portada.webp" width="2400" height="1300" alt="Productos Victory, Arras y Bow en un estudio azul: detergentes, suavizantes y limpiapisos" fetchpriority="high">
-  </picture>
-  <div class="portada-txt marco">
-    <h1><span>Industria </span><span>colombiana </span><span>que cuida </span><span>los hogares</span></h1>
-    <p>Somos especialistas en la fabricación y desarrollo de productos de aseo para el hogar y cuidado personal.</p>
-    <div class="acc"><a class="btn btn-claro" href="#maquila">Fabricamos para tu marca</a><a class="enl" href="#empresa">Conocer la empresa<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
-  </div>
-</section>
-
-<!-- Productos -->
-<section class="productos" id="productos">
-  <div class="tit marco">
-    <h2 class="sube">Productos para el día a día de los hogares</h2>
-    <nav class="lineas sube" aria-label="Líneas de producto"><a href="#ropa">Ropa</a><a href="#hogar">Hogar</a><a href="#personal">Cuidado personal</a></nav>
-  </div>
-  <div class="gondola">
-      <div class="linea linea-ropa" id="ropa">
-        <picture><source media="(max-width:900px)" srcset="assets/img/escena-ropa-m.webp" width="1100" height="768"><img src="assets/img/escena-ropa.webp" width="2400" height="838" alt="Detergentes Victory para prendas oscuras, uso diario y prendas delicadas junto a toallas dobladas, suavizante y detergente Bow" loading="lazy" decoding="async"></picture>
-        <div class="linea-txt"><h3><a href="#" data-pendiente>Cuidado de tu ropa<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></h3><p>Detergentes y jabones para lavar la ropa.</p></div>
-      </div>
-      <a class="nicho cl" href="#" data-pendiente style="background:#111a95">
-        <img src="assets/img/nicho-detergente.webp" width="880" height="1229" alt="Envase blanco de detergente líquido Victory en un nicho azul" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Detergente líquido</strong><span>Victory, 1000 ml</span></span>
-      </a>
-      <a class="nicho os" href="#" data-pendiente style="background:#e67d0f">
-        <img src="assets/img/nicho-arras.webp" width="880" height="1229" alt="Envase de detergente líquido Arras en un nicho amarillo" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Detergente líquido</strong><span>Arras, 1000 ml</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#bf313d">
-        <img src="assets/img/nicho-suav-azul.webp" width="880" height="1229" alt="Envase azul de suavizante Victory en un nicho coral" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Suavizante</strong><span>Victory, 1000 ml</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#0e3b1d">
-        <img src="assets/img/nicho-suav-manzana.webp" width="880" height="1229" alt="Envase verde de suavizante Victory manzana verde en un nicho verde oscuro" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Suavizante manzana</strong><span>Victory, 1000 ml</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#880f11">
-        <img src="assets/img/nicho-bow-polvo.webp" width="880" height="1229" alt="Bolsa azul de detergente en polvo Bow en un nicho rojo" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Detergente en polvo</strong><span>Bow, 1000 g</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#1b62a2">
-        <img src="assets/img/nicho-bow-liq.webp" width="880" height="1229" alt="Envase de detergente líquido Bow en un nicho celeste" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Detergente líquido</strong><span>Bow, 1000 ml</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#b4390f">
-        <img src="assets/img/nicho-detergente-3l.webp" width="880" height="1229" alt="Envase familiar de detergente líquido Victory en un nicho naranja" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Detergente líquido</strong><span>Victory, 3000 ml</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#8f5460">
-        <img src="assets/img/nicho-suav-3l.webp" width="880" height="1229" alt="Envase familiar de suavizante Victory en un nicho rosado" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Suavizante</strong><span>Victory, 3000 ml</span></span>
-      </a>
-      <div class="linea linea-hogar" id="hogar">
-        <picture><img src="assets/img/escena-hogar.webp" width="1400" height="978" alt="Limpiavidrios, limpiapisos lavanda, limpiapisos bicarbonato y desengrasante Victory sobre baldosa húmeda" loading="lazy" decoding="async"></picture>
-        <div class="linea-txt"><h3><a href="#" data-pendiente>Cuidado de tu hogar<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></h3><p>Productos para limpiar cada espacio de la casa.</p></div>
-      </div>
-      <a class="nicho cl" href="#" data-pendiente style="background:#6553ab">
-        <img src="assets/img/nicho-lavanda.webp" width="880" height="1229" alt="Botella violeta de limpiapisos Victory lavanda en un nicho lila" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Limpiapisos lavanda</strong><span>Victory, 960 ml</span></span>
-      </a>
-      <a class="nicho os" href="#" data-pendiente style="background:#70a57b">
-        <img src="assets/img/nicho-bicarbonato.webp" width="880" height="1229" alt="Botella verde de limpiapisos Victory bicarbonato en un nicho menta" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Limpiapisos bicarbonato</strong><span>Victory, 960 ml</span></span>
-      </a>
-      <div class="linea linea-personal" id="personal">
-        <picture><img src="assets/img/escena-personal.webp" width="1400" height="978" alt="Tres jabones de tocador Eco Victory entre espuma: aloe vera y manzana, avena y miel, lichi y rosas" loading="lazy" decoding="async"></picture>
-        <div class="linea-txt"><h3><a href="#" data-pendiente>Cuidado personal<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></h3><p>Jabones y productos para el cuidado diario de toda la familia.</p></div>
-      </div>
-      <a class="nicho cl" href="#" data-pendiente style="background:#8d5726">
-        <img src="assets/img/nicho-avena.webp" width="880" height="1229" alt="Jabón de tocador Eco Victory de avena y miel en un nicho ocre" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Jabón avena y miel</strong><span>Eco Victory, 125 g</span></span>
-      </a>
-      <a class="nicho cl" href="#" data-pendiente style="background:#a73e55">
-        <img src="assets/img/nicho-lichi.webp" width="880" height="1229" alt="Jabón de tocador Eco Victory de lichi y rosas en un nicho rosa" loading="lazy" decoding="async">
-        <span class="nicho-txt"><strong>Jabón lichi y rosas</strong><span>Eco Victory, 125 g</span></span>
-      </a>
-  </div>
-</section>
-
-<!-- Marcas -->
-<section class="marcas marco" id="marcas">
-  <div class="marcas-tit sube"><h2>Nuestras marcas</h2><p>Llegan a los hogares colombianos.</p></div>
-  <ul class="marcas-lista">
-      <li><a href="#" data-pendiente><img src="assets/img/marca-victory.png" width="360" height="185" alt="Victory" loading="lazy" decoding="async"></a></li>
-      <li><a href="#" data-pendiente><img src="assets/img/marca-arras.png" width="360" height="107" alt="Arras" loading="lazy" decoding="async"></a></li>
-      <li><a href="#" data-pendiente><img src="assets/img/marca-bow.png" width="360" height="184" alt="Bow" loading="lazy" decoding="async"></a></li>
-      <li><a href="#" data-pendiente><img src="assets/img/marca-rioka.png" width="360" height="208" alt="Rio Ka" loading="lazy" decoding="async"></a></li>
-      <li><a href="#" data-pendiente><img src="assets/img/marca-supermatic.png" width="216" height="129" alt="SuperMatic" loading="lazy" decoding="async"></a></li>
-  </ul>
-</section>
-
-<!-- Maquila: el mismo envase, en blanco y terminado -->
-<section class="maquila" id="maquila">
-  <div class="mq-pista"><div class="mq-escena" id="mq">
-    <div class="mq-capa mq-a">
-      <div class="mq-txt marco">
-        <h2>Fabricamos y desarrollamos productos para tu marca</h2>
-        <p>Tu aliado estratégico en maquila.</p>
-      </div>
-      <img src="assets/img/escena-envases.webp" width="2200" height="968" alt="Siete envases en blanco, sin etiqueta" loading="lazy" decoding="async">
+  <picture><source media="(max-aspect-ratio:1/1)" type="image/avif" srcset="assets/img/portada-m-800.avif 800w, assets/img/portada-m-1560.avif 1560w" sizes="max(100vw, 72vh)"><source media="(max-aspect-ratio:1/1)" srcset="assets/img/portada-m.webp"><source type="image/avif" srcset="assets/img/portada-1280.avif 1280w, assets/img/portada-1920.avif 1920w, assets/img/portada-2560.avif 2560w" sizes="max(100vw, 178vh)"><img src="assets/img/portada.webp" width="1920" height="1080" alt="Un envase de detergente líquido Victory sobre agua en calma" fetchpriority="high"></picture>
+  <div class="por-in">
+    <h1><span><b>Industria</b></span> <span><b>colombiana que</b></span> <span><b>cuida los hogares</b></span></h1>
+    <div class="por-pie">
+      <p>Somos especialistas en la fabricación y desarrollo de productos de aseo para el hogar y cuidado personal.</p>
+      <div class="acc"><a class="btn" href="#maquila">Fabricamos para tu marca</a><a class="enl" href="#productos">Ver productos<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
     </div>
-    <div class="mq-ventana"><div class="mq-capa mq-b">
-      <div aria-hidden="true"><div class="mq-txt marco">
-        <p class="mq-h">Fabricamos y desarrollamos productos para tu marca</p>
-        <p>Tu aliado estratégico en maquila.</p>
-      </div></div>
-      <img src="assets/img/escena-terminados.webp" width="2200" height="968" alt="Los mismos siete envases convertidos en productos Bow, Victory y Arras" loading="lazy" decoding="async">
-    </div></div>
-    <input class="mq-control" type="range" min="0" max="100" value="50" step="1" aria-label="Comparar envase en blanco y producto terminado">
-    <span class="mq-linea" aria-hidden="true"><i></i></span>
-  </div></div>
-  <div class="mq-pie marco">
-    <ul>
-      <li>Fórmulas a la medida</li>
-      <li>Portafolio listo para tu marca</li>
-      <li>Materias primas a tu necesidad</li>
-    </ul>
-    <div class="acc"><a class="btn" href="#contacto">Contacto comercial</a><a class="enl" href="#" data-pendiente>Conocer la maquila<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
   </div>
 </section>
 
-<!-- Empresa -->
-<section class="empresa" id="empresa">
-  <div class="emp-txt marco">
-    <h2 class="sube">Más de 5 plantas al servicio de tu marca</h2>
+<section class="lineas" id="productos" aria-labelledby="t-pro">
+  <h2 id="t-pro" class="grande sube">Productos para el día a día de los hogares</h2>
+  <div class="paneles">
+    <a class="panel p-ropa" id="ropa" href="#vitrina" data-ir="ropa"><picture><source type="image/avif" srcset="assets/img/linea-ropa-900.avif 900w, assets/img/linea-ropa-1400.avif 1400w, assets/img/linea-ropa-2000.avif 2000w" sizes="(max-width:48rem) 100vw, 92vw"><img src="assets/img/linea-ropa.webp" width="1400" height="788" alt="Suavizante Victory frente a una tela blanca iluminada por el sol" loading="lazy" decoding="async"></picture><span class="panel-t"><strong>Cuidado de tu ropa</strong><span>Detergentes y jabones para lavar la ropa.</span></span><span class="bola"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+    <a class="panel p-hogar" id="hogar" href="#vitrina" data-ir="hogar"><picture><source type="image/avif" srcset="assets/img/linea-hogar-640.avif 640w, assets/img/linea-hogar-1200.avif 1200w" sizes="(max-width:48rem) 100vw, 46vw"><img src="assets/img/linea-hogar.webp" width="1200" height="1380" alt="Limpiapisos Victory lavanda sobre una baldosa recién lavada" loading="lazy" decoding="async"></picture><span class="panel-t"><strong>Cuidado de tu hogar</strong><span>Productos para limpiar cada espacio de la casa.</span></span><span class="bola"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+    <a class="panel p-personal" id="personal" href="#vitrina" data-ir="personal"><picture><source type="image/avif" srcset="assets/img/linea-personal-640.avif 640w, assets/img/linea-personal-1200.avif 1200w" sizes="(max-width:48rem) 100vw, 46vw"><img src="assets/img/linea-personal.webp" width="1200" height="1380" alt="Jabón de tocador Eco Victory de avena y miel sobre el agua" loading="lazy" decoding="async"></picture><span class="panel-t"><strong>Cuidado personal</strong><span>Jabones y productos para el cuidado diario de toda la familia.</span></span><span class="bola"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>
+  </div>
+</section>
+
+<section class="vitrina" id="vitrina" aria-labelledby="t-vit" style="--tono:#dbe6fe">
+  <div class="vit-in">
+    <div class="vit-lado">
+      <h2 id="t-vit" class="sube">Conoce cada producto</h2>
+      <div class="tabs" role="group" aria-label="Línea de productos"><button type="button" class="tab" data-linea="ropa" aria-pressed="true">Ropa</button><button type="button" class="tab" data-linea="hogar" aria-pressed="false">Hogar</button><button type="button" class="tab" data-linea="personal" aria-pressed="false">Cuidado personal</button></div>
+      <div class="listas"><ul class="prods activa" data-linea="ropa" aria-label="Ropa"><li><button type="button" class="prod" data-id="detergente" data-tono="#dbe6fe" data-alto="0.93" data-w="625" data-h="1300" data-alt="Envase blanco con tapa azul de detergente líquido Victory" aria-current="true"><span class="prod-n">Detergente líquido</span> <span class="prod-m">Victory, 1000 ml</span></button></li><li><button type="button" class="prod" data-id="detergente-3l" data-tono="#fde4cd" data-alto="1" data-w="659" data-h="1300" data-alt="Envase grande de detergente líquido Victory"><span class="prod-n">Detergente familiar</span> <span class="prod-m">Victory, 3000 ml</span></button></li><li><button type="button" class="prod" data-id="suav-azul" data-tono="#d3e9fb" data-alto="0.92" data-w="610" data-h="1300" data-alt="Envase azul con tapa roja de suavizante Victory"><span class="prod-n">Suavizante</span> <span class="prod-m">Victory, 1000 ml</span></button></li><li><button type="button" class="prod" data-id="suav-manzana" data-tono="#dff1cd" data-alto="0.9" data-w="573" data-h="1300" data-alt="Envase verde de suavizante Victory con aroma a manzana"><span class="prod-n">Suavizante manzana</span> <span class="prod-m">Victory, 1000 ml</span></button></li><li><button type="button" class="prod" data-id="suav-3l" data-tono="#fbdfe9" data-alto="1" data-w="667" data-h="1300" data-alt="Envase grande de suavizante Victory"><span class="prod-n">Suavizante familiar</span> <span class="prod-m">Victory, 3000 ml</span></button></li><li><button type="button" class="prod" data-id="arras" data-tono="#fbecb9" data-alto="0.94" data-w="481" data-h="1300" data-alt="Envase de detergente líquido Arras"><span class="prod-n">Detergente líquido</span> <span class="prod-m">Arras, 1000 ml</span></button></li><li><button type="button" class="prod" data-id="bow-liq" data-tono="#d7e7fb" data-alto="0.94" data-w="481" data-h="1300" data-alt="Envase de detergente líquido Bow"><span class="prod-n">Detergente líquido</span> <span class="prod-m">Bow, 1000 ml</span></button></li><li><button type="button" class="prod" data-id="bow-polvo" data-tono="#fbdcdc" data-alto="0.82" data-w="1004" data-h="1300" data-alt="Bolsa azul de detergente en polvo Bow"><span class="prod-n">Detergente en polvo</span> <span class="prod-m">Bow, 1000 g</span></button></li></ul><ul class="prods" data-linea="hogar" aria-label="Hogar"><li><button type="button" class="prod" data-id="lavanda" data-tono="#e5dbfa" data-alto="0.98" data-w="474" data-h="1300" data-alt="Botella violeta de limpiapisos Victory lavanda"><span class="prod-n">Limpiapisos lavanda</span> <span class="prod-m">Victory, 960 ml</span></button></li><li><button type="button" class="prod" data-id="bicarbonato" data-tono="#d6f1da" data-alto="0.98" data-w="476" data-h="1300" data-alt="Botella verde de limpiapisos Victory con bicarbonato"><span class="prod-n">Limpiapisos bicarbonato</span> <span class="prod-m">Victory, 960 ml</span></button></li></ul><ul class="prods" data-linea="personal" aria-label="Cuidado personal"><li><button type="button" class="prod" data-id="avena" data-tono="#f8e6c2" data-alto="0.42" data-w="1194" data-h="700" data-alt="Jabón de tocador Eco Victory de avena y miel"><span class="prod-n">Jabón avena y miel</span> <span class="prod-m">Eco Victory, 125 g</span></button></li><li><button type="button" class="prod" data-id="lichi" data-tono="#fadbe3" data-alto="0.42" data-w="1194" data-h="700" data-alt="Jabón de tocador Eco Victory de lichi y rosas"><span class="prod-n">Jabón lichi y rosas</span> <span class="prod-m">Eco Victory, 125 g</span></button></li></ul></div>
+    </div>
+    <div class="escena" id="escena">
+      <div class="pieza" id="pieza"><span class="sombra" aria-hidden="true"></span><picture><source type="image/avif" srcset="assets/img/prod-detergente.avif"><img id="foto" src="assets/img/prod-detergente.webp" width="625" height="1300" alt="Envase blanco con tapa azul de detergente líquido Victory" loading="lazy" decoding="async" draggable="false"></picture></div>
+      <canvas id="lienzo" aria-hidden="true"></canvas>
+      <div class="vit-pie">
+        <p id="ficha" aria-live="polite"><strong>Detergente líquido</strong><span>Victory, 1000 ml</span></p>
+        <span class="pista" hidden>Arrastra para girarlo</span>
+        <div class="flechas"><button type="button" id="ant" aria-label="Producto anterior"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></button><button type="button" id="sig" aria-label="Producto siguiente"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="marcas" id="marcas" aria-labelledby="t-mar">
+  <div class="mar-t"><h2 id="t-mar" class="sube">Nuestras marcas</h2><p class="sube">Llegan a los hogares colombianos.</p></div>
+  <ul class="mar-l escalon"><li class="ancha"><a href="#" data-pendiente><img src="assets/img/marca-victory.png" width="360" height="185" alt="Victory" loading="lazy" decoding="async"></a></li><li class="ancha"><a href="#" data-pendiente><img src="assets/img/marca-arras.png" width="360" height="107" alt="Arras" loading="lazy" decoding="async"></a></li><li class=""><a href="#" data-pendiente><img src="assets/img/marca-bow.png" width="360" height="184" alt="Bow" loading="lazy" decoding="async"></a></li><li class=""><a href="#" data-pendiente><img src="assets/img/marca-rioka.png" width="360" height="208" alt="Rio Ka" loading="lazy" decoding="async"></a></li><li class=""><a href="#" data-pendiente><img src="assets/img/marca-supermatic.png" width="216" height="129" alt="SuperMatic" loading="lazy" decoding="async"></a></li></ul>
+</section>
+
+<section class="maquila" id="maquila" aria-labelledby="t-maq">
+  <div class="maq-fijo">
+    <div class="maq-img">
+      <picture><source media="(max-aspect-ratio:1/1)" type="image/avif" srcset="assets/img/maquila-blanco-m-720.avif 720w, assets/img/maquila-blanco-m-1080.avif 1080w" sizes="max(100vw, 55vh)"><source media="(max-aspect-ratio:1/1)" srcset="assets/img/maquila-blanco-m.webp"><source type="image/avif" srcset="assets/img/maquila-blanco-1280.avif 1280w, assets/img/maquila-blanco-1920.avif 1920w, assets/img/maquila-blanco-2560.avif 2560w" sizes="max(100vw, 178vh)"><img src="assets/img/maquila-blanco.webp" width="1920" height="1080" alt="Envase en blanco, sin etiqueta, sobre agua oscura" loading="lazy" decoding="async"></picture>
+      <picture class="maq-b"><source media="(max-aspect-ratio:1/1)" type="image/avif" srcset="assets/img/maquila-marca-m-720.avif 720w, assets/img/maquila-marca-m-1080.avif 1080w" sizes="max(100vw, 55vh)"><source media="(max-aspect-ratio:1/1)" srcset="assets/img/maquila-marca-m.webp"><source type="image/avif" srcset="assets/img/maquila-marca-1280.avif 1280w, assets/img/maquila-marca-1920.avif 1920w, assets/img/maquila-marca-2560.avif 2560w" sizes="max(100vw, 178vh)"><img src="assets/img/maquila-marca.webp" width="1920" height="1080" alt="El mismo envase con una etiqueta que dice Tu marca" loading="lazy" decoding="async"></picture>
+    </div>
+    <div class="maq-in">
+      <h2 id="t-maq">Fabricamos y desarrollamos productos para tu marca</h2>
+      <p>Tu aliado estratégico en maquila.</p>
+      <ul><li>Fórmulas a la medida</li><li>Portafolio listo para tu marca</li><li>Materias primas a tu necesidad</li></ul>
+      <div class="acc"><a class="btn btn-claro" href="#contacto">Contacto comercial</a><a class="enl" href="#" data-pendiente>Conocer la maquila<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="empresa" id="empresa" aria-labelledby="t-emp">
+  <div class="emp-t">
+    <h2 id="t-emp" class="grande sube">Más de 5 plantas al servicio de tu marca</h2>
     <div class="sube"><p>Contamos con infraestructura, tecnología y líneas de producción preparadas para impulsar tus proyectos y hacer crecer tu marca.</p><a class="enl" href="#" data-pendiente>Conocer la empresa<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
   </div>
-  <div class="emp-fotos">
-    <figure><img src="assets/img/empresa-aerea.webp" width="1280" height="731" alt="Vista aérea de la sede de Industrias La Victoria" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/sede.webp" width="1800" height="1450" alt="Sede de Industrias La Victoria, con su torre de color aqua" loading="lazy" decoding="async"></figure>
-    <figure><img src="assets/img/planta.webp" width="1400" height="788" alt="Líneas de empaque en una de nuestras plantas" loading="lazy" decoding="async"></figure>
-  </div>
-  <dl class="cifras marco">
+  <figure class="emp-g"><picture><source type="image/avif" srcset="assets/img/empresa-aerea-800.avif 800w, assets/img/empresa-aerea-1280.avif 1280w" sizes="100vw"><img src="assets/img/empresa-aerea.webp" width="1280" height="731" alt="Vista aérea de la sede de Industrias La Victoria" loading="lazy" decoding="async"></picture></figure>
+  <dl class="datos escalon">
     <div><dt>Año de inicio</dt><dd>2002</dd></div>
     <div><dt>Marcas propias</dt><dd>5</dd></div>
-    <div><dt>Caldas, Colombia</dt><dd>Chinchiná</dd></div>
+    <div><dt>Sede</dt><dd>Chinchiná, Caldas</dd></div>
   </dl>
-  <div class="clientes marco">
-    <h3>Ya confiaron en nosotros</h3>
-    <ul>
-      <li><img src="assets/img/cliente-d1.webp" width="140" height="140" alt="Tiendas D1" loading="lazy" decoding="async"></li>
-      <li><img src="assets/img/cliente-exito.webp" width="140" height="140" alt="Éxito" loading="lazy" decoding="async"></li>
-      <li><img src="assets/img/cliente-favorita.webp" width="320" height="113" alt="Corporación Favorita" loading="lazy" decoding="async"></li>
-      <li><img src="assets/img/cliente-aje.webp" width="320" height="116" alt="AJE" loading="lazy" decoding="async"></li>
-      <li><img src="assets/img/cliente-3a.webp" width="256" height="140" alt="3A Hard Discount" loading="lazy" decoding="async"></li>
-      <li><img src="assets/img/cliente-makro.webp" width="320" height="80" alt="Makro" loading="lazy" decoding="async"></li>
-    </ul>
-  </div>
+  <div class="emp-f"><figure><picture><source type="image/avif" srcset="assets/img/empresa-sede-640.avif 640w, assets/img/empresa-sede-1200.avif 1200w" sizes="(max-width:40rem) 100vw, 40vw"><img src="assets/img/empresa-sede.webp" width="1200" height="967" alt="Sede de Industrias La Victoria, con su torre de color aqua" loading="lazy" decoding="async"></picture></figure><figure><picture><source type="image/avif" srcset="assets/img/empresa-planta-700.avif 700w, assets/img/empresa-planta-1400.avif 1400w" sizes="(max-width:40rem) 100vw, 54vw"><img src="assets/img/empresa-planta.webp" width="1400" height="788" alt="Líneas de empaque en una de nuestras plantas" loading="lazy" decoding="async"></picture></figure></div>
+  <div class="clientes"><h3>Ya confiaron en nosotros</h3><ul><li><img src="assets/img/cliente-d1.webp" width="140" height="140" alt="Tiendas D1" loading="lazy" decoding="async"></li><li><img src="assets/img/cliente-exito.webp" width="140" height="140" alt="Éxito" loading="lazy" decoding="async"></li><li><img src="assets/img/cliente-favorita.webp" width="320" height="113" alt="Corporación Favorita" loading="lazy" decoding="async"></li><li><img src="assets/img/cliente-aje.webp" width="320" height="116" alt="AJE" loading="lazy" decoding="async"></li><li><img src="assets/img/cliente-3a.webp" width="256" height="140" alt="3A Hard Discount" loading="lazy" decoding="async"></li><li><img src="assets/img/cliente-makro.webp" width="320" height="80" alt="Makro" loading="lazy" decoding="async"></li></ul></div>
 </section>
 
-<!-- Novedades -->
-<section class="novedades" id="novedades">
-  <div class="tit marco"><h2 class="sube">Novedades</h2><a class="enl sube" href="#" data-pendiente>Ver todas las novedades<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
-  <div class="nov-in marco">
-    <article class="nota-gr">
-      <div class="nota-foto"><img src="assets/img/nov-pedido.webp" width="1500" height="1000" alt="" loading="lazy" decoding="async"></div>
-      <p class="meta">Actualidad <time datetime="2026-12-10">10 dic 2026</time></p>
-      <h3><a href="#" data-pendiente>Así preparamos cada pedido antes de llegar a tu tienda</a></h3>
-      <p>Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p>
-    </article>
-    <ul class="notas">
-      <li><article class="nota">
-        <img src="assets/img/nov-ropa.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
-        <div><p class="meta">Tips <time datetime="2026-12-03">3 dic 2026</time></p><h3><a href="#" data-pendiente>5 hábitos para que tu ropa se vea como nueva por más tiempo</a></h3></div>
-      </article></li>
-      <li><article class="nota">
-        <img src="assets/img/nov-equipo.webp" width="900" height="599" alt="" loading="lazy" decoding="async">
-        <div><p class="meta">Oportunidades <time datetime="2026-11-26">26 nov 2026</time></p><h3><a href="#" data-pendiente>¿Quieres trabajar con nosotros? Así publicaremos nuestras convocatorias</a></h3></div>
-      </article></li>
-      <li><article class="nota">
-        <img src="assets/img/nov-marcas.webp" width="800" height="600" alt="" loading="lazy" decoding="async">
-        <div><p class="meta">Nuestras marcas <time datetime="2026-11-18">18 nov 2026</time></p><h3><a href="#" data-pendiente>Lanzamientos y novedades de nuestras marcas en un solo lugar</a></h3></div>
-      </article></li>
-      <li><article class="nota">
-        <img src="assets/img/nov-formula.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
-        <div><p class="meta">Innovación <time datetime="2026-11-05">5 nov 2026</time></p><h3><a href="#" data-pendiente>Del laboratorio a tu hogar: así desarrollamos una fórmula</a></h3></div>
-      </article></li>
-    </ul>
-  </div>
-  <p class="aviso marco">Publicaciones de ejemplo con contenido ficticio.</p>
-</section>
-
-<!-- Contacto -->
-<section class="contacto marco" id="contacto">
-  <h2 class="sube">Trabajemos juntos</h2>
-  <ul>
-    <li><a href="#" data-pendiente><strong>Contacto comercial</strong><span>Cotiza un producto o consulta por maquila.</span><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-    <li><a href="#" data-pendiente><strong>Trabaja con nosotros</strong><span>Conoce las vacantes y súmate al equipo.</span><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
-    <li><a href="#" data-pendiente><strong>Queremos escucharte</strong><span>Envíanos tus preguntas, sugerencias o reclamos.</span><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></li>
+<section class="novedades" id="novedades" aria-labelledby="t-nov">
+  <div class="nov-t"><h2 id="t-nov" class="sube">Novedades</h2><div class="nov-a"><a class="enl" href="#" data-pendiente>Ver todas las novedades<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a><div class="flechas"><button type="button" id="nov-ant" aria-label="Novedades anteriores"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></button><button type="button" id="nov-sig" aria-label="Novedades siguientes"><svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></button></div></div></div>
+  <ul class="riel" id="riel" tabindex="0" aria-label="Novedades">
+    <li class="nota"><article><picture><source type="image/avif" srcset="assets/img/nov-pedido-700.avif 700w, assets/img/nov-pedido-1400.avif 1400w" sizes="(max-width:48rem) 78vw, 30rem"><img src="assets/img/nov-pedido.webp" width="1400" height="933" alt="" loading="lazy" decoding="async"></picture><p class="meta"><span>Actualidad</span><time datetime="2026-12-10">10 dic 2026</time></p><h3><a href="#" data-pendiente>Así preparamos cada pedido antes de llegar a tu tienda</a></h3><p>Un recorrido por nuestro centro de distribución: almacenamiento, alistamiento y despacho de productos a todo el país.</p></article></li>
+    <li class="nota"><article><picture><source type="image/avif" srcset="assets/img/nov-ropa-560.avif 560w, assets/img/nov-ropa-900.avif 900w" sizes="(max-width:48rem) 78vw, 30rem"><img src="assets/img/nov-ropa.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></picture><p class="meta"><span>Tips</span><time datetime="2026-12-03">3 dic 2026</time></p><h3><a href="#" data-pendiente>5 hábitos para que tu ropa se vea como nueva por más tiempo</a></h3></article></li>
+    <li class="nota"><article><picture><source type="image/avif" srcset="assets/img/nov-equipo-560.avif 560w, assets/img/nov-equipo-900.avif 900w" sizes="(max-width:48rem) 78vw, 30rem"><img src="assets/img/nov-equipo.webp" width="900" height="599" alt="" loading="lazy" decoding="async"></picture><p class="meta"><span>Oportunidades</span><time datetime="2026-11-26">26 nov 2026</time></p><h3><a href="#" data-pendiente>¿Quieres trabajar con nosotros? Así publicaremos nuestras convocatorias</a></h3></article></li>
+    <li class="nota"><article><picture><source type="image/avif" srcset="assets/img/nov-marcas-560.avif 560w, assets/img/nov-marcas-900.avif 900w" sizes="(max-width:48rem) 78vw, 30rem"><img src="assets/img/nov-marcas.webp" width="900" height="702" alt="" loading="lazy" decoding="async"></picture><p class="meta"><span>Nuestras marcas</span><time datetime="2026-11-18">18 nov 2026</time></p><h3><a href="#" data-pendiente>Lanzamientos y novedades de nuestras marcas en un solo lugar</a></h3></article></li>
+    <li class="nota"><article><picture><source type="image/avif" srcset="assets/img/nov-formula-560.avif 560w, assets/img/nov-formula-900.avif 900w" sizes="(max-width:48rem) 78vw, 30rem"><img src="assets/img/nov-formula.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></picture><p class="meta"><span>Innovación</span><time datetime="2026-11-05">5 nov 2026</time></p><h3><a href="#" data-pendiente>Del laboratorio a tu hogar: así desarrollamos una fórmula</a></h3></article></li>
   </ul>
-</section>
-
-<!-- Cierre -->
-<section class="cierre">
-  <picture class="cierre-img">
-    <source media="(max-width:900px)" srcset="assets/img/escena-cierre-m.webp" width="1001" height="1151">
-    <img src="assets/img/escena-cierre.webp" width="2000" height="920" alt="Un envase en blanco sobre una peana roja" loading="lazy" decoding="async">
-  </picture>
-  <div class="cierre-txt marco">
-    <h2 class="sube">¿Tienes un proyecto para tu marca?</h2>
-    <div class="acc sube"><a class="btn btn-claro" href="#contacto">Contáctanos</a><a class="enl" href="#maquila">Conocer la maquila<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
-  </div>
+  <p class="aviso-ej">Publicaciones de ejemplo con contenido ficticio.</p>
 </section>
 </main>
 
+<div class="fin">
+<section class="contacto" id="contacto" aria-labelledby="t-con">
+  <picture class="con-img"><source type="image/avif" srcset="assets/img/cierre-1100.avif 1100w, assets/img/cierre-1800.avif 1800w, assets/img/cierre-2400.avif 2400w" sizes="max(100vw, 92rem)"><img src="assets/img/cierre.webp" width="1800" height="900" alt="" loading="lazy" decoding="async"></picture>
+  <h2 id="t-con" class="grande sube">¿Tienes un proyecto para tu marca?</h2>
+  <div class="acc sube"><a class="btn btn-claro" href="#" data-pendiente>Contáctanos</a><a class="enl" href="#maquila">Conocer la maquila<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></a></div>
+  <h3 class="vh">Trabajemos juntos</h3>
+  <ul class="vias escalon">
+    <li><a href="#" data-pendiente><strong>Contacto comercial<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></strong><span>Cotiza un producto o consulta por maquila.</span></a></li>
+    <li><a href="#" data-pendiente><strong>Trabaja con nosotros<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></strong><span>Conoce las vacantes y súmate al equipo.</span></a></li>
+    <li><a href="#" data-pendiente><strong>Queremos escucharte<svg class="fl" aria-hidden="true"><use href="#i-flecha"/></svg></strong><span>Envíanos tus preguntas, sugerencias o reclamos.</span></a></li>
+  </ul>
+</section>
 <footer class="pie">
-  <div class="pie-in marco">
+  <div class="pie-in">
     <div class="pie-emp">
       <svg class="pie-logo" viewBox="0 0 389 102" role="img" aria-label="Industrias La Victoria S.A.S."><use href="#logo"/></svg>
       <p>Industria colombiana de productos de aseo del hogar y cuidado personal desde 2002.</p>
       <p>Chinchiná, Caldas, Colombia</p>
-      <ul class="redes">
-        <li><a href="#" data-pendiente aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
-        <li><a href="#" data-pendiente aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
-        <li><a href="#" data-pendiente aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-      </ul>
     </div>
-    <nav aria-label="Productos"><h3>Productos</h3><ul><li><a href="#ropa">Cuidado de tu ropa</a></li><li><a href="#hogar">Cuidado de tu hogar</a></li><li><a href="#personal">Cuidado personal</a></li><li><a href="#maquila">Maquila</a></li></ul></nav>
-    <nav aria-label="Marcas"><h3>Marcas</h3><ul><li><a href="#marcas">Victory</a></li><li><a href="#marcas">Arras</a></li><li><a href="#marcas">Bow</a></li><li><a href="#marcas">Rio Ka</a></li><li><a href="#marcas">SuperMatic</a></li></ul></nav>
-    <nav aria-label="La empresa"><h3>La empresa</h3><ul><li><a href="#empresa">Quiénes somos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#contacto">Trabaja con nosotros</a></li><li><a href="#" data-pendiente>Materias primas</a></li></ul></nav>
+    <nav aria-label="Productos"><h3>Productos</h3><ul><li><a href="#vitrina" data-ir="ropa">Cuidado de tu ropa</a></li><li><a href="#vitrina" data-ir="hogar">Cuidado de tu hogar</a></li><li><a href="#vitrina" data-ir="personal">Cuidado personal</a></li><li><a href="#maquila">Maquila</a></li></ul></nav>
+    <nav aria-label="Marcas"><h3>Marcas</h3><ul><li><a href="#" data-pendiente>Victory</a></li><li><a href="#" data-pendiente>Arras</a></li><li><a href="#" data-pendiente>Bow</a></li><li><a href="#" data-pendiente>Rio Ka</a></li><li><a href="#" data-pendiente>SuperMatic</a></li></ul></nav>
+    <nav aria-label="La empresa"><h3>La empresa</h3><ul><li><a href="#" data-pendiente>Quiénes somos</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#" data-pendiente>Trabaja con nosotros</a></li><li><a href="#" data-pendiente>Materias primas</a></li></ul></nav>
   </div>
-  <div class="pie-fin marco">
+  <div class="pie-l">
     <p>© <span id="anio">2026</span> Industrias La Victoria S.A.S. Todos los derechos reservados.</p>
-    <ul><li><a href="#" data-pendiente>Política de tratamiento de datos</a></li><li><a href="#" data-pendiente>Términos y condiciones</a></li><li><a href="#inicio">Volver arriba</a></li></ul>
+    <ul><li><a href="#" data-pendiente>Política de tratamiento de datos</a></li><li><a href="#" data-pendiente>Términos y condiciones</a></li></ul>
+    <ul class="redes"><li><a href="#" data-pendiente aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li><li><a href="#" data-pendiente aria-label="Facebook"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li><li><a href="#" data-pendiente aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a></li></ul>
   </div>
 </footer>
-<div class="aviso-flot" id="aviso" role="status" aria-live="polite"></div>
-<script src="assets/js/sitio.js" defer></script>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<script src="assets/js/sitio.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
